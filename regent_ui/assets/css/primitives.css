@@ -360,15 +360,26 @@
 }
 .rg-tip-body {
   inline-size: max-content;
-  max-inline-size: min(18rem, calc(100vw - 2rem)); margin: auto; padding: var(--space-1) var(--space-2);
+  max-inline-size: min(21rem, calc(100vw - 2rem)); margin: auto; padding: var(--space-1) var(--space-2);
   border: 1px solid var(--rg-p-border); border-radius: var(--radius);
   background: var(--color-surface-elevated, var(--rg-p-surface)); color: var(--rg-p-text);
   font-family: var(--font-family-ui, inherit); font-size: .875rem; font-weight: 400; line-height: 1.4;
   letter-spacing: normal; text-align: start; text-transform: none; overflow-wrap: anywhere;
 }
-/* Beside its button where the browser can place it there; centred otherwise. */
-@supports (position-area: block-end) {
-  .rg-tip-body { inset: auto; margin: var(--space-1) 0; position-area: block-end span-inline-end; position-try-fallbacks: flip-block, flip-inline; }
+/* Anchor each tip to its own button so it stays pinned inside modals and scrolls. */
+@supports (anchor-scope: --rg-tip) {
+  .rg-tip { anchor-scope: --rg-tip; }
+  .rg-tip > .rg-tip-button { anchor-name: --rg-tip; }
+  .rg-tip > .rg-tip-body { position-anchor: --rg-tip; }
+}
+/* Above its button where the browser can place it there, clearing figures and
+   controls underneath; flips below or inward near an edge, centred otherwise. */
+@supports (position-area: block-start) {
+  .rg-tip-body {
+    inset: auto; margin: var(--space-1) 0;
+    position-area: block-start span-inline-end;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
 }
 
 /* Product-wide reduced-motion rules may use !important durations. */
