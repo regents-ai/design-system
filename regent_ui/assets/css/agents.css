@@ -163,11 +163,14 @@
   background: var(--color-surface);
   color: var(--color-fg);
   text-decoration: none;
+  transition: border-color var(--duration-fast) var(--ease-out);
 }
 .rg-fleet__mark { grid-area: mark; inline-size: 2.5rem; block-size: 2.5rem; }
 .rg-fleet__name { grid-area: name; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rg-fleet__face > .rg-activity { grid-area: line; }
-a.rg-fleet__face:hover { border-color: var(--hairline-strong); }
+@media (hover: hover) and (pointer: fine) {
+  a.rg-fleet__face:hover { border-color: var(--hairline-strong); }
+}
 a.rg-fleet__face:focus-visible {
   outline: var(--rg-ring-width) solid var(--color-focus);
   outline-offset: var(--rg-ring-offset);

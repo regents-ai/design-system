@@ -124,7 +124,10 @@
 .rg-account__actions { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); }
 /* A row's quiet controls stay secondary to the agent's name until pointed at. */
 .rg-account__agents .rg-account__actions .rg-button--quiet { color: var(--color-fg-muted); }
-.rg-account__agents .rg-account__actions .rg-button--quiet:is(:hover, :focus-visible) { color: var(--color-fg); }
+.rg-account__agents .rg-account__actions .rg-button--quiet:focus-visible { color: var(--color-fg); }
+@media (hover: hover) and (pointer: fine) {
+  .rg-account__agents .rg-account__actions .rg-button--quiet:hover { color: var(--color-fg); }
+}
 
 /* World's mark, unchanged from World's brand kit (https://world.org/brand),
    beside the words: its off-white file on dark, its off-black file on light. The file's own margin spaces the words. */
@@ -160,7 +163,7 @@
   border-block-start: 1px solid var(--color-border);
 }
 .rg-account__history p { margin: 0; overflow-wrap: anywhere; }
-.rg-account__amount { font-family: var(--font-family-ui); }
+.rg-account__amount { font-family: var(--font-family-ui); font-variant-numeric: tabular-nums; }
 .rg-account__when { grid-column: 1 / -1; font-size: var(--type-label-size); }
 
 /* An agent's picture. The pictures are drawn for a light ground, such as NVIDIA's
@@ -193,6 +196,7 @@
   margin: var(--space-1) 0 0;
   padding: 0;
   overflow: hidden auto;
+  overscroll-behavior: contain;
   border: 1px solid var(--hairline-strong);
   background: var(--color-surface-elevated, var(--color-surface));
   color: var(--color-fg);
@@ -200,19 +204,20 @@
   box-shadow: var(--rg-layer-tip-shadow);
   transform-origin: top right;
   transition:
-    opacity var(--duration-fast) var(--ease-out),
-    transform var(--duration-fast) var(--ease-out),
-    overlay var(--duration-fast) allow-discrete,
-    display var(--duration-fast) allow-discrete;
+    opacity var(--duration-popover-out) var(--ease-out),
+    transform var(--duration-popover-out) var(--ease-out),
+    overlay var(--duration-popover-out) allow-discrete,
+    display var(--duration-popover-out) allow-discrete;
 }
 .rg-account-menu:popover-open {
   display: grid;
-  transition-duration: var(--duration-base);
+  transition-duration: var(--duration-popover-in);
 }
-.rg-account-menu:not(:popover-open) { opacity: 0; transform: translateY(-4px) scale(0.98); }
+.rg-account-menu:not(:popover-open) { opacity: 0; transform: translateY(-4px) scale(0.96); }
 @starting-style {
-  .rg-account-menu:popover-open { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  .rg-account-menu:popover-open { opacity: 0; transform: translateY(-4px) scale(0.96); }
 }
+.rg-account-menu[data-instant] { transition: none; }
 @media (max-width: 47.99rem) {
   .rg-account-menu { inset-inline: var(--space-1); inline-size: auto; position-area: block-end; }
 }
@@ -251,7 +256,7 @@
 }
 .rg-account-menu__pair svg { inline-size: 1rem; block-size: 1rem; }
 .rg-account-menu__pair:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .rg-account-menu__pair:hover { background: color-mix(in oklch, var(--color-fg) 6%, transparent); }
 }
 /* The site's theme switch: its words at the start, the switch at the end. */
@@ -283,8 +288,11 @@
   opacity: 0;
   transition: opacity 120ms ease, border-color 120ms ease;
 }
-.rg-account__brief:is(:hover, :focus-within) .rg-account__brief-manage { opacity: 1; }
-.rg-account__brief-manage:hover { border-color: var(--color-fg); }
+.rg-account__brief:focus-within .rg-account__brief-manage { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .rg-account__brief:hover .rg-account__brief-manage { opacity: 1; }
+  .rg-account__brief-manage:hover { border-color: var(--color-fg); }
+}
 .rg-account__brief-manage:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 @media (hover: none) { .rg-account__brief-manage { opacity: 1; } }
 @media (pointer: coarse) { .rg-account__brief-head, .rg-account__brief-manage { min-block-size: max(2.75rem, 44px); } }
@@ -398,7 +406,7 @@
   cursor: pointer;
 }
 .rg-account__choice > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .rg-account__choice:hover { background: color-mix(in oklch, var(--color-fg) 6%, transparent); }
 }
 .rg-account__choice:has(input:checked) { outline: 1px solid var(--color-fg); outline-offset: -1px; }
@@ -505,10 +513,12 @@
   cursor: pointer;
   transition: color 120ms ease, border-color 120ms ease;
 }
-.rg-account__renew svg { transition: transform 120ms ease; }
-.rg-account__renew:is(:hover, :focus-visible) { border-color: var(--color-border); color: var(--color-fg); }
+.rg-account__renew svg { transition: transform 120ms var(--ease-out); }
+.rg-account__renew:focus-visible { border-color: var(--color-border); color: var(--color-fg); outline: 2px solid var(--color-focus); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .rg-account__renew:hover { border-color: var(--color-border); color: var(--color-fg); }
+}
 .rg-account__renew:active svg { transform: rotate(-60deg); }
-.rg-account__renew:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
 /* Paired: the shared tick, a dashed ring while it waits that draws its tick in. */
 .rg-account__done > span { display: flex; align-items: center; gap: 8px; }

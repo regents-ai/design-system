@@ -153,7 +153,7 @@ card opens on hover as well as a press. The kit moves it from these marks:
 - `data-crumbs` marks the list for the kit's crumbs hook; each crumb is an `li` with
   `data-crumb` (its name) and `data-place` (`first`, `gap`, `parent` or `here`).
 - On a path change the kit compares the names: a new `here` rises 4px into place over
-  280ms on `--ease-out`, crumbs that left fade out in 140ms on `--ease-in`, and the old
+  280ms on `--ease-out`, crumbs that left fade out in 140ms on `--ease-out`, and the old
   `here`, now a level above, turns muted with no movement.
 - The `[popover]` menus and the card grow from the button that opened them.
 - Nothing moves for a key press or under reduced motion.

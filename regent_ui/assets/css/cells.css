@@ -169,11 +169,19 @@
    dim (in forced colours the lit part takes Highlight instead), and its line takes
    the status line's place. */
 @media (forced-colors: none) {
-  .rg-cells__parts:has(> .rg-cells__part:is(:hover, :focus-visible))
-    > .rg-cells__part:not(:hover, :focus-visible) :is(.rg-cells__run, .rg-cells__mark) { opacity: .3; }
+  .rg-cells__parts:has(> .rg-cells__part:focus-visible)
+    > .rg-cells__part:not(:focus-visible) :is(.rg-cells__run, .rg-cells__mark) { opacity: .3; }
+  @media (hover: hover) and (pointer: fine) {
+    .rg-cells__parts:has(> .rg-cells__part:hover)
+      > .rg-cells__part:not(:hover, :focus-visible) :is(.rg-cells__run, .rg-cells__mark) { opacity: .3; }
+  }
 }
-.rg-cells__part:is(:hover, :focus-visible) .rg-cells__line { visibility: visible; }
-.rg-cells__meter:has(.rg-cells__part:is(:hover, :focus-visible)) .rg-cells__status { visibility: hidden; }
+.rg-cells__part:focus-visible .rg-cells__line { visibility: visible; }
+.rg-cells__meter:has(.rg-cells__part:focus-visible) .rg-cells__status { visibility: hidden; }
+@media (hover: hover) and (pointer: fine) {
+  .rg-cells__part:hover .rg-cells__line { visibility: visible; }
+  .rg-cells__meter:has(.rg-cells__part:hover) .rg-cells__status { visibility: hidden; }
+}
 
 /* The hook has drawn: the canvas shows the cells, and the runs stay to be pointed at. */
 .rg-cells[data-cells-ready="true"] .rg-cells__track { visibility: hidden; }
@@ -196,6 +204,9 @@
   .rg-cells :is(.rg-cells__track, .rg-cells__run, .rg-cells__mark--cell) { forced-color-adjust: none; }
   .rg-cells__track { background: GrayText; }
   .rg-cells .rg-cells__part { --rg-cells-color: CanvasText; }
-  .rg-cells .rg-cells__part:is(:hover, :focus-visible) { --rg-cells-color: Highlight; }
+  .rg-cells .rg-cells__part:focus-visible { --rg-cells-color: Highlight; }
+  @media (hover: hover) and (pointer: fine) {
+    .rg-cells .rg-cells__part:hover { --rg-cells-color: Highlight; }
+  }
   .rg-cells__part:focus-visible { outline-color: Highlight; }
 }

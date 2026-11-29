@@ -1490,3 +1490,37 @@ design system. using vgpu.sh".
   Ink and Tangerine use it as the light home fill and Tangerine as its light pictures.
   The nearest passing Tangerine is `#F9550E` (3.01:1). The prototype's values stand until
   a home colour is picked.
+
+## 2026-11-28 — Shared-core motion, mobile-native baseline, vgpu device pooling & style-check guardrails
+
+- `design_system_tokens.css`: converted `--type-*-size` and `--type-*-line` from fixed `px`
+  to `rem` so user root font-size scaling works everywhere while preserving CSS length
+  arithmetic; added `--duration-popover-in` (`160ms`) and `--duration-popover-out` (`100ms`);
+  retired `--ease-in` (both enter and exit use `--ease-out`); added root mobile-native and
+  typography defaults (`-webkit-tap-highlight-color: transparent`, `-webkit-font-smoothing:
+  antialiased`, `text-wrap: balance` on headings, `text-wrap: pretty` on prose,
+  `touch-action: manipulation` on interactive elements, and `:root[data-theme-switching]`
+  single-frame transition suppression).
+- `primitives.css`, `site.css`, `account.css`, `agents.css`, `blog.css`, `cells.css`,
+  `discussion.css`, `points.css`, `structure.css`, `theme_toggle.css`:
+  - Gated every `:hover` rule inside `@media (hover: hover) and (pointer: fine)` while keeping
+    `:focus-visible` and `:focus-within` unconditional.
+  - Replaced JS-driven button hover/press (`buttons.ts`) with pure compositor-only CSS
+    `:active` press (`scale(var(--active-scale))`) and fine-pointer chevron nudge.
+  - Made `--rg-travel-start` / `--rg-travel-end` non-inheriting (`inherits: false`) on
+    `.rg-segmented__indicator` so radio labels stop recalculating style during indicator travel.
+  - Added `--rg-bar-height` + `html:has(.rg-bar) { scroll-padding-block-start: ... }` for
+    WCAG 2.4.11 Focus Not Obscured under the sticky bar.
+  - Unified popover transitions (`160ms` in / `100ms` out, `scale(0.96)`, `data-instant` bypass)
+    and added `overscroll-behavior: contain` across `.rg-bar__menu`, `.rg-account-menu`,
+    `.rg-crumbs__menu`, and `.rg-tip-body`.
+  - Upstreamed `.rg-select`, `.rg-copy-fallback*` (square `--radius`), `.rg-bar__chevron`
+    and `.rg-pill-select` chevron rotation, and `tabular-nums` on `.rg-account__amount`.
+- `tip.mjs`: added a `300ms` warm window so moving between adjacent `.rg-tip` controls opens
+  immediately with `data-instant` instead of repeating the initial `140ms` delay.
+- `vgpu_device.mjs` + `vgpu_device.d.mts` (copied by `mix regent_ui.assets`): shared
+  ref-counted `pageDevice` (`vgpu` 0.6) used by `holographic_card.mjs` (upgraded to
+  `foil.compile(canvasSurface)` and single `await gpu.settled()`) and all consumer WebGPU
+  islands so every canvas on a page shares one `GPUDevice`.
+- `scripts/style-check.sh`: added automated checks for `hover`, `transition`, `easing`,
+  `viewport` (`100vh`), and `vgpu` (duplicate `canvas_island` or raw `init()`).

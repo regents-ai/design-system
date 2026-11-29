@@ -1015,19 +1015,13 @@ on it 5.46:1). The values stay as the prototype has them until the founder picks
 
 ## Motion
 
-General tokens: `--duration-fast|base|slow`, `--ease-out`, `--ease-in-out`, `--ease-in` (leaving only), `--active-scale`.
+General tokens: `--duration-fast|base|slow`, `--duration-popover-in` (`160ms`), `--duration-popover-out` (`100ms`), `--ease-out`, `--ease-in-out`, `--active-scale`. Both entering and leaving UI elements use `--ease-out` (never `ease-in`).
 
-- CTA motion uses Anime.js in the template's shared motion kit. A pointer entering
-  a primary or secondary CTA nudges its chevron once, then returns it to rest.
-  Pointer-down gives immediate, small press feedback; keyboard activation stays still.
-  Only transform changes: the label and paint scale, never the clickable box.
-  Motion never delays, stops or repeats the underlying action, including wallet actions.
-  Disabled controls and reduced-motion contexts stay still. Button fills do not shimmer.
-- Feature-card edge ripples remain independent of CTA motion. Their existing
-  interaction-only treatment must not be applied to button backgrounds.
+- CTA motion is pure compositor-only CSS in `primitives.css` (no JS per-frame custom-property loop). A fine-pointer hover nudges a primary or secondary CTA's chevron (`@media (hover: hover) and (pointer: fine)`). `:active` scales the paint and label to `--active-scale` (`0.97`) over `120ms var(--ease-out)`; the clickable box never moves, so a press held at its edge still lands on the button. Disabled controls and reduced-motion contexts stay still. Button fills do not shimmer.
+- Feature-card edge ripples remain independent of CTA motion and stay gated to keyboard `:focus-within` or fine-pointer hover. Their existing interaction-only treatment must not be applied to button backgrounds.
 - Something waiting is a dashed box at its final size (`Regent.Primitives.waiting`),
   never a shimmer skeleton; what lands fades in over 200ms in its place. A status word
-  that changes leaves rising 4px and fading in 140ms on `--ease-in` and the new one rises
+  that changes leaves rising 4px and fading in 140ms on `--ease-out` and the new one rises
   4px in over 200ms on `--ease-out`, on a line as wide as its widest word needs. Only
   the word showing is ever in the page: the leaving word is a copy that
   `status_word.mjs` lays over it, aria-hidden and inert, and removes once it has left.
@@ -1035,32 +1029,38 @@ General tokens: `--duration-fast|base|slow`, `--ease-out`, `--ease-in-out`, `--e
   motion shows each at once.
 - A segmented control's indicator and a tab's bar travel to the new choice on a
   press; a key press puts them there at once, and so does reduced motion. They move by
-  transform alone and the words never move. The package slides the segmented indicator
-  in CSS; the template's motion kit adds the stretch that leads with the new side, and
+  transform alone and the words never move; `--rg-travel-start` and `--rg-travel-end`
+  are non-inheriting (`inherits: false`) on `.rg-segmented__indicator` so radio labels
+  never recalculate style during travel. The package slides the segmented indicator
+  in CSS; the shared motion kit adds the stretch that leads with the new side, and
   slides the tabs' bar from the tab before.
 - An agent's running step is the one moving thing in its activity: a 6px dash travels
   down the rail under it every 1.2s, by transform alone, and stops when the step
-  ends. Marks follow the data the page passes and never a timer; a finished step's
+  ends. Marks follow the data the page provides and never a timer; a finished step's
   tick draws in, and a new verb changes like any status word. Reduced motion and forced
   colours hide the dash; the filled square still says it runs.
 - A chart's line is 1.5px whatever its width, in `--color-chart-line`: the site's action
   colour, or Tangerine on Regents and the green marks on Techtree in light, where the
   action colour is too close to the page. A flat 10% fill may sit under a lone series;
   no gradient, and status colours never carry a series. The package draws it still. The
-  template's motion kit adds a 1px rule that snaps to the nearest point under the
+  shared motion kit adds a 1px rule that snaps to the nearest point under the
   pointer or the arrow keys, with the figure above reading that point, and moves the
   line to a new period: a 280ms `--ease-in-out` morph when the point counts match,
   otherwise a 200ms crossfade. A key press moves the rule without motion, reduced
   motion swaps the line at once, and the chart's height never changes.
 - A breadcrumb keeps its row height and never wraps. When the path changes, the
-  template's motion kit raises the new page showing 4px into place over 280ms, fades
-  the crumbs that went in 140ms, and the old page showing turns to a plain level; its
-  menus and card grow from the button that opened them. Without the kit the new path
-  simply shows.
-- The one site's product menu drops in from its button when a pointer opens it: 4px and
-  98% to rest, with its opacity, over 200ms on `--ease-out`. A key opens it at once, it
-  always closes at once, and with reduced motion it is simply there. The package's own
-  CSS moves it.
+  shared motion kit raises the new page showing 4px into place over 280ms on `--ease-out`,
+  fades the crumbs that went in 140ms on `--ease-out`, and the old page showing turns to
+  a plain level; its menus and card grow from the button that opened them. Without the kit
+  the new path simply shows.
+- Shared popovers (`.rg-bar__menu`, `.rg-account-menu`, `.rg-tip-body`, `.rg-crumbs__menu`)
+  enter over `--duration-popover-in` (`160ms`) and leave over `--duration-popover-out`
+  (`100ms`) on `--ease-out` from `scale(0.96)` anchored to their trigger, with
+  `overscroll-behavior: contain` on scrollable menus. Keyboard activation and warm-window
+  adjacent tips (`tip.mjs`, `300ms` warm window) carry `data-instant` to skip transition;
+  reduced motion disables transitions.
+- Theme switches set `data-theme-switching` on `<html>` for one frame so transitions on
+  color properties do not smear across surfaces.
 - Content is visible by default. Scroll reveals hide elements only after script takes over,
   so a page without JS is fully readable.
 - OS `prefers-reduced-motion` wins: remove movement, swap layout immediately, and allow only a

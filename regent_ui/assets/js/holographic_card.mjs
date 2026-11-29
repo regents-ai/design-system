@@ -14,7 +14,8 @@
 // application masks the canvas to. See THIRD_PARTY_NOTICES.md at the
 // repository root.
 import {prepareShader} from "@vgpu/wgsl/prepare"
-import {effect, frame, init, surface} from "vgpu"
+import {effect, frame, surface} from "vgpu"
+import {pageDevice} from "./vgpu_device.mjs"
 
 /** Card units per canvas height; the example's card is 1.82 units tall. */
 const CARD_HEIGHT = 1.82
@@ -316,24 +317,6 @@ const approach = (current, target, rate, snap) =>
 
 const clamp = (value, limit) => Math.min(limit, Math.max(-limit, value))
 
-// Every surface on a page draws on one device: a page may carry a dozen of
-// them, and a browser hands out devices far less freely than canvases. The
-// device goes back when the last surface lets go of it.
-let lease
-
-function acquireDevice() {
-  lease ??= {gpu: init(), surfaces: 0}
-  lease.surfaces += 1
-  return lease
-}
-
-function releaseDevice(held) {
-  held.surfaces -= 1
-  if (held.surfaces > 0) return
-  if (lease === held) lease = undefined
-  void held.gpu.then(gpu => gpu.dispose(), () => {})
-}
-
 /**
  * The mask that turns a foil canvas into the ink of an inline line drawing:
  * strokes and hatching show the foil, and filled shapes keep hiding the lines
@@ -371,23 +354,20 @@ export async function createHolographicCardRenderer(canvas, size, onDeviceLost, 
   const {crown = true, ink, ground = GRAPHITE, shine = 1} = look
   const inkLuminance = ink ? 0.2126 * ink[0] + 0.7152 * ink[1] + 0.0722 * ink[2] : 0
   const [inkLightA, inkLightB] = inkLights(ground)
-  const held = acquireDevice()
   let disposed = false
-  // A lease this call took and could not use is still this call's to give back;
-  // the caller only ever learns that the renderer did not arrive.
-  const {gpu, canvasSurface, foil} = await held.gpu
-    .then(gpu => equip(gpu, canvas, size).then(equipped => ({gpu, ...equipped})))
-    .catch(error => {
-      if (lease === held) lease = undefined
-      releaseDevice(held)
-      throw error
-    })
-  // Disposing the device resolves the same promise, so only a surface still in
-  // use reports a loss; the next surface asks for a fresh device.
-  void gpu.gpu.lost.then(() => {
-    if (lease === held) lease = undefined
+  const onLost = () => {
     if (!disposed) onDeviceLost()
-  })
+  }
+  const shared = await pageDevice.join(onLost)
+  const gpu = shared.gpu
+  let canvasSurface
+  let foil
+  try {
+    ;({canvasSurface, foil} = await equip(gpu, canvas, size))
+  } catch (error) {
+    pageDevice.leave(shared, onLost)
+    throw error
+  }
 
   const target = {pointer: [0, 0], hover: 0}
   const state = {pointer: [0, 0], hover: 0}
@@ -431,14 +411,14 @@ export async function createHolographicCardRenderer(canvas, size, onDeviceLost, 
       frame(gpu, current => current.pass(canvasSurface, foil))
     },
     async settled() {
-      await gpu.gpu.queue.onSubmittedWorkDone()
       await gpu.settled()
     },
     dispose() {
       if (disposed) return
       disposed = true
+      foil.dispose()
       canvasSurface.dispose()
-      releaseDevice(held)
+      pageDevice.leave(shared, onLost)
     },
     /**
      * The pointer, as fractions of the canvas the light falls on. When the foil
@@ -465,6 +445,6 @@ async function equip(gpu, canvas, size) {
   const foil = effect(gpu, prepareShader(foilWgsl, "holographic_card.wgsl"), {
     label: "holographic-card.foil",
   })
-  await foil.compile({colors: [canvasSurface.format]})
+  await foil.compile(canvasSurface)
   return {canvasSurface, foil}
 }

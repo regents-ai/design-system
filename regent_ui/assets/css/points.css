@@ -273,7 +273,9 @@
 .rg-points-todo__label { grid-area: label; display: grid; min-inline-size: 0; overflow-wrap: anywhere; }
 .rg-points-todo__label small { color: var(--color-fg-muted); }
 .rg-points-todo__label a { color: inherit; text-decoration: underline; text-decoration-color: var(--hairline-strong); text-underline-offset: .2em; }
-.rg-points-todo__label a:hover { text-decoration-color: currentColor; }
+@media (hover: hover) and (pointer: fine) {
+  .rg-points-todo__label a:hover { text-decoration-color: currentColor; }
+}
 .rg-points-todo li > progress { grid-area: bar; }
 
 .rg-points-todo__points {

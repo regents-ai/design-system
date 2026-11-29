@@ -35,9 +35,11 @@
 .rg-discussion__post--opening .rg-discussion__main { padding-block-start: 0; border-block-start: 0; }
 .rg-discussion__post-head { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; min-block-size: 1.5rem; }
 .rg-discussion__author { text-decoration: none; }
-a.rg-discussion__author:hover { text-decoration: underline; }
 .rg-discussion__when { margin-inline-start: auto; color: var(--rg-page-muted); font-size: .75rem; text-decoration: none; }
-.rg-discussion__when:hover { color: var(--rg-page-ink); text-decoration: underline; }
+@media (hover: hover) and (pointer: fine) {
+  a.rg-discussion__author:hover { text-decoration: underline; }
+  .rg-discussion__when:hover { color: var(--rg-page-ink); text-decoration: underline; }
+}
 .rg-discussion__body { margin: .5rem 0 0; }
 .rg-discussion__body > :first-child { margin-block-start: 0; }
 .rg-discussion__body > :last-child { margin-block-end: 0; }

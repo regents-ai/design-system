@@ -18,7 +18,7 @@
 .rg-blog__entry p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: 4px 0 0; font-size: 14px; line-height: 20px; color: var(--rg-page-muted); }
 .rg-blog__entry :is(time, p) { transition: color var(--duration-base) ease; }
 .rg-blog__entry > a:focus-visible p { color: var(--rg-page-ink); }
-@media (hover: hover) { .rg-blog__entry > a:hover p { color: var(--rg-page-ink); } }
+@media (hover: hover) and (pointer: fine) { .rg-blog__entry > a:hover p { color: var(--rg-page-ink); } }
 /* Load more: each later nine sit in a disclosure nested in the one before; an open one
    hides its own summary, so the list simply grows. */
 .rg-blog__more > summary { min-block-size: 44px; margin-inline-start: -16px; font-size: 14px; }
@@ -28,7 +28,7 @@
 @media (min-width: 40rem) { .rg-blog__index > h1 { font-size: 40px; line-height: 44px; } }
 @media (max-width: 47.99rem) {
   .rg-blog__entry > a:focus-visible time { color: var(--rg-page-ink); }
-  @media (hover: hover) { .rg-blog__entry > a:hover time { color: var(--rg-page-ink); } }
+  @media (hover: hover) and (pointer: fine) { .rg-blog__entry > a:hover time { color: var(--rg-page-ink); } }
 }
 /* From 48rem the dates hang left of a dotted rail that fades out below the list; each
    item's tick is one dash of the rail lit in the chart colour (the site's accent, where
@@ -61,7 +61,10 @@
 .rg-blog__toc-title { margin: 0 0 16px; font-family: var(--font-family-title); font-size: 1.125rem; }
 .rg-blog__contents ol { list-style: none; margin: 0; padding: 0; }
 .rg-blog__contents a { display: flex; align-items: center; min-block-size: 44px; padding: 8px 12px; font-size: .9375rem; line-height: 1.45; text-decoration: none; border-inline-start: 1px solid var(--rg-page-rule); }
-.rg-blog__contents a:is(:hover,[aria-current="location"]) { border-inline-start: 3px solid currentColor; padding-inline-start: 10px; text-decoration: underline; text-underline-offset: .2em; }
+.rg-blog__contents a[aria-current="location"] { border-inline-start: 3px solid currentColor; padding-inline-start: 10px; text-decoration: underline; text-underline-offset: .2em; }
+@media (hover: hover) and (pointer: fine) {
+  .rg-blog__contents a:hover { border-inline-start: 3px solid currentColor; padding-inline-start: 10px; text-decoration: underline; text-underline-offset: .2em; }
+}
 .rg-blog__toc-sub { padding-inline-start: 12px; }
 .rg-blog__toc-mobile { display: none; }
 .rg-blog__prose { font-size: 1.125rem; line-height: 1.8; }
@@ -70,7 +73,7 @@
 .rg-blog__prose h2 { font-size: 1.875rem; }
 .rg-blog__prose h3 { font-size: 1.5rem; }
 .rg-blog__prose h4 { font-size: 1.25rem; }
-.rg-blog__prose p { margin-block: 0 1.35em; }
+.rg-blog__prose p { margin-block: 0 1.35em; text-wrap: pretty; }
 .rg-blog__prose :where(ul,ol) { padding-inline-start: 1.5em; margin-block: 1em 1.5em; }
 .rg-blog__prose li + li { margin-block-start: .4em; }
 .rg-blog__prose :where(img,video,svg) { max-inline-size: 100%; block-size: auto; }

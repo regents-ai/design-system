@@ -127,10 +127,10 @@
   --duration-fast: 140ms;
   --duration-base: 200ms;
   --duration-slow: 280ms;
+  --duration-popover-in: 160ms;
+  --duration-popover-out: 100ms;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  /* Leaving only: a word or a menu on its way out. Nothing enters on it. */
-  --ease-in: cubic-bezier(0.11, 0, 0.5, 0);
   --active-scale: 0.97;
 
   --font-family-serif: "Geist Serif", serif;
@@ -139,20 +139,20 @@
   --font-family-paragraph: var(--font-family-serif);
   --font-family-mono: "Geist Mono", monospace;
 
-  --type-display-size: 40px;
-  --type-display-line: 48px;
-  --type-title-size: 24px;
-  --type-title-line: 32px;
-  --type-headline-size: 18px;
-  --type-headline-line: 26px;
-  --type-body-size: 16px;
-  --type-body-line: 24px;
-  --type-label-size: 14px;
-  --type-label-line: 20px;
-  --type-caption-size: 13px;
-  --type-caption-line: 18px;
-  --type-code-size: 14px;
-  --type-code-line: 20px;
+  --type-display-size: 2.5rem;
+  --type-display-line: 3rem;
+  --type-title-size: 1.5rem;
+  --type-title-line: 2rem;
+  --type-headline-size: 1.125rem;
+  --type-headline-line: 1.625rem;
+  --type-body-size: 1rem;
+  --type-body-line: 1.5rem;
+  --type-label-size: 0.875rem;
+  --type-label-line: 1.25rem;
+  --type-caption-size: 0.8125rem;
+  --type-caption-line: 1.125rem;
+  --type-code-size: 0.875rem;
+  --type-code-line: 1.25rem;
 
   --font-weight-regular: 400;
 
@@ -410,6 +410,18 @@ html {
   color: var(--color-fg);
   background: var(--color-bg);
   font-synthesis-weight: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Suppress color transitions for a single frame while toggling theme so the whole
+ * surface switches cleanly in lockstep without color smearing. */
+:root[data-theme-switching],
+:root[data-theme-switching] *,
+:root[data-theme-switching] *::before,
+:root[data-theme-switching] *::after {
+  transition: none !important;
 }
 
 body {
@@ -430,6 +442,7 @@ h6 {
   font-family: var(--font-family-title);
   font-weight: var(--font-weight-regular);
   font-synthesis: none;
+  text-wrap: balance;
 }
 
 button,
@@ -437,6 +450,13 @@ input,
 select,
 textarea {
   font: inherit;
+}
+
+a,
+button,
+summary,
+[role="button"] {
+  touch-action: manipulation;
 }
 
 code,
@@ -469,6 +489,7 @@ samp {
   font-family: inherit;
   font-size: var(--type-body-size);
   line-height: var(--type-body-line);
+  text-wrap: pretty;
 }
 
 :root[data-brand="patchbay"][data-theme="dark"],

@@ -4,6 +4,9 @@
    product changes only the colours, the mark and the name. Opaque: no shadow, blur,
    see-through fill or gradient. 4rem tall, 3.5rem at 48rem and below, its border and
    the product's 2px line inside that height. */
+:root { --rg-bar-height: 4rem; }
+html:has(.rg-bar) { scroll-padding-block-start: calc(var(--rg-bar-height) + var(--space-2)); }
+
 .rg-bar {
   position: sticky;
   inset-block-start: 0;
@@ -13,7 +16,7 @@
   grid-template-columns: auto minmax(0, max-content) minmax(0, 1fr) auto;
   align-items: center;
   column-gap: var(--space-2);
-  block-size: 4rem;
+  block-size: var(--rg-bar-height);
   padding-inline: var(--space-4);
   border-block-end: 1px solid var(--color-border);
   background: var(--color-bg);
@@ -72,12 +75,18 @@
   font-size: 0.9375rem;
   text-align: start;
   cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
 }
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .rg-bar__product:hover { border-color: var(--hairline-strong); }
 }
 .rg-bar__name { flex: 1; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.rg-bar__chevron { color: var(--color-fg-muted); }
+.rg-bar__chevron { color: var(--color-fg-muted); transition: transform var(--duration-popover-in) var(--ease-out); }
+.rg-bar:has(.rg-bar__menu:popover-open) .rg-bar__chevron,
+.rg-bar__product[aria-expanded="true"] .rg-bar__chevron { transform: rotate(180deg); }
 
 /* A product's tile: its colour, its mark in the mark colour, never restyled. */
 .rg-bar__tile {
@@ -115,19 +124,26 @@
   margin: var(--space-1) 0 0;
   padding: var(--space-1) 0;
   overflow: hidden auto;
+  overscroll-behavior: contain;
   border: 1px solid var(--hairline-strong);
   background: var(--color-surface-elevated);
   color: var(--color-fg);
   font-family: var(--font-family-ui);
   transform-origin: top left;
+  transition:
+    opacity var(--duration-popover-out) var(--ease-out),
+    transform var(--duration-popover-out) var(--ease-out),
+    overlay var(--duration-popover-out) allow-discrete,
+    display var(--duration-popover-out) allow-discrete;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .rg-bar__menu:popover-open:not([data-instant]) {
-    transition: opacity var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-out);
-  }
-  @starting-style {
-    .rg-bar__menu:popover-open:not([data-instant]) { opacity: 0; transform: translateY(-4px) scale(0.98); }
-  }
+.rg-bar__menu:popover-open { transition-duration: var(--duration-popover-in); }
+.rg-bar__menu:not(:popover-open) { opacity: 0; transform: translateY(-4px) scale(0.96); }
+@starting-style {
+  .rg-bar__menu:popover-open { opacity: 0; transform: translateY(-4px) scale(0.96); }
+}
+.rg-bar__menu[data-instant] { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .rg-bar__menu, .rg-bar__chevron { transition: none; }
 }
 .rg-bar__item {
   display: flex;
@@ -138,6 +154,9 @@
   color: var(--color-fg);
   font-size: 0.9375rem;
   text-decoration: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-color var(--duration-fast) var(--ease-out);
 }
 .rg-bar__item:focus-visible { background: var(--hairline); }
 .rg-bar__menu .rg-bar__item:focus-visible { outline-offset: calc(-1 * var(--rg-ring-width)); }
@@ -172,8 +191,11 @@
   font-size: 0.9375rem;
   white-space: nowrap;
   text-decoration: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .rg-bar__item:hover { background: var(--hairline); }
   .rg-bar__links a:hover { text-decoration: underline; text-underline-offset: 0.35em; }
 }
@@ -198,7 +220,8 @@
 }
 
 @media (max-width: 48rem) {
-  .rg-bar { column-gap: 6px; block-size: 3.5rem; padding-inline: var(--space-2); }
+  :root { --rg-bar-height: 3.5rem; }
+  .rg-bar { column-gap: 6px; padding-inline: var(--space-2); }
   .rg-bar__crown svg { inline-size: 1.45rem; block-size: 1.2rem; }
   .rg-bar__product { gap: 6px; inline-size: 9rem; padding-inline: var(--space-1) 6px; font-size: 0.875rem; }
   .rg-bar__product .rg-bar__tile { inline-size: 1.25rem; block-size: 1.25rem; }

@@ -36,7 +36,8 @@ defmodule Mix.Tasks.RegentUi.Assets do
           "product_menu.mjs",
           "segmented.mjs",
           "status_word.mjs",
-          "tip.mjs"
+          "tip.mjs",
+          "vgpu_device.*"
         ],
         file <- Path.wildcard(Path.join(dependency, "assets/js/#{pattern}")) do
       File.cp!(file, Path.join(destination, Path.basename(file)))

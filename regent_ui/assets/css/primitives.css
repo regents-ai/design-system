@@ -31,10 +31,9 @@
    in --color-button-mark when the theme sets it; in light, two opposite Tangerine
    L-edges. Hover never takes a mark away (founder, 2026-10-19). Every button but a
    quiet one, a copy button, the theme toggle, a tab and one that shows something
-   rather than going on (`.rg-button--no-arrow`) carries an arrow. The site's motion
-   kit nudges the arrow on hover
-   (--rg-chevron-x) and gives the paint and label a little on press
-   (--rg-press-scale); the button's own box never moves, so a press held at its
+   rather than going on (`.rg-button--no-arrow`) carries an arrow. Pure CSS nudges
+   the arrow on fine-pointer hover and scales the paint and label to `--active-scale`
+   on press (`:active`); the button's own box never moves, so a press held at its
    edge still ends on the button. */
 /* About 40px tall with its label on one line. A row never squeezes a button below
    its label; a `.rg-button__label` wider than the whole row ends in an ellipsis. */
@@ -46,13 +45,24 @@
   border-radius: 0; cursor: pointer; overflow: visible;
   background: transparent; color: var(--rg-p-on-accent);
   text-decoration: none;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  touch-action: manipulation;
   /* Its own stacking root: the paint stays behind the label. */
   &::before {
     content: ""; position: absolute; inset: -1px; z-index: -1; pointer-events: none;
     transform: scale(var(--rg-press-scale, 1));
+    transition: transform 120ms var(--ease-out);
   }
 }
-.rg-button__label { position: relative; min-inline-size: 0; max-inline-size: 100%; overflow-x: clip; text-overflow: ellipsis; background: transparent; transform: scale(var(--rg-press-scale, 1)); }
+.rg-button__label {
+  position: relative; min-inline-size: 0; max-inline-size: 100%; overflow-x: clip; text-overflow: ellipsis;
+  background: transparent; transform: scale(var(--rg-press-scale, 1));
+  transition: transform 120ms var(--ease-out);
+}
+.rg-button:not(:disabled):not([disabled]):not([aria-disabled="true"]):active::before,
+.rg-button:not(:disabled):not([disabled]):not([aria-disabled="true"]):active > .rg-button__label {
+  transform: scale(var(--active-scale));
+}
 /* Registered private paint values interpolate colors and the diagonal inset.
    Public override properties remain inherited and unset on the host. */
 @property --rg-button-edge-ink { syntax: "<color>"; inherits: false; initial-value: #ff5b19; }
@@ -87,8 +97,9 @@
   background-color: var(--rg-p-accent);
   clip-path: polygon(var(--rg-cut-control) 0, 100% 0, 100% calc(100% - var(--rg-cut-control)), calc(100% - var(--rg-cut-control)) 100%, 0 100%, 0 var(--rg-cut-control));
   /* Base transitions reverse from the current paint on leave/interruption. */
-  transition: background-size 150ms ease, --rg-button-edge-ink 150ms ease,
-    --rg-button-cut-ink 150ms ease, --rg-button-cut-gap 150ms ease;
+  transition: background-size 150ms var(--ease-out), --rg-button-edge-ink 150ms var(--ease-out),
+    --rg-button-cut-ink 150ms var(--ease-out), --rg-button-cut-gap 150ms var(--ease-out),
+    transform 120ms var(--ease-out);
 }
 :root .rg-button.rg-button:where(:not(.rg-button--secondary):not(.rg-button--quiet)):is(:disabled, [disabled], [aria-disabled="true"])::before {
   --rg-button-edge-ink: var(--rg-p-disabled-fill);
@@ -96,16 +107,24 @@
   background-color: var(--rg-p-disabled-fill);
 }
 /* Light: two opposite L-edges, each running from its square corner to the cuts. */
-:root .rg-button:where(:not(.rg-button--secondary):not(.rg-button--quiet)):not(:disabled):not([disabled]):not([aria-disabled="true"]):is(:hover, :focus-visible)::before {
+:root .rg-button:where(:not(.rg-button--secondary):not(.rg-button--quiet)):not(:disabled):not([disabled]):not([aria-disabled="true"]):focus-visible::before {
   background-size:
     var(--rg-cut-control) var(--rg-cut-control), var(--rg-cut-control) var(--rg-cut-control),
     calc(100% - var(--rg-cut-control) + 1px) 1px, 1px calc(100% - var(--rg-cut-control) + 1px),
     calc(100% - var(--rg-cut-control) + 1px) 1px, 1px calc(100% - var(--rg-cut-control) + 1px), var(--rg-ring-tile) var(--rg-ring-tile), var(--rg-ring-tile) var(--rg-ring-tile);
 }
+@media (hover: hover) and (pointer: fine) {
+  :root .rg-button:where(:not(.rg-button--secondary):not(.rg-button--quiet)):not(:disabled):not([disabled]):not([aria-disabled="true"]):hover::before {
+    background-size:
+      var(--rg-cut-control) var(--rg-cut-control), var(--rg-cut-control) var(--rg-cut-control),
+      calc(100% - var(--rg-cut-control) + 1px) 1px, 1px calc(100% - var(--rg-cut-control) + 1px),
+      calc(100% - var(--rg-cut-control) + 1px) 1px, 1px calc(100% - var(--rg-cut-control) + 1px), var(--rg-ring-tile) var(--rg-ring-tile), var(--rg-ring-tile) var(--rg-ring-tile);
+  }
+}
 /* Dark when dark is showing (chosen, or no choice made and the device does not ask
    for light): Powder Blue marks at the square corners, Tangerine along the cuts, or
    both in the theme's --color-button-mark where its plate would hide them. */
-:root:is([data-theme="dark"], :not([data-theme])) .rg-button:where(:not(.rg-button--secondary):not(.rg-button--quiet)):not(:disabled):not([disabled]):not([aria-disabled="true"]):is(:hover, :focus-visible)::before {
+:root:is([data-theme="dark"], :not([data-theme])) .rg-button:where(:not(.rg-button--secondary):not(.rg-button--quiet)):not(:disabled):not([disabled]):not([aria-disabled="true"]):focus-visible::before {
   --rg-button-edge-ink: var(--color-button-mark, var(--rg-button-mark-color, var(--palette-powder-blue, #aecacd)));
   --rg-button-cut-ink: var(--color-button-mark, var(--rg-button-mark-color, var(--palette-tangerine-tango, #ff5b19)));
   background-size:
@@ -113,14 +132,34 @@
     var(--rg-cut-control) 1px, 1px var(--rg-cut-control),
     var(--rg-cut-control) 1px, 1px var(--rg-cut-control), var(--rg-ring-tile) var(--rg-ring-tile), var(--rg-ring-tile) var(--rg-ring-tile);
 }
+@media (hover: hover) and (pointer: fine) {
+  :root:is([data-theme="dark"], :not([data-theme])) .rg-button:where(:not(.rg-button--secondary):not(.rg-button--quiet)):not(:disabled):not([disabled]):not([aria-disabled="true"]):hover::before {
+    --rg-button-edge-ink: var(--color-button-mark, var(--rg-button-mark-color, var(--palette-powder-blue, #aecacd)));
+    --rg-button-cut-ink: var(--color-button-mark, var(--rg-button-mark-color, var(--palette-tangerine-tango, #ff5b19)));
+    background-size:
+      var(--rg-cut-control) var(--rg-cut-control), var(--rg-cut-control) var(--rg-cut-control),
+      var(--rg-cut-control) 1px, 1px var(--rg-cut-control),
+      var(--rg-cut-control) 1px, 1px var(--rg-cut-control), var(--rg-ring-tile) var(--rg-ring-tile), var(--rg-ring-tile) var(--rg-ring-tile);
+  }
+}
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme]) .rg-button:where(:not(.rg-button--secondary):not(.rg-button--quiet)):not(:disabled):not([disabled]):not([aria-disabled="true"]):is(:hover, :focus-visible)::before {
+  :root:not([data-theme]) .rg-button:where(:not(.rg-button--secondary):not(.rg-button--quiet)):not(:disabled):not([disabled]):not([aria-disabled="true"]):focus-visible::before {
     --rg-button-edge-ink: var(--rg-button-active-border);
     --rg-button-cut-ink: transparent;
     background-size:
       var(--rg-cut-control) var(--rg-cut-control), var(--rg-cut-control) var(--rg-cut-control),
       calc(100% - var(--rg-cut-control) + 1px) 1px, 1px calc(100% - var(--rg-cut-control) + 1px),
       calc(100% - var(--rg-cut-control) + 1px) 1px, 1px calc(100% - var(--rg-cut-control) + 1px), var(--rg-ring-tile) var(--rg-ring-tile), var(--rg-ring-tile) var(--rg-ring-tile);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :root:not([data-theme]) .rg-button:where(:not(.rg-button--secondary):not(.rg-button--quiet)):not(:disabled):not([disabled]):not([aria-disabled="true"]):hover::before {
+      --rg-button-edge-ink: var(--rg-button-active-border);
+      --rg-button-cut-ink: transparent;
+      background-size:
+        var(--rg-cut-control) var(--rg-cut-control), var(--rg-cut-control) var(--rg-cut-control),
+        calc(100% - var(--rg-cut-control) + 1px) 1px, 1px calc(100% - var(--rg-cut-control) + 1px),
+        calc(100% - var(--rg-cut-control) + 1px) 1px, 1px calc(100% - var(--rg-cut-control) + 1px), var(--rg-ring-tile) var(--rg-ring-tile), var(--rg-ring-tile) var(--rg-ring-tile);
+    }
   }
 }
 /* Keyboard focus on a cut button: a ring --rg-ring-width wide, --rg-ring-offset
@@ -161,6 +200,7 @@
   content: ""; flex: 0 0 1em; width: 1em; height: 1em; background: currentColor;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E") center / contain no-repeat;
   transform: translateX(var(--rg-chevron-x, 0px)) scale(var(--rg-press-scale, 1));
+  transition: transform 150ms var(--ease-out);
   pointer-events: none;
 }
 /* A button that opens another site in a new tab points its arrow up and right, and
@@ -169,17 +209,44 @@
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10'/%3E%3Cpath d='M7 17 17 7'/%3E%3C/svg%3E") center / contain no-repeat;
   transform: translate(var(--rg-chevron-x, 0px), calc(-1 * var(--rg-chevron-x, 0px))) scale(var(--rg-press-scale, 1));
 }
-.rg-button.rg-button, .rg-button.rg-button:is(:hover, :focus-visible) { text-decoration: none; }
+@media (hover: hover) and (pointer: fine) {
+  .rg-button:where(:not(.rg-button--quiet):not(.rg-button--no-arrow):not(.rg-copy):not(.rg-theme-toggle):not([role="tab"])):not(:disabled):not([disabled]):not([aria-disabled="true"]):hover::after {
+    transform: translateX(3px);
+  }
+  .rg-button[target="_blank"]:not(:disabled):not([disabled]):not([aria-disabled="true"]):hover::after {
+    transform: translate(2.5px, -2.5px);
+  }
+}
+.rg-button:where(:not(.rg-button--quiet):not(.rg-button--no-arrow):not(.rg-copy):not(.rg-theme-toggle):not([role="tab"])):not(:disabled):not([disabled]):not([aria-disabled="true"]):active::after {
+  transform: translateX(2px) scale(var(--active-scale));
+  transition-duration: 100ms;
+}
+.rg-button[target="_blank"]:not(:disabled):not([disabled]):not([aria-disabled="true"]):active::after {
+  transform: translate(1.5px, -1.5px) scale(var(--active-scale));
+  transition-duration: 100ms;
+}
+.rg-button.rg-button, .rg-button.rg-button:focus-visible { text-decoration: none; }
+@media (hover: hover) and (pointer: fine) {
+  .rg-button.rg-button:hover { text-decoration: none; }
+}
 .rg-button--secondary, .rg-button--quiet { color: var(--rg-p-text); }
-.rg-button--secondary::before { background: var(--rg-p-surface); border: 1px solid var(--rg-p-control-border); border-radius: var(--radius); }
+.rg-button--secondary::before {
+  background: var(--rg-p-surface); border: 1px solid var(--rg-p-control-border); border-radius: var(--radius);
+  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), transform 120ms var(--ease-out);
+}
+.rg-button--quiet, .rg-copy {
+  transition: color 150ms var(--ease-out), background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), transform 120ms var(--ease-out);
+}
 .rg-button--quiet::before { display: none; }
-.rg-button--quiet:hover:not(:disabled):not([aria-disabled="true"]) { text-decoration: underline; text-underline-offset: .2em; }
+@media (hover: hover) and (pointer: fine) {
+  .rg-button--quiet:hover:not(:disabled):not([aria-disabled="true"]) { text-decoration: underline; text-underline-offset: .2em; }
+}
 .rg-button.rg-theme-toggle::before, .rg-button.rg-theme-toggle::after { display: none; }
 .rg-button[hidden] { display: none; }
 .rg-button:is(:disabled, [disabled], [aria-disabled="true"]) { cursor: default; color: var(--rg-p-muted); }
 .rg-button--secondary:is(:disabled, [disabled], [aria-disabled="true"])::before { background: var(--rg-p-disabled-fill); }
 @media (prefers-reduced-motion: reduce) {
-  .rg-button::before { transition: none !important; }
+  .rg-button::before, .rg-button__label, .rg-button::after, .rg-button--quiet, .rg-copy { transition: none !important; }
   .rg-button::before, .rg-button__label { transform: none !important; }
   .rg-button::after { transform: none !important; }
   .rg-button[target="_blank"]::after { transform: none !important; }
@@ -206,17 +273,38 @@
   border: 1px solid transparent; border-radius: 0;
   background: var(--color-bg, transparent); color: var(--color-fg-muted, currentColor);
   cursor: pointer;
-  transition: color 120ms ease, border-color 120ms ease;
+  transition: color 120ms var(--ease-out), border-color 120ms var(--ease-out);
 }
-.rg-copy--icon svg { grid-area: 1 / 1; inline-size: 1.125rem; block-size: 1.125rem; transition: transform 160ms cubic-bezier(.23, 1, .32, 1); }
-.rg-copy--icon:is(:hover, :focus-visible) { border-color: var(--color-border, currentColor); color: var(--color-fg, currentColor); }
+.rg-copy--icon svg { grid-area: 1 / 1; inline-size: 1.125rem; block-size: 1.125rem; transition: transform 160ms var(--ease-out); }
+.rg-copy--icon:focus-visible { border-color: var(--color-border, currentColor); color: var(--color-fg, currentColor); outline: 2px solid var(--color-fg, currentColor); outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) {
+  .rg-copy--icon:hover { border-color: var(--color-border, currentColor); color: var(--color-fg, currentColor); }
   .rg-copy--icon:hover svg { transform: scale(1.08); }
 }
 .rg-copy--icon:active svg { transform: scale(.88); transition-duration: 100ms; }
-.rg-copy--icon:focus-visible { outline: 2px solid var(--color-fg, currentColor); outline-offset: 2px; }
-.rg-copy--icon[data-copy-state="copied"] { color: var(--color-success, currentColor); }
+.rg-copy--icon[data-copy-state="copied"],
+.rg-copy--icon[data-copy-state="selected"] { color: var(--color-success, currentColor); }
 .rg-copy--icon[data-copy-state="failed"] { color: var(--color-error, currentColor); }
+/* When the browser declines clipboard write, reveal a square ruled box to copy manually. */
+.rg-copy-fallback {
+  display: grid; gap: 6px; margin-block-start: var(--space-1); padding: 10px 12px;
+  border: 1px solid var(--color-border, currentColor); border-radius: var(--radius);
+  background: var(--color-surface, transparent); color: var(--color-fg, currentColor); text-align: start;
+}
+.rg-copy-fallback__head {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-1);
+  font-size: var(--type-caption-size); color: var(--color-fg-muted, currentColor);
+}
+.rg-copy-fallback__close {
+  padding: 2px var(--space-1); border: 1px solid currentColor; border-radius: var(--radius);
+  background: transparent; color: inherit; font: inherit; cursor: pointer;
+}
+.rg-copy-fallback__field {
+  width: 100%; min-width: 0; padding: var(--space-1) 10px;
+  border: 1px solid var(--color-border, currentColor); border-radius: var(--radius);
+  background: var(--color-bg, transparent); color: var(--color-fg, currentColor);
+  font-family: var(--font-family-mono); font-size: var(--type-caption-size); line-height: 1.45; resize: vertical;
+}
 /* An address, ENS name, short address or transaction hash, then its copy icon and
    its arrow to Basescan, the three tight together. */
 /* An address keeps its own letters: a site's uppercase, small-caps or spaced-out
@@ -258,8 +346,12 @@
   inline-size: 1.75rem; block-size: 1.75rem; min-inline-size: 0; min-block-size: 1.75rem; padding: 0;
   border: 1px solid transparent; background: transparent; color: var(--color-fg-muted, currentColor);
 }
-.rg-address .rg-copy--icon:is(:hover, :focus-visible) { border-color: var(--color-border, currentColor); color: var(--color-fg, currentColor); }
-.rg-address .rg-copy--icon[data-copy-state="copied"] { color: var(--color-success, currentColor); }
+.rg-address .rg-copy--icon:focus-visible { border-color: var(--color-border, currentColor); color: var(--color-fg, currentColor); }
+@media (hover: hover) and (pointer: fine) {
+  .rg-address .rg-copy--icon:hover { border-color: var(--color-border, currentColor); color: var(--color-fg, currentColor); }
+}
+.rg-address .rg-copy--icon[data-copy-state="copied"],
+.rg-address .rg-copy--icon[data-copy-state="selected"] { color: var(--color-success, currentColor); }
 .rg-address .rg-copy--icon[data-copy-state="failed"] { color: var(--color-error, currentColor); }
 .rg-address .rg-copy--icon svg { inline-size: 1rem; block-size: 1rem; }
 /* The arrow looks and moves like the copy icon beside it: quiet until pointed at,
@@ -268,15 +360,15 @@
   display: inline-grid; place-items: center; flex: none; box-sizing: border-box;
   inline-size: 1.75rem; block-size: 1.75rem; border: 1px solid transparent;
   color: var(--color-fg-muted, currentColor); text-decoration: none;
-  transition: color 120ms ease, border-color 120ms ease;
+  transition: color 120ms var(--ease-out), border-color 120ms var(--ease-out);
 }
-.rg-address__explorer svg { inline-size: 1rem; block-size: 1rem; transition: transform 160ms cubic-bezier(.23, 1, .32, 1); }
-.rg-address__explorer:is(:hover, :focus-visible) { border-color: var(--color-border, currentColor); color: var(--color-fg, currentColor); }
+.rg-address__explorer svg { inline-size: 1rem; block-size: 1rem; transition: transform 160ms var(--ease-out); }
+.rg-address__explorer:focus-visible { border-color: var(--color-border, currentColor); color: var(--color-fg, currentColor); outline: 2px solid var(--color-fg, currentColor); outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) {
+  .rg-address__explorer:hover { border-color: var(--color-border, currentColor); color: var(--color-fg, currentColor); }
   .rg-address__explorer:hover svg { transform: translate(1.5px, -1.5px); }
 }
 .rg-address__explorer:active svg { transform: scale(.88); transition-duration: 100ms; }
-.rg-address__explorer:focus-visible { outline: 2px solid var(--color-fg, currentColor); outline-offset: 2px; }
 /* A finger's 44 px around the words and the icon, apart from each other, without
    making the line taller. */
 @media (hover: none), (pointer: coarse) {
@@ -287,7 +379,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .rg-copy--icon, .rg-copy--icon svg, .rg-address__explorer, .rg-address__explorer svg { transition: none; }
-  :is(.rg-copy--icon, .rg-address__explorer):is(:hover, :active) svg { transform: none; }
+  :is(.rg-copy--icon, .rg-address__explorer) svg { transform: none !important; }
 }
 .rg-button:focus-visible, .rg-disclosure > summary:focus-visible,
 .rg-field :is(input, select, textarea):focus-visible { outline: var(--rg-ring-width) solid var(--color-focus); outline-offset: var(--rg-ring-offset); }
@@ -329,11 +421,15 @@
 .rg-empty { display: grid; gap: var(--space-2); padding: var(--container-padding); text-align: start; }
 .rg-empty-title { margin: 0; font-family: var(--font-family-title); font-weight: 400; font-synthesis: none; }
 .rg-disclosure { padding: 0; border-block-end: 1px solid var(--rg-p-border); }
-.rg-disclosure > summary { display: flex; align-items: center; gap: var(--space-2); min-height: 4rem; padding-block: var(--space-2); cursor: pointer; list-style: none; box-sizing: border-box; }
+.rg-disclosure > summary {
+  display: flex; align-items: center; gap: var(--space-2); min-height: 4rem; padding-block: var(--space-2);
+  cursor: pointer; list-style: none; box-sizing: border-box;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
 .rg-disclosure-index { flex: 0 0 2rem; font-family: var(--font-family-ui); font-size: .8125rem; }
 .rg-disclosure-title { flex: 1; min-inline-size: 0; overflow-wrap: anywhere; font-family: var(--font-family-title); font-weight: 400; font-synthesis: none; }
 .rg-disclosure > summary::-webkit-details-marker { display: none; }
-.rg-chevron { flex: 0 0 auto; font-size: 1.5em; transform: rotate(0); }
+.rg-chevron { flex: 0 0 auto; font-size: 1.5em; transform: rotate(0); transition: transform var(--duration-popover-in) var(--ease-out); }
 .rg-disclosure[open] > summary .rg-chevron { transform: rotate(180deg); }
 .rg-disclosure-body { padding-block: var(--space-1) var(--space-3); overflow-wrap: anywhere; }
 .rg-disclosure--indexed > .rg-disclosure-body { padding-inline-start: calc(2rem + var(--space-2)); }
@@ -345,18 +441,21 @@
   display: inline-grid; place-items: center; inline-size: 2rem; block-size: 2rem;
   min-width: 0; min-height: 0; margin: -0.25rem; padding: 0; border: 0; border-radius: 50%;
   background: transparent; color: var(--rg-p-muted); cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-out);
 }
 .rg-tip .rg-tip-button svg { inline-size: 1.125rem; block-size: 1.125rem; }
 .rg-tip .rg-tip-button:focus-visible { outline: 2px solid var(--rg-p-text); outline-offset: 0; }
-@media (hover: hover) { .rg-tip .rg-tip-button:hover { color: var(--rg-p-text); } }
+@media (hover: hover) and (pointer: fine) { .rg-tip .rg-tip-button:hover { color: var(--rg-p-text); } }
 @media (pointer: coarse) { .rg-tip .rg-tip-button { inline-size: 2.75rem; block-size: 2.75rem; margin: -0.625rem; } }
 /* A figure that opens its own words: it reads as the text around it, with a dotted
    underline saying there is more. */
-.rg-tip .rg-tip-button.rg-tip-button--figure,
-.rg-tip .rg-tip-button.rg-tip-button--figure:hover {
+.rg-tip .rg-tip-button.rg-tip-button--figure {
   display: inline; inline-size: auto; block-size: auto; margin: 0; border-radius: 0;
   color: inherit; font: inherit; letter-spacing: inherit; cursor: help;
   text-decoration: underline dotted; text-decoration-color: var(--rg-p-muted); text-underline-offset: 0.2em;
+}
+@media (hover: hover) and (pointer: fine) {
+  .rg-tip .rg-tip-button.rg-tip-button--figure:hover { color: inherit; }
 }
 .rg-tip-body {
   inline-size: max-content;
@@ -365,7 +464,19 @@
   background: var(--color-surface-elevated, var(--rg-p-surface)); color: var(--rg-p-text);
   font-family: var(--font-family-ui, inherit); font-size: .875rem; font-weight: 400; line-height: 1.4;
   letter-spacing: normal; text-align: start; text-transform: none; overflow-wrap: anywhere;
+  transform-origin: bottom left;
+  transition:
+    opacity var(--duration-popover-out) var(--ease-out),
+    transform var(--duration-popover-out) var(--ease-out),
+    overlay var(--duration-popover-out) allow-discrete,
+    display var(--duration-popover-out) allow-discrete;
 }
+.rg-tip-body:popover-open { transition-duration: var(--duration-popover-in); }
+.rg-tip-body:not(:popover-open) { opacity: 0; transform: translateY(3px) scale(0.96); }
+@starting-style {
+  .rg-tip-body:popover-open { opacity: 0; transform: translateY(3px) scale(0.96); }
+}
+.rg-tip-body[data-instant] { transition: none; }
 /* Anchor each tip to its own button so it stays pinned inside modals and scrolls. */
 @supports (anchor-scope: --rg-tip) {
   .rg-tip { anchor-scope: --rg-tip; }
@@ -384,7 +495,9 @@
 
 /* Product-wide reduced-motion rules may use !important durations. */
 .rg-disclosure > summary:focus-visible .rg-chevron { transition: none !important; }
-@media (prefers-reduced-motion: reduce) { .rg-chevron { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) {
+  .rg-chevron, .rg-tip-body, .rg-pill-select > summary::after, .rg-pill-select:not(details)::after, .rg-select::after { transition: none !important; }
+}
 
 .rg-field select {
   --rg-select-chevron-inset: 24px;
@@ -394,7 +507,32 @@
     linear-gradient(135deg in oklch, transparent 42%, currentColor 42%, currentColor 58%, transparent 58%);
   background-position: right calc(var(--rg-select-chevron-inset) + 6px) center, right var(--rg-select-chevron-inset) center;
   background-size: 6px 6px; background-repeat: no-repeat;
+  cursor: pointer;
 }
+
+/* Shared rectangular select wrapper (`.rg-select`): pairs with `.rg-pill-select`
+   so every app renders the same inset SVG chevron and open rotation while matching
+   adjacent text inputs and square buttons. */
+:where(.rg-select) {
+  position: relative; display: inline-flex; align-items: center;
+  max-inline-size: 100%; min-inline-size: 0;
+  color: var(--rg-p-text, var(--color-fg, currentColor));
+}
+:where(.rg-select > select) {
+  inline-size: 100%; block-size: 100%; min-inline-size: 0; min-height: 2.75rem;
+  padding: 0.45rem 2.5rem 0.45rem 0.75rem;
+  border: 1px solid var(--rg-p-control-border, var(--color-border, currentColor)); border-radius: var(--radius);
+  background: var(--rg-p-surface, var(--color-surface, transparent)); color: inherit; font: inherit; cursor: pointer;
+  appearance: none; -webkit-appearance: none;
+}
+.rg-select > select:focus-visible { outline: var(--rg-ring-width) solid var(--color-focus); outline-offset: var(--rg-ring-offset); }
+.rg-select::after {
+  content: ""; position: absolute; top: 50%; inset-inline-end: 0.75rem; width: 16px; height: 16px; margin-top: -8px;
+  background: currentColor; pointer-events: none;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform var(--duration-popover-in) var(--ease-out);
+}
+.rg-select:has(select:open)::after { transform: rotate(180deg); }
 
 /* A pill dropdown for filter and toolbar rows: fully rounded, its arrow drawn 16px in,
    in the text's colour. Wrap a select in it, or put the class on a details whose summary
@@ -406,6 +544,8 @@
   padding: 8px 40px 8px 18px; border: 1px solid var(--rg-p-control-border); border-radius: calc(var(--pill-h) / 2);
   background: var(--rg-p-surface); color: var(--rg-p-text); font: inherit; cursor: pointer;
   appearance: none; -webkit-appearance: none; list-style: none;
+  user-select: none; -webkit-user-select: none;
+  transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
 }
 .rg-pill-select > summary { position: relative; }
 .rg-pill-select > summary::-webkit-details-marker { display: none; }
@@ -413,7 +553,10 @@
   content: ""; position: absolute; top: 50%; right: 16px; width: 16px; height: 16px; margin-top: -8px;
   background: currentColor; pointer-events: none;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform var(--duration-popover-in) var(--ease-out);
 }
+.rg-pill-select[open] > summary::after,
+.rg-pill-select:has(select:open)::after { transform: rotate(180deg); }
 .rg-pill-select:not(details) { color: var(--rg-p-text); }
 /* The ring follows the pill's round ends: its radius is the pill's plus the offset. */
 .rg-pill-select > :is(select, summary):focus-visible { outline: var(--rg-ring-width) solid var(--color-focus); outline-offset: var(--rg-ring-offset); }
@@ -451,6 +594,8 @@
   .rg-field :is(input, select, textarea) { border-color: CanvasText; }
   .rg-field [aria-invalid="true"] { outline: 1px solid CanvasText; outline-offset: -2px; }
   .rg-field select { appearance: auto; background-image: none; }
+  .rg-select > select { appearance: auto; padding-inline-end: 0.75rem; }
+  .rg-select::after { display: none; }
   .rg-pill-select > select { appearance: auto; padding-right: 18px; }
   .rg-pill-select:not(details)::after { display: none; }
   .rg-pill-select > summary::after { background: ButtonText; }
@@ -475,12 +620,14 @@
   color: var(--color-fg-muted, currentColor); cursor: pointer; -webkit-tap-highlight-color: transparent;
   transition: color 120ms ease, border-color 120ms ease;
 }
-.rg-last-read .rg-last-read__again svg { inline-size: 1rem; block-size: 1rem; transition: transform 160ms cubic-bezier(.23, 1, .32, 1); }
-.rg-last-read .rg-last-read__again:not(:disabled):is(:hover, :focus-visible) { border-color: var(--color-border, currentColor); color: var(--color-fg, currentColor); }
+.rg-last-read .rg-last-read__again svg { inline-size: 1rem; block-size: 1rem; transition: transform 160ms var(--ease-out); }
+.rg-last-read .rg-last-read__again:not(:disabled):focus-visible { border-color: var(--color-border, currentColor); color: var(--color-fg, currentColor); outline: 2px solid var(--color-fg, currentColor); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .rg-last-read .rg-last-read__again:not(:disabled):hover { border-color: var(--color-border, currentColor); color: var(--color-fg, currentColor); }
+}
 /* A page may rest the icon (`disabled`) while its own limit on presses runs. */
 .rg-last-read .rg-last-read__again:disabled { cursor: default; opacity: .4; }
 .rg-last-read .rg-last-read__again:not(:disabled):active svg { transform: scale(.88); transition-duration: 100ms; }
-.rg-last-read .rg-last-read__again:focus-visible { outline: 2px solid var(--color-fg, currentColor); outline-offset: 2px; }
 .rg-last-read .rg-last-read__again.phx-click-loading svg { animation: rg-last-read-turn 700ms linear infinite; }
 @keyframes rg-last-read-turn { to { transform: rotate(360deg); } }
 @media (hover: none), (pointer: coarse) {
@@ -522,7 +669,7 @@
 .rg-status-word__word[data-arriving] { opacity: 0; translate: 0 4px; transition: none; }
 .rg-status-word__gone > * {
   opacity: 0; translate: 0 -4px;
-  transition: opacity var(--duration-fast) var(--ease-in), translate var(--duration-fast) var(--ease-in);
+  transition: opacity var(--duration-fast) var(--ease-out), translate var(--duration-fast) var(--ease-out);
   @starting-style { opacity: 1; translate: 0 0; }
 }
 /* A step's mark: a dashed ring while it waits, then a tick that draws in. */
@@ -551,21 +698,15 @@
    still for a key press (the radio then shows keyboard focus) and under reduced
    motion. The motion kit marks the control data-travel="kit" when it moves them
    itself, with the stretch that leads with the new side. */
-@property --rg-travel-start { syntax: "<number>"; inherits: true; initial-value: 0; }
-@property --rg-travel-end { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --rg-travel-start { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --rg-travel-end { syntax: "<number>"; inherits: false; initial-value: 1; }
 .rg-segmented {
   --rg-segment-h: 2.5rem; --rg-shape-cut: var(--rg-cut-control);
   position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
   inline-size: max-content; min-inline-size: min(100%, calc(var(--rg-segments) * 4rem)); max-inline-size: 100%;
   block-size: var(--rg-segment-h); margin: 0; padding: 0; border: 0; box-sizing: border-box;
   color: var(--color-fg); font-family: var(--font-family-ui); font-size: var(--type-label-size); line-height: var(--type-label-line);
-  transition: --rg-travel-start var(--duration-base) var(--ease-out), --rg-travel-end var(--duration-base) var(--ease-out);
 }
-.rg-segmented:has(> .rg-segmented__cell:nth-of-type(2) > :checked) { --rg-travel-start: 1; --rg-travel-end: 2; }
-.rg-segmented:has(> .rg-segmented__cell:nth-of-type(3) > :checked) { --rg-travel-start: 2; --rg-travel-end: 3; }
-.rg-segmented:has(> .rg-segmented__cell:nth-of-type(4) > :checked) { --rg-travel-start: 3; --rg-travel-end: 4; }
-.rg-segmented:has(> .rg-segmented__cell:nth-of-type(5) > :checked) { --rg-travel-start: 4; --rg-travel-end: 5; }
-.rg-segmented:is([data-travel="kit"], :has(:focus-visible)) { transition: none; }
 .rg-segmented__track {
   --rg-inner-cut: max(0px, calc(var(--rg-cut-control) - var(--rg-cut-nest) * 1px));
   position: absolute; inset: 0; pointer-events: none;
@@ -582,7 +723,13 @@
   position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: calc(100% / var(--rg-segments));
   background: var(--color-chosen); transform-origin: left;
   transform: translateX(calc(var(--rg-travel-start) * 100%)) scaleX(calc(var(--rg-travel-end) - var(--rg-travel-start)));
+  transition: --rg-travel-start var(--duration-base) var(--ease-out), --rg-travel-end var(--duration-base) var(--ease-out);
 }
+.rg-segmented:has(> .rg-segmented__cell:nth-of-type(2) > :checked) .rg-segmented__indicator { --rg-travel-start: 1; --rg-travel-end: 2; }
+.rg-segmented:has(> .rg-segmented__cell:nth-of-type(3) > :checked) .rg-segmented__indicator { --rg-travel-start: 2; --rg-travel-end: 3; }
+.rg-segmented:has(> .rg-segmented__cell:nth-of-type(4) > :checked) .rg-segmented__indicator { --rg-travel-start: 3; --rg-travel-end: 4; }
+.rg-segmented:has(> .rg-segmented__cell:nth-of-type(5) > :checked) .rg-segmented__indicator { --rg-travel-start: 4; --rg-travel-end: 5; }
+.rg-segmented:is([data-travel="kit"], :has(:focus-visible)) .rg-segmented__indicator { transition: none; }
 .rg-segmented:dir(rtl) .rg-segmented__indicator {
   transform-origin: right;
   transform: translateX(calc(var(--rg-travel-start) * -100%)) scaleX(calc(var(--rg-travel-end) - var(--rg-travel-start)));
@@ -590,6 +737,7 @@
 .rg-segmented__cell {
   position: relative; display: grid; place-items: center; min-inline-size: 0;
   padding-inline: var(--space-2); cursor: pointer; white-space: nowrap;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 }
 .rg-segmented__cell:has(:checked) { color: var(--color-fg-on-chosen); }
 .rg-segmented__input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; appearance: none; }
@@ -629,6 +777,8 @@
 .rg-tabs .rg-tabs__tab {
   position: relative; display: inline-flex; flex: none; align-items: center;
   min-block-size: 2.25rem; color: var(--color-fg-muted); text-decoration: none; white-space: nowrap;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  transition: color var(--duration-fast) var(--ease-out);
 }
 .rg-tabs .rg-tabs__tab[aria-current="page"] { color: var(--color-fg); }
 .rg-tabs .rg-tabs__tab[aria-current="page"]::after {
@@ -661,7 +811,7 @@
   .rg-tabs .rg-tabs__tab { min-block-size: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .rg-segmented { transition: none; }
+  .rg-segmented__indicator { transition: none; }
 }
 @media (forced-colors: active) {
   .rg-segmented { border: 1px solid ButtonText; }
@@ -734,14 +884,29 @@
   margin: auto; padding: var(--space-0); border: 1px solid var(--color-border); border-radius: 0;
   background: var(--color-surface-elevated, var(--color-surface)); color: var(--color-fg);
   box-shadow: var(--rg-layer-tip-shadow);
+  overscroll-behavior: contain;
   font-family: var(--font-family-ui); font-size: var(--type-label-size); line-height: var(--type-label-line);
+  transform-origin: top left;
+  transition:
+    opacity var(--duration-popover-out) var(--ease-out),
+    transform var(--duration-popover-out) var(--ease-out),
+    overlay var(--duration-popover-out) allow-discrete,
+    display var(--duration-popover-out) allow-discrete;
 }
-.rg-crumbs__menu:popover-open { display: grid; }
+.rg-crumbs__menu:popover-open { display: grid; transition-duration: var(--duration-popover-in); }
+.rg-crumbs__menu:not(:popover-open) { opacity: 0; transform: translateY(-4px) scale(0.96); }
+@starting-style {
+  .rg-crumbs__menu:popover-open { opacity: 0; transform: translateY(-4px) scale(0.96); }
+}
+.rg-crumbs__menu[data-instant] { transition: none; }
 .rg-crumbs__menu a {
   display: flex; align-items: center; gap: .5rem; min-block-size: 2.5rem; padding-inline: var(--space-2);
   color: inherit; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  transition: background-color var(--duration-fast) var(--ease-out);
 }
-.rg-crumbs__menu a:hover { background: var(--hairline); }
+@media (hover: hover) and (pointer: fine) {
+  .rg-crumbs__menu a:hover { background: var(--hairline); }
+}
 .rg-crumbs__menu a:focus-visible { outline: var(--rg-ring-width) solid var(--color-focus); outline-offset: calc(-1 * var(--rg-ring-width)); }
 @supports (position-area: block-end) {
   .rg-crumbs__menu { inset: auto; margin: var(--space-1) 0; position-area: block-end span-inline-end; position-try-fallbacks: flip-inline; }
@@ -765,7 +930,7 @@
   .rg-crumbs .rg-crumbs__beside { inline-size: 44px; }
   .rg-crumbs__menu a { min-block-size: 44px; }
 }
-@media (prefers-reduced-motion: reduce) { .rg-crumbs__chip { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .rg-crumbs__chip, .rg-crumbs__menu { transition: none; } }
 @media (forced-colors: active) {
   .rg-crumbs__chip::before { display: none; }
   .rg-crumbs__chip { border: 1px solid CanvasText; }

@@ -22,20 +22,22 @@
   /* A feature card keeps its art still; on interaction a single sweep travels
      the panel edge layer, which is exactly the visible border, chamfers
      included. The conic band overlays the base edge color; the rest of the
-     turn stays transparent so the border reads ruled, not glowing. */
-  .rg-feature:is(:hover, :focus-within) > .rg-panel::before {
+     turn stays transparent so the border reads ruled, not glowing. Hover is
+     gated to fine pointers so mobile Safari taps never leave a paint loop running. */
+  .rg-feature:focus-within > .rg-panel::before {
     background-image: conic-gradient(from var(--rg-edge-angle) in oklch,
       transparent 0turn .84turn,
       color-mix(in srgb, color-mix(in srgb, var(--rg-shimmer-color, var(--palette-tangerine-tango, #ff5b19)) 75%, var(--palette-platinum, #e5e3d2)) 24%, transparent) .92turn,
       transparent 1turn);
     animation: rg-edge-ripple calc(var(--rg-shimmer-duration, 1.15s) * 2) linear infinite;
   }
-  /* Mobile Safari can retain :hover after a tap. Do not leave a paint loop
-     running; an actual keyboard focus indicator remains available on touch. */
-  @media (hover: none), (pointer: coarse) {
-    .rg-feature:not(:has(:focus-visible)) > .rg-panel::before {
-      background-image: none;
-      animation: none;
+  @media (hover: hover) and (pointer: fine) {
+    .rg-feature:hover > .rg-panel::before {
+      background-image: conic-gradient(from var(--rg-edge-angle) in oklch,
+        transparent 0turn .84turn,
+        color-mix(in srgb, color-mix(in srgb, var(--rg-shimmer-color, var(--palette-tangerine-tango, #ff5b19)) 75%, var(--palette-platinum, #e5e3d2)) 24%, transparent) .92turn,
+        transparent 1turn);
+      animation: rg-edge-ripple calc(var(--rg-shimmer-duration, 1.15s) * 2) linear infinite;
     }
   }
 }
@@ -190,8 +192,13 @@
 .rg-feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; }
 .rg-feature { display: grid; grid-row: span 3; grid-template-rows: subgrid; min-inline-size: 0; gap: 0; }
 .rg-feature__face { display: grid; grid-row: span 2; grid-template-rows: subgrid; gap: 0; }
-.rg-feature:is(:hover, :focus-within) > .rg-panel {
+.rg-feature:focus-within > .rg-panel {
   --rg-panel-edge: color-mix(in srgb, var(--rg-panel-ink) 38%, var(--rg-panel-fill));
+}
+@media (hover: hover) and (pointer: fine) {
+  .rg-feature:hover > .rg-panel {
+    --rg-panel-edge: color-mix(in srgb, var(--rg-panel-ink) 38%, var(--rg-panel-fill));
+  }
 }
 .rg-feature__caption { min-block-size: 7rem; margin-block-start: 1px; padding: var(--rg-panel-padding); overflow-wrap: anywhere; }
 .rg-feature__caption p { margin: 0; }

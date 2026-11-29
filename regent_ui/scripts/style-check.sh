@@ -123,6 +123,134 @@ done | emit gradient
 # Motion is transform and opacity. A test's expected values are not motion.
 search assets -g '*.{js,mjs,ts,tsx}' -g '!*.test.*' '\b(left|top|width|height|margin[A-Za-z]*):\s*\[' | emit motion
 
+# Hover effects stay inside @media (hover: hover) so taps on touch screens never stick.
+files assets -g '*.css' | while IFS= read -r file; do
+  perl -0777 -ne '
+    my @lines = split /\n/, $_, -1;
+    my $raw = $_;
+    s{/\*.*?\*/}{ (my $c = $&) =~ s/[^\n]/ /g; $c }gse;
+    my @hover_stack;
+    my $hover_depth = 0;
+    my $pos = 0;
+    my $buf = "";
+    my $buf_start = 0;
+    while ($pos < length($_)) {
+      my $c = substr($_, $pos, 1);
+      if ($c eq "{") {
+        my $prelude = $buf;
+        my $is_hover_media = ($prelude =~ /\@media\b[^{]*hover\s*:\s*hover/i) ? 1 : 0;
+        if (!$is_hover_media && $hover_depth == 0 && $prelude =~ /:hover\b/i) {
+          my $idx = index(lc($prelude), ":hover");
+          my $line = 1 + (substr($_, 0, $buf_start + $idx) =~ tr/\n//);
+          my $orig = $lines[$line - 1] // "";
+          unless ($orig =~ /style-check:\s*allow hover\s+—\s+\w/) {
+            (my $shown = $orig) =~ s/^\s+//;
+            print "$ARGV:$line:$shown\n";
+          }
+        }
+        push @hover_stack, $is_hover_media;
+        $hover_depth += $is_hover_media;
+        $buf = "";
+        $buf_start = $pos + 1;
+      } elsif ($c eq "}") {
+        my $popped = pop @hover_stack;
+        $hover_depth -= $popped if defined $popped;
+        $buf = "";
+        $buf_start = $pos + 1;
+      } elsif ($c eq ";") {
+        $buf = "";
+        $buf_start = $pos + 1;
+      } else {
+        $buf .= $c;
+      }
+      $pos++;
+    }
+  ' "$file"
+done | emit hover
+
+# Never transition `all` or layout/paint-heavy geometry properties (`height`, `width`,
+# `padding`, `margin`, `top`, `left`, `right`, `bottom`, `inset`, `box-shadow`).
+files assets -g '*.css' | while IFS= read -r file; do
+  perl -0777 -ne '
+    my @lines = split /\n/, $_, -1;
+    s{/\*.*?\*/}{ (my $c = $&) =~ s/[^\n]/ /g; $c }gse;
+    while (/\btransition(?:-property)?\s*:\s*([^;{}]+)/gi) {
+      my $val = $1;
+      my $start = $-[0];
+      my $line = 1 + (substr($_, 0, $start) =~ tr/\n//);
+      my $orig = $lines[$line - 1] // "";
+      next if $orig =~ /style-check:\s*allow transition\s+—\s+\w/;
+      if ($val =~ /(?:^|,)\s*(?:all|height|width|min-height|max-height|min-width|max-width|padding(?:-[a-z-]+)?|margin(?:-[a-z-]+)?|top|left|right|bottom|inset(?:-[a-z-]+)?|box-shadow)(?=[\s,;]|$)/i) {
+        (my $shown = $orig) =~ s/^\s+//;
+        print "$ARGV:$line:$shown\n";
+      }
+    }
+  ' "$file"
+done | emit transition
+
+# No `ease-in` (starts sluggish) or `scale(0)` (nothing spawns from zero) in UI CSS/JS,
+# and no bouncy `outBack` curves in shared/product UI scripts.
+files assets -g '*.css' | while IFS= read -r file; do
+  perl -0777 -ne '
+    my @lines = split /\n/, $_, -1;
+    s{/\*.*?\*/}{ (my $c = $&) =~ s/[^\n]/ /g; $c }gse;
+    my %seen;
+    while (/(\bease-in\b(?!-out)|var\(--ease-in\)|\bscale\(\s*0\s*\))/gi) {
+      my $line = 1 + (substr($_, 0, $-[0]) =~ tr/\n//);
+      next if $seen{$line}++;
+      my $orig = $lines[$line - 1] // "";
+      next if $orig =~ /style-check:\s*allow easing\s+—\s+\w/;
+      (my $shown = $orig) =~ s/^\s+//;
+      print "$ARGV:$line:$shown\n";
+    }
+  ' "$file"
+done | emit easing
+
+search assets -g '*.{js,mjs,ts,tsx}' -g '!*.test.*' -e 'outBack' -e '["'\'']ease-in["'\'']' |
+  rg_or_none -v 'style-check: allow easing — \w' | emit easing
+
+# Full-height shells use 100dvh or 100svh, never 100vh (mobile browser chrome clips 100vh).
+files assets -g '*.css' | while IFS= read -r file; do
+  perl -0777 -ne '
+    my @lines = split /\n/, $_, -1;
+    s{/\*.*?\*/}{ (my $c = $&) =~ s/[^\n]/ /g; $c }gse;
+    my %seen;
+    while (/\b100vh\b/gi) {
+      my $line = 1 + (substr($_, 0, $-[0]) =~ tr/\n//);
+      next if $seen{$line}++;
+      my $orig = $lines[$line - 1] // "";
+      next if $orig =~ /style-check:\s*allow viewport\s+—\s+\w/;
+      (my $shown = $orig) =~ s/^\s+//;
+      print "$ARGV:$line:$shown\n";
+    }
+  ' "$file"
+done | emit viewport
+
+# One shared canvas_island per site, and WebGPU islands share one page device instead of
+# calling raw `vgpu` `init()` independently.
+canvas_islands=$(files assets -g 'canvas_island.{ts,tsx,js,mjs}' | sort || true)
+if [ -n "$canvas_islands" ]; then
+  count=$(printf '%s\n' "$canvas_islands" | wc -l | tr -d ' ')
+  if [ "$count" -gt 1 ]; then
+    printf '%s\n' "$canvas_islands" | sed -n '2,$p' | while IFS= read -r dup; do
+      echo "${dup}:1:duplicate canvas_island — keep one shared module"
+    done | emit vgpu
+  fi
+fi
+
+files assets -g '*.{ts,tsx,js,mjs}' -g '!*.test.*' -g '!*device*.{ts,tsx,js,mjs}' -g '!canvas_island.{ts,tsx,js,mjs}' | while IFS= read -r file; do
+  perl -0777 -ne '
+    my @lines = split /\n/, $_, -1;
+    while (/import\s*\{[^}]*\binit\b[^}]*\}\s*from\s*["'\'']vgpu["'\'']/gs) {
+      my $line = 1 + (substr($_, 0, $-[0]) =~ tr/\n//);
+      my $orig = $lines[$line - 1] // "";
+      next if $orig =~ /style-check:\s*allow vgpu\s+—\s+\w/;
+      (my $shown = $orig) =~ s/^\s+//;
+      print "$ARGV:$line:$shown\n";
+    }
+  ' "$file"
+done | emit vgpu
+
 # Icons are Lucide through the shared component: any other <svg> is artwork marked
 # aria-hidden or a logo that names itself (role="img").
 files lib -g '*.{ex,heex}' | while IFS= read -r file; do
