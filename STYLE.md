@@ -322,7 +322,7 @@ Patterns that generalize:
 ## Shape and spacing
 
 - Spacing stays eight-pixel: `--space-0` is 0; `--space-1` through `--space-8` are
-  8–64px. `--container-padding` and `--rg-panel-padding` default to 32px. Ruled-sheet
+  8–64px. `--container-padding` and `--rg-panel-padding` default to 32px. Sheet
   panel padding becomes 24px below 1200px and 16px below 384px.
 - Corners come from one scale, each step with a role: `--radius-xs` (4px) for marks and
   tiny tags; `--radius-sm` (6px) for small controls, code and short chips;
@@ -499,7 +499,7 @@ Ash Template and Keyfleet (each `platform/`).
 | `Regent.Primitives.notice` | Info, success, warning or error message | Regents, Autolaunch, Patchbay, Ash Template, Keyfleet |
 | `Regent.Primitives.empty_state` | Titled empty result with an optional action | Patchbay; Regents, Ash Template and Keyfleet (showcase) |
 | `Regent.Primitives.disclosure` | Native details/summary with an optional index | Regents, Autolaunch, Patchbay, Techtree; Ash Template and Keyfleet (showcase) |
-| `Regent.Structure.frame` | Ruled page frame | All six apps |
+| `Regent.Structure.frame` | Centred page frame with a gutter each side, no rules | All six apps |
 | `Regent.Structure.row` | Row with the optional rail and main column | All six apps |
 | `Regent.Structure.section_bar` | Section heading bar with diamond and leader | Regents, Autolaunch, Techtree; Ash Template and Keyfleet (showcase) |
 | `Regent.Structure.panel` | Rounded card, `surface` or a solid `accent` card | Regents, Autolaunch, Patchbay, Techtree; Ash Template and Keyfleet (showcase) |

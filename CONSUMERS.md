@@ -325,7 +325,7 @@ CTA chevrons. Reduced motion and keyboard activation stay still. Hit areas never
 scale and actions are never delayed. Disabled controls stay still.
 Import canonical token CSS then
 `primitives.css`, which now includes `structure.css`. Use `Regent.Structure` for the
-optional ruled frame, section bars, rounded panels and technical figures, and existing
+optional page frame, section bars, rounded panels and technical figures, and existing
 `Regent.Primitives` for primary/secondary/quiet buttons and indexed native disclosures.
 Every corner comes from the radius scale: `--radius-xs` 4px, `--radius-sm` 6px,
 `--radius-md` 10px (buttons, fields), `--radius-lg` 16px (panels, cards, menus, tips),
@@ -370,6 +370,10 @@ Added:
 
 Patchbay's light `--color-surface-elevated` is now `#FFFFFF` (was `#EAEDF4`); a Patchbay
 fill that used it as a tinted block moves to `--color-surface-sunken`.
+
+The page frame draws no rules: `Regent.Structure.frame` is a centred column with a gutter
+each side, and its rows and rail carry no borders. `--rg-rule-width` is removed. A site
+taking this version deletes any override that hid those rules.
 Patchbay's `--color-border` is now the hairline `#DCE1EB` / `#2C3852` (was `#7B869B` / `#6D7D99`);
 a Patchbay control that drew its edge in `--color-border` moves to `--color-border-strong`
 to keep 3:1. A section bar marked

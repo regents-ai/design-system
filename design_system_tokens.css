@@ -99,7 +99,6 @@
   /* Eight colours that tell named parts apart, such as a Cells meter's. The first is the
    * chart colour; each theme sets the other seven, measured in the visual contract test. */
   --color-category-1: var(--color-chart-line);
-  --rg-rule-width: 1px;
 
   /* Elevation: a resting card (sm), a menu or tip (md), a window or sheet (lg). Two
    * black layers each, about three times as strong where dark is showing. */

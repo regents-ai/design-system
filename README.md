@@ -59,7 +59,7 @@ node scripts/generate-tokens-json.mjs
 | `CHANGELOG.md` | What changed and when, newest at the end. Every change adds its entry. |
 | `design_system_tokens.css` | Source of truth for every design token. |
 | `design_system_tokens.json` | Generated mirror of the token CSS, for tools that cannot parse CSS. |
-| `regent_ui/` | The Phoenix component library: primitives, ruled-sheet structure, blog, profile, theme toggle, holographic card and agent metadata, with their CSS, fonts and small browser modules. `STYLE.md` lists every component and which apps use it. |
+| `regent_ui/` | The Phoenix component library: primitives, page structure, blog, profile, theme toggle, holographic card and agent metadata, with their CSS, fonts and small browser modules. `STYLE.md` lists every component and which apps use it. |
 | `logos/` | Vector marks for Regents Labs (crown), Autolaunch (chart), and Techtree (tree), in voxel and flat styles, dark and light. |
 | `geist-font/` | Canonical Geist Serif and Geist Mono fonts. |
 | `images/` | Artwork, blueprints, and per-product design studies. |
@@ -96,7 +96,7 @@ the full URL contract.
 
 ## Checks
 
-### Ruled structural showcase
+### Structural showcase
 
 The current shared language is the Stripe and Coinbase look: rounded cards with a quiet
 hairline and a soft shadow, filled main actions in the product colour, tinted status and

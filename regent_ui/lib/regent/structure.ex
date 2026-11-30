@@ -1,6 +1,6 @@
 defmodule Regent.Structure do
   @moduledoc """
-  Ruled-sheet presentation. Import the canonical tokens and `primitives.css`.
+  Page-sheet presentation. Import the canonical tokens and `primitives.css`.
   Applications supply content, navigation, heading semantics and all behavior.
   Panels pair surface and ink.
   """

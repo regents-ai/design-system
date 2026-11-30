@@ -1589,3 +1589,13 @@ design system. using vgpu.sh".
   `CONSUMERS.md` "Rounded look, 30 November 2026" lists every removed token with its
   replacement.
 - No site changes until it takes this version.
+
+## 2026-11-30 — Page frame without rules
+
+- `structure.css`: `.rg-frame` no longer draws a rule down each side and across its top,
+  `.rg-sheet-row` no rule beneath it, and the rail and main column no rule between them.
+  The frame is a centred column with the page gutter each side.
+- `design_system_tokens.css` and its mirrors: `--rg-rule-width` is removed; nothing else
+  used it.
+- `STYLE.md`, `README.md`, `CONSUMERS.md` and `structure.ex` no longer call the frame
+  ruled. A site taking this version deletes any override that hid the rules.

@@ -7,7 +7,7 @@
 @import "./points.css";
 @import "./cells.css";
 
-/* Shared ruled-sheet structure. Import tokens first; palettes remain product-owned. */
+/* Shared page structure: a centred, guttered frame and its rows. Import tokens first; palettes remain product-owned. */
 .rg-sheet {
   --rg-page-ink: var(--color-fg);
   --rg-page-muted: var(--color-fg-muted);
@@ -22,20 +22,15 @@
 .rg-frame {
   inline-size: min(calc(100% - 2 * var(--rg-page-gutter)), var(--rg-frame-max));
   margin-inline: auto;
-  border-inline: var(--rg-rule-width) solid var(--rg-page-rule);
-  border-block-start: var(--rg-rule-width) solid var(--rg-page-rule);
 }
 .rg-sheet-row {
   display: grid;
   grid-template-columns: var(--rg-rail-width) minmax(0, 1fr);
   column-gap: var(--rg-track-gap);
-  border-block-end: var(--rg-rule-width) solid var(--rg-page-rule);
 }
 .rg-sheet-row--no-rail { grid-template-columns: minmax(0, 1fr); }
 .rg-sheet-row > * { min-inline-size: 0; }
-.rg-sheet-row__rail { border-inline-end: var(--rg-rule-width) solid var(--rg-page-rule); }
-.rg-sheet-row__main { min-inline-size: 0; border-inline-start: var(--rg-rule-width) solid var(--rg-page-rule); }
-.rg-sheet-row--no-rail > .rg-sheet-row__main { border-inline-start: 0; }
+.rg-sheet-row__main { min-inline-size: 0; }
 .rg-inset { padding: var(--rg-panel-padding); }
 .rg-hero-title { margin: var(--space-5) 0 0; max-inline-size: 15ch; font-size: clamp(2.5rem, 4.8vw, 4.5rem); font-weight: 400; line-height: 1.03; letter-spacing: -.045em; text-wrap: balance; overflow-wrap: anywhere; }
 .rg-section-bar { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); min-block-size: 2.25rem; padding-block: var(--space-1); border-block: 1px solid color-mix(in srgb, currentColor 22%, transparent); font-family: var(--font-family-ui); font-size: .8125rem; line-height: 1.4; }
@@ -153,9 +148,7 @@
 }
 @media (max-width: 63.99rem) {
   .rg-sheet-row { grid-template-columns: minmax(0, 1fr); }
-  .rg-sheet-row__rail { border-inline-end: 0; border-block-end: 1px solid var(--rg-page-rule); }
   .rg-sheet-row__rail:empty { display: none; }
-  .rg-sheet-row__main { border-inline-start: 0; }
   .rg-feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 47.99rem) {
