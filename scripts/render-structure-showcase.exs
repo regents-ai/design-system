@@ -115,7 +115,6 @@ defmodule Regent.StructureShowcase do
                   stroke-width="1.2"
                   aria-hidden="true"
                 >
-                  <path d="M12 24V12H24 M216 12H228V24 M228 216V228H216 M24 228H12V216" />
                   <circle
                     :for={r <- [80, 62, 44, 26]}
                     :if={kind == :circles}

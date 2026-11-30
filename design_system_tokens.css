@@ -61,9 +61,16 @@
   --space-6: 48px;
   --space-7: 56px;
   --space-8: 64px;
-  /* Square cells; cut visual skins for panels and primary actions. Real circles
-   * remain appropriate for geometric avatars, indicators and spinners. */
-  --radius: 0px;
+  /* Corner radii. Marks and tiny tags take xs; small controls, code and menu rows sm;
+   * buttons and fields md; cards, panels, menus and tips lg; windows and sheets xl;
+   * pills and round marks full. A surface inside another with an even gap takes the
+   * outer radius less the gap. */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 999px;
   --container-padding: var(--space-4);
   --rg-frame-max: 100rem;
   --rg-page-gutter: var(--space-4);
@@ -71,17 +78,6 @@
   --rg-track-gap: var(--space-4);
   --rg-panel-padding: var(--space-4);
   --rg-section-gap: var(--space-8);
-  --rg-cut-panel: 16px;
-  --rg-cut-control: 12px;
-  /* A cut inside a cut keeps its diagonal parallel: inner cut = outer cut − 0.59 × gap
-   * (2 − √2), floored at 0; a focus ring outside adds instead: ring cut = cut + 0.59 ×
-   * reach. The nested cuts are a panel's cut less 8px and 16px gaps, to the nearest 4px,
-   * square at 4px or less; a phone's 12px panel cut makes them 8px and square. */
-  --rg-cut-nest: .585786;
-  --rg-cut-nested-8: 12px;
-  --rg-cut-nested-16: 8px;
-  /* A chip, such as a breadcrumb's, cut at two corners like a primary button. */
-  --rg-cut-chip: 8px;
   /* Every focus ring: this wide, this far outside the shape it follows. */
   --rg-ring-width: 2px;
   --rg-ring-offset: 2px;
@@ -93,10 +89,7 @@
   /* A main button's fill and the words on it: the site's accent pair, except where that
    * pair is too close to the page for the main action: Regents' white in light takes a
    * Charcoal plate with Platinum words and its charcoal in dark a Platinum plate with
-   * Charcoal words, and Techtree's lime in light moves into the words on its green-black.
-   * Where a plate in dark would hide the shared Powder Blue marks, the theme sets
-   * --color-button-mark and the button draws its corner marks and cut accents in that
-   * one colour: Regents' Platinum takes Tangerine. Windows keep their own marks. */
+   * Charcoal words, and Techtree's lime in light moves into the words on its green-black. */
   --color-button: var(--color-accent);
   --color-fg-on-button: var(--color-fg-on-accent);
   /* A chart's line: the site's action colour, except where that colour is too close to
@@ -108,9 +101,11 @@
   --color-category-1: var(--color-chart-line);
   --rg-rule-width: 1px;
 
-  --shadow-sm: 0 1px 2px color-mix(in oklch, var(--color-fg, oklch(22% 0 0)) 8%, transparent);
-  --shadow-md: 0 12px 28px -20px color-mix(in oklch, var(--color-fg, oklch(22% 0 0)) 24%, transparent);
-  --shadow-lg: 0 28px 64px -48px color-mix(in oklch, var(--color-fg, oklch(22% 0 0)) 32%, transparent);
+  /* Elevation: a resting card (sm), a menu or tip (md), a window or sheet (lg). Two
+   * black layers each, about three times as strong where dark is showing. */
+  --shadow-sm: 0 1px 2px light-dark(oklch(0% 0 0 / .06), oklch(0% 0 0 / .18)), 0 1px 3px light-dark(oklch(0% 0 0 / .04), oklch(0% 0 0 / .12));
+  --shadow-md: 0 6px 16px -4px light-dark(oklch(0% 0 0 / .12), oklch(0% 0 0 / .34)), 0 2px 4px light-dark(oklch(0% 0 0 / .06), oklch(0% 0 0 / .18));
+  --shadow-lg: 0 24px 48px -12px light-dark(oklch(0% 0 0 / .22), oklch(0% 0 0 / .6)), 0 8px 16px -4px light-dark(oklch(0% 0 0 / .08), oklch(0% 0 0 / .24));
 
   --rg-layer-card: 1;
   --rg-layer-shade: 10;
@@ -118,11 +113,25 @@
   --rg-layer-header: 30;
   --rg-layer-tip: 50;
   --rg-layer-skip: 60;
-  --rg-layer-panel-shadow: none;
-  --rg-layer-tip-shadow: none;
+  --rg-layer-panel-shadow: var(--shadow-lg);
+  --rg-layer-tip-shadow: var(--shadow-md);
 
   --hairline: color-mix(in oklch, var(--color-fg) 14%, transparent);
   --hairline-strong: color-mix(in oklch, var(--color-fg) 26%, transparent);
+
+  /* Roles each theme mixes from its own colours, in oklab so a neutral keeps its hue.
+   * Tints sit behind words in the same colour, the plain and muted words too: a chosen
+   * row, a status pill, a notice. A hover lifts a surface. The sunken well sits below
+   * the page, so it reads darker than a card in both themes. The strong border is a
+   * field's edge, at least 3:1 against the page, the surface and the raised surface. */
+  --color-accent-tint: color-mix(in oklab, var(--color-button) 9%, var(--color-surface));
+  --color-success-tint: color-mix(in oklab, var(--color-success) 14%, var(--color-surface));
+  --color-error-tint: color-mix(in oklab, var(--color-error) 14%, var(--color-surface));
+  --color-warning-tint: color-mix(in oklab, var(--color-warning) 14%, var(--color-surface));
+  --color-info-tint: color-mix(in oklab, var(--color-info) 14%, var(--color-surface));
+  --color-surface-hover: color-mix(in oklab, var(--color-fg) 6%, var(--color-surface));
+  --color-surface-sunken: light-dark(color-mix(in oklab, var(--color-fg) 4%, var(--color-bg)), color-mix(in oklab, black 25%, var(--color-bg)));
+  --color-border-strong: color-mix(in oklab, var(--color-fg) 52%, var(--color-surface));
 
   --duration-fast: 140ms;
   --duration-base: 200ms;
@@ -162,8 +171,8 @@
 /* Supporting compartments are identity constants, paired in both light and dark.
  * The main theme and action semantics below remain unchanged. Techtree's Canopy
  * compartments change with the theme, so they sit in its theme blocks instead.
- * A brand may set its own button marks and theme-switch beams here; the others
- * keep Powder Blue and Tangerine. */
+ * A brand may set its own theme-switch beams here; the others keep Tangerine and
+ * Powder Blue. */
 :root[data-brand="platform"] {
   --color-chosen: var(--color-fg);
   --color-chart-line: var(--palette-tangerine-tango);
@@ -190,13 +199,8 @@
   --support-band-ink: var(--color-fg-on-accent);
   --support-panel-surface: var(--color-surface);
   --support-panel-ink: var(--color-fg);
-  --rg-shimmer-color: var(--color-accent);
-  --rg-button-border-color: var(--palette-tangerine-tango);
 }
 :root[data-brand="techtree"] {
-  --rg-shimmer-color: var(--color-accent);
-  --rg-button-border-color: #238450;
-  --rg-button-mark-color: #238450;
   --rg-theme-laser-light: #2FA866;
   --rg-theme-laser-dark: #C8F25C;
 }
@@ -249,7 +253,6 @@
   --color-fg-on-accent: #E5E3D2;
   --color-button: #E5E3D2;
   --color-fg-on-button: #161616;
-  --color-button-mark: #FF5B19;
   --color-success: #7ED8A9;
   --color-error: #FF9B8F;
   --color-warning: #F5C16C;
@@ -272,8 +275,8 @@
 
   --brand-accent: #FF5B19;
   --color-bg: #E5E3D2;
-  --color-surface: #F6F4EA;
-  --color-surface-elevated: #F6F4EA;
+  --color-surface: #FBFAF4;
+  --color-surface-elevated: #FFFFFF;
   --color-border: #DAD8C7;
   --color-fg: #161616;
   --color-fg-muted: color-mix(in srgb, var(--color-fg) 65%, var(--color-bg));
@@ -303,8 +306,8 @@
 
   --brand-accent: #FF5B19;
   --color-bg: #0E0E0E;
-  --color-surface: #161616;
-  --color-surface-elevated: #161616;
+  --color-surface: #171717;
+  --color-surface-elevated: #202020;
   --color-border: #2A2A2A;
   --color-fg: #E5E3D2;
   --color-fg-muted: color-mix(in srgb, var(--color-fg) 65%, var(--color-bg));
@@ -334,7 +337,7 @@
   --brand-accent: #C8F25C;
   --color-bg: #F3F5EF;
   --color-surface: #FAFBF7;
-  --color-surface-elevated: #FAFBF7;
+  --color-surface-elevated: #FFFFFF;
   --color-border: #DCE3D6;
   --color-fg: #0F1B14;
   --color-fg-muted: color-mix(in srgb, var(--color-fg) 65%, var(--color-bg));
@@ -376,7 +379,7 @@
   --brand-accent: #C8F25C;
   --color-bg: #0D1611;
   --color-surface: #142019;
-  --color-surface-elevated: #142019;
+  --color-surface-elevated: #1B2A21;
   --color-border: #2A3B30;
   --color-fg: #E4EEE6;
   --color-fg-muted: color-mix(in srgb, var(--color-fg) 65%, var(--color-bg));
@@ -499,7 +502,7 @@ samp {
   --color-bg: #111726;
   --color-surface: #1B2335;
   --color-surface-elevated: #252F45;
-  --color-border: #6D7D99;
+  --color-border: #2C3852;
   --color-fg: #EEF2FF;
   --color-fg-muted: #ABB8D1;
   --color-accent: #9BB4FF;
@@ -512,7 +515,6 @@ samp {
   --color-success: #7ED8A9;
   --color-error: #FF9B8F;
   --color-warning: #F5C16C;
-  --color-accent-tint: #273853;
   --color-info: #AECACD;
   --color-category-2: #F25189;
   --color-category-3: #C24E18;
@@ -528,8 +530,8 @@ samp {
   --brand-accent: #294EC3;
   --color-bg: #F6F7FA;
   --color-surface: #FFFFFF;
-  --color-surface-elevated: #EAEDF4;
-  --color-border: #7B869B;
+  --color-surface-elevated: #FFFFFF;
+  --color-border: #DCE1EB;
   --color-fg: #192239;
   --color-fg-muted: #536078;
   --color-accent: #294EC3;
@@ -542,7 +544,6 @@ samp {
   --color-success: #124F33;
   --color-error: #8A1F1F;
   --color-warning: #6A3F00;
-  --color-accent-tint: #E5EBFF;
   --color-info: #2C4E52;
   --color-category-2: #D35B98;
   --color-category-3: #C94300;
@@ -608,8 +609,8 @@ samp {
 
     --brand-accent: #FF5B19;
     --color-bg: #E5E3D2;
-    --color-surface: #F6F4EA;
-    --color-surface-elevated: #F6F4EA;
+    --color-surface: #FBFAF4;
+    --color-surface-elevated: #FFFFFF;
     --color-border: #DAD8C7;
     --color-fg: #161616;
     --color-fg-muted: color-mix(in srgb, var(--color-fg) 65%, var(--color-bg));
@@ -639,7 +640,7 @@ samp {
     --brand-accent: #C8F25C;
     --color-bg: #F3F5EF;
     --color-surface: #FAFBF7;
-    --color-surface-elevated: #FAFBF7;
+    --color-surface-elevated: #FFFFFF;
     --color-border: #DCE3D6;
     --color-fg: #0F1B14;
     --color-fg-muted: color-mix(in srgb, var(--color-fg) 65%, var(--color-bg));
@@ -679,8 +680,8 @@ samp {
     --brand-accent: #294EC3;
     --color-bg: #F6F7FA;
     --color-surface: #FFFFFF;
-    --color-surface-elevated: #EAEDF4;
-    --color-border: #7B869B;
+    --color-surface-elevated: #FFFFFF;
+    --color-border: #DCE1EB;
     --color-fg: #192239;
     --color-fg-muted: #536078;
     --color-accent: #294EC3;
@@ -693,7 +694,6 @@ samp {
     --color-success: #124F33;
     --color-error: #8A1F1F;
     --color-warning: #6A3F00;
-    --color-accent-tint: #E5EBFF;
     --color-info: #2C4E52;
     --color-category-2: #D35B98;
     --color-category-3: #C94300;
@@ -777,10 +777,8 @@ samp {
 
 /* A product's look reaches its links, focus ring, main buttons, what is chosen in a
  * segmented control or tabs, and the bar's line; its data-brand gives the ground and
- * surfaces. These blocks come after every brand block, so they win at equal weight.
- * In dark a main button's hover marks take the words' colour, which its fill never hides. */
+ * surfaces. These blocks come after every brand block, so they win at equal weight. */
 :root[data-product][data-brand] {
-  --color-button-mark: var(--color-fg-on-button);
   --color-chosen: var(--color-button);
   --color-fg-on-chosen: var(--color-fg-on-button);
 }
@@ -811,10 +809,10 @@ samp {
 
 :root[data-product="autolaunch"][data-brand] {
   --rg-product-line: light-dark(#B56D46, #FFB188);
-  --color-link: light-dark(#965129, #FFB188);
-  --color-focus: light-dark(#965129, #FFB188);
-  --color-button: light-dark(#965129, #FFB188);
-  --color-fg-on-button: light-dark(#FFFFFF, #161616);
+  --color-link: light-dark(#A33208, #FF8A4D);
+  --color-focus: light-dark(#A33208, #FFB188);
+  --color-button: #FF5B19;
+  --color-fg-on-button: #161616;
 }
 
 :root[data-product="patchbay"][data-brand] {

@@ -8,39 +8,6 @@
 @import "./cells.css";
 
 /* Shared ruled-sheet structure. Import tokens first; palettes remain product-owned. */
-/* The shared sweep is interaction-only and never replaces a content/focus host.
- * Keep public shimmer properties unset here so ancestor overrides inherit. */
-@property --rg-edge-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-@keyframes rg-edge-ripple {
-  to { --rg-edge-angle: 1turn; }
-}
-@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  /* A feature card keeps its art still; on interaction a single sweep travels
-     the panel edge layer, which is exactly the visible border, chamfers
-     included. The conic band overlays the base edge color; the rest of the
-     turn stays transparent so the border reads ruled, not glowing. Hover is
-     gated to fine pointers so mobile Safari taps never leave a paint loop running. */
-  .rg-feature:focus-within > .rg-panel::before {
-    background-image: conic-gradient(from var(--rg-edge-angle) in oklch,
-      transparent 0turn .84turn,
-      color-mix(in srgb, color-mix(in srgb, var(--rg-shimmer-color, var(--palette-tangerine-tango, #ff5b19)) 75%, var(--palette-platinum, #e5e3d2)) 24%, transparent) .92turn,
-      transparent 1turn);
-    animation: rg-edge-ripple calc(var(--rg-shimmer-duration, 1.15s) * 2) linear infinite;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .rg-feature:hover > .rg-panel::before {
-      background-image: conic-gradient(from var(--rg-edge-angle) in oklch,
-        transparent 0turn .84turn,
-        color-mix(in srgb, color-mix(in srgb, var(--rg-shimmer-color, var(--palette-tangerine-tango, #ff5b19)) 75%, var(--palette-platinum, #e5e3d2)) 24%, transparent) .92turn,
-        transparent 1turn);
-      animation: rg-edge-ripple calc(var(--rg-shimmer-duration, 1.15s) * 2) linear infinite;
-    }
-  }
-}
 .rg-sheet {
   --rg-page-ink: var(--color-fg);
   --rg-page-muted: var(--color-fg-muted);
@@ -75,79 +42,54 @@
 .rg-section-bar__label { margin: 0; font-size: inherit; line-height: inherit; font-family: var(--font-family-title); font-weight: 400; font-synthesis: none; letter-spacing: .02em; overflow-wrap: anywhere; min-inline-size: 0; }
 .rg-section-bar__diamond { inline-size: .5rem; block-size: .5rem; flex: 0 0 auto; border: 1px solid currentColor; transform: rotate(45deg); margin-inline: 2px; }
 .rg-section-bar__leader { flex: 1 1 4rem; min-inline-size: 2rem; block-size: .75rem; background: currentColor; opacity: .5; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3E%3Cpath d='M4 2.5v3M2.5 4h3' fill='none' stroke='black' stroke-width='1'/%3E%3C/svg%3E") repeat 0 0 / 8px 8px; }
-/* Only skins are clipped. Hosts, descendants, focus rings and overlays remain visible. */
+/* A panel is a rounded card: its fill, a hairline edge in its own ink and a faint
+   shadow under it. The accent panel is a solid card in the product colour with no
+   edge or shadow. A panel that sets its own fill and ink mixes the field edge again
+   from them. The accent and support panels sit on a fill of their own, so they hand
+   their fill and ink to the controls inside, and mix their hairlines, hover fill and
+   sunken track again from them; an error or a status there reads in the panel's ink
+   on a tint mixed from the panel's own colours. */
 .rg-panel {
-  --rg-cut: var(--rg-cut-panel);
-  --rg-edge: 1px;
   --rg-panel-fill: var(--color-surface);
   --rg-panel-ink: var(--color-fg);
+  --rg-panel-edge: color-mix(in oklch, var(--rg-panel-ink) 14%, transparent);
+  --color-border-strong: color-mix(in oklab, var(--rg-panel-ink) 52%, var(--rg-panel-fill));
+  position: relative; min-inline-size: 0;
+  color: var(--rg-panel-ink); background-color: var(--rg-panel-fill);
+  border: 1px solid var(--rg-panel-edge); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+.rg-panel--accent { --rg-panel-fill: var(--color-accent); --rg-panel-ink: var(--color-fg-on-accent); --rg-panel-edge: transparent; box-shadow: none; }
+.rg-panel.rg-support-panel { --rg-panel-fill: var(--support-panel-surface); --rg-panel-ink: var(--support-panel-ink); }
+:is(.rg-panel--accent, .rg-panel.rg-support-panel) {
   --rg-local-fill: var(--rg-panel-fill);
   --rg-local-ink: var(--rg-panel-ink);
   --rg-local-rule: color-mix(in srgb, var(--rg-panel-ink) 22%, var(--rg-panel-fill));
-  --rg-panel-edge: color-mix(in srgb, var(--rg-panel-ink) 22%, var(--rg-panel-fill));
-  position: relative; isolation: isolate; min-inline-size: 0;
-  color: var(--rg-panel-ink); background: transparent; border: 0; border-radius: 0; overflow: visible;
-  /* Its own stacking root: the edge and the fill stay behind its contents. */
-  &::before, &::after { content: ""; position: absolute; pointer-events: none; }
-  &::before { z-index: -2; inset: 0; background: var(--rg-panel-edge); clip-path: polygon(var(--rg-cut) 0, calc(100% - var(--rg-cut)) 0, 100% var(--rg-cut), 100% calc(100% - var(--rg-cut)), calc(100% - var(--rg-cut)) 100%, var(--rg-cut) 100%, 0 calc(100% - var(--rg-cut)), 0 var(--rg-cut)); }
-  &::after { --rg-inner-cut: max(0px, calc(var(--rg-cut) - var(--rg-cut-nest) * var(--rg-edge))); z-index: -1; inset: var(--rg-edge); background: var(--rg-panel-fill); clip-path: polygon(var(--rg-inner-cut) 0, calc(100% - var(--rg-inner-cut)) 0, 100% var(--rg-inner-cut), 100% calc(100% - var(--rg-inner-cut)), calc(100% - var(--rg-inner-cut)) 100%, var(--rg-inner-cut) 100%, 0 calc(100% - var(--rg-inner-cut)), 0 var(--rg-inner-cut)); }
+  --rg-local-tint: color-mix(in oklab, var(--rg-panel-ink) 10%, var(--rg-panel-fill));
+  --hairline: color-mix(in oklch, var(--rg-panel-ink) 14%, transparent);
+  --hairline-strong: color-mix(in oklch, var(--rg-panel-ink) 26%, transparent);
+  --color-surface-hover: color-mix(in oklab, var(--rg-panel-ink) 6%, var(--rg-panel-fill));
+  --color-surface-sunken: color-mix(in oklab, var(--rg-panel-ink) 6%, var(--rg-panel-fill));
 }
-.rg-panel--accent { --rg-panel-fill: var(--color-accent); --rg-panel-ink: var(--color-fg-on-accent); }
-.rg-panel.rg-support-panel { --rg-panel-fill: var(--support-panel-surface); --rg-panel-ink: var(--support-panel-ink); }
-.rg-support-band { background: var(--support-band-surface); color: var(--support-band-ink); padding-inline: var(--space-2); }
-.rg-support-figure .rg-technical-figure__art { background: var(--support-figure-surface); color: var(--support-figure-ink); }
+/* A support band is a quiet rounded strip: the accent tint behind the body ink. On a
+   section bar its rules give way to the tint and its diamond fills in the chart
+   colour, which stands apart from the page on every product. */
+.rg-support-band { padding-inline: var(--space-2); border-radius: var(--radius-md); background: var(--color-accent-tint); color: var(--color-fg); }
+.rg-section-bar.rg-support-band { border-block-color: transparent; }
+.rg-support-band .rg-section-bar__diamond { border-color: var(--color-chart-line); background: var(--color-chart-line); }
+.rg-support-figure .rg-technical-figure__art { border-radius: var(--radius-lg); background: var(--support-figure-surface); color: var(--support-figure-ink); }
 .rg-panel__body { padding: var(--rg-panel-padding); }
-/* Every modal or window: a native dialog in the shared frame. Two opposite corners
-   are cut, each with an accent along its cut, and the other two are square with a
-   mark drawn in: in dark, Powder Blue marks and Tangerine cuts; in light, both in
-   Tangerine; a brand may set --rg-button-mark-color and --rg-button-border-color.
-   Only the skin is clipped; the contents scroll inside it. */
+/* Every modal or window: a native dialog on the raised surface, with the largest
+   corners, a hairline edge and the deepest shadow; the contents scroll inside it. It
+   grows in from 96% as it fades in, centred, in under a quarter second, and leaves
+   faster than it came; under reduced motion it only fades. */
 .rg-dialog {
-  --rg-dialog-cut: var(--rg-cut-panel, 16px);
-  --rg-dialog-mark-length: 1.5rem;
-  --rg-dialog-fill: var(--color-surface);
-  --rg-dialog-edge: color-mix(in srgb, var(--color-fg) 28%, var(--rg-dialog-fill));
-  --rg-dialog-cut-ink: var(--rg-button-border-color, var(--palette-tangerine-tango, #ff5b19));
-  --rg-dialog-mark-ink: var(--rg-dialog-cut-ink);
-  isolation: isolate; box-sizing: border-box;
+  box-sizing: border-box;
   inline-size: min(var(--rg-dialog-size, 32rem), calc(100vw - 2rem)); max-inline-size: none; max-block-size: calc(100dvh - 2rem);
-  margin: auto; padding: 0; border: 0; border-radius: 0; overflow: visible;
-  background: transparent; color: var(--color-fg);
-  /* Its own stacking root: the frame stays behind the contents. */
-  &::before {
-    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    /* From the top: the two square corners' marks, the two cuts' accents, the four
-       edges, then the fill. */
-    background-image:
-      linear-gradient(in oklch, var(--rg-dialog-mark-ink) 0 0), linear-gradient(in oklch, var(--rg-dialog-mark-ink) 0 0),
-      linear-gradient(in oklch, var(--rg-dialog-mark-ink) 0 0), linear-gradient(in oklch, var(--rg-dialog-mark-ink) 0 0),
-      linear-gradient(135deg in oklch, transparent 50%, var(--rg-dialog-cut-ink) 50% calc(50% + 2px), transparent calc(50% + 2px)),
-      linear-gradient(315deg in oklch, transparent 50%, var(--rg-dialog-cut-ink) 50% calc(50% + 2px), transparent calc(50% + 2px)),
-      linear-gradient(in oklch, var(--rg-dialog-edge) 0 0), linear-gradient(in oklch, var(--rg-dialog-edge) 0 0),
-      linear-gradient(in oklch, var(--rg-dialog-edge) 0 0), linear-gradient(in oklch, var(--rg-dialog-edge) 0 0);
-    background-position:
-      right top, right top, left bottom, left bottom,
-      left top, right bottom,
-      left top, left bottom, left top, right top;
-    background-size:
-      var(--rg-dialog-mark-length) 2px, 2px var(--rg-dialog-mark-length),
-      var(--rg-dialog-mark-length) 2px, 2px var(--rg-dialog-mark-length),
-      var(--rg-dialog-cut) var(--rg-dialog-cut), var(--rg-dialog-cut) var(--rg-dialog-cut),
-      100% 1px, 100% 1px, 1px 100%, 1px 100%;
-    background-repeat: no-repeat;
-    background-color: var(--rg-dialog-fill);
-    clip-path: polygon(var(--rg-dialog-cut) 0, 100% 0, 100% calc(100% - var(--rg-dialog-cut)), calc(100% - var(--rg-dialog-cut)) 100%, 0 100%, 0 var(--rg-dialog-cut));
-  }
-}
-:root:is([data-theme="dark"], :not([data-theme])) .rg-dialog {
-  --rg-dialog-cut-ink: var(--rg-button-mark-color, var(--palette-tangerine-tango, #ff5b19));
-  --rg-dialog-mark-ink: var(--rg-button-mark-color, var(--palette-powder-blue, #aecacd));
-}
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme]) .rg-dialog {
-    --rg-dialog-cut-ink: var(--rg-button-border-color, var(--palette-tangerine-tango, #ff5b19));
-    --rg-dialog-mark-ink: var(--rg-dialog-cut-ink);
-  }
+  margin: auto; padding: 0; border: 1px solid var(--hairline); border-radius: var(--radius-xl); overflow: hidden;
+  background-color: var(--color-surface-elevated); color: var(--color-fg);
+  box-shadow: var(--shadow-lg);
 }
 .rg-dialog:is([open], :popover-open) { display: flex; flex-direction: column; }
 /* The page behind an open window always dims toward charcoal, never toward the
@@ -165,15 +107,6 @@
   min-block-size: 0; overflow: auto; overscroll-behavior: contain;
   padding: clamp(var(--space-2), 4vw, var(--space-4));
 }
-@media (max-width: 47.99rem) {
-  .rg-dialog { --rg-dialog-cut: 12px; }
-}
-/* A window's main button shows against the window: a tenth of its words' colour goes
-   into its fill. Every fill already stands apart from its window (Regents' Platinum in
-   dark included), so this only shifts it a little. */
-.rg-dialog .rg-button:where(:not(.rg-button--secondary):not(.rg-button--quiet))::before {
-  background-color: color-mix(in srgb, currentColor 10%, var(--rg-p-accent));
-}
 /* The window that asks before an action (`Regent.Structure.confirm`): the question,
    then Cancel and the button that goes ahead at the end of one row. */
 .rg-confirm { --rg-dialog-size: 26rem; }
@@ -189,28 +122,28 @@
 .rg-panel__index { font-family: var(--font-family-ui); font-size: .8125rem; white-space: nowrap; }
 /* Subgrid aligns heading, image and separate caption bands even with long copy. */
 :where(.rg-feature, .rg-feature *, .rg-feature *::before, .rg-feature *::after) { box-sizing: border-box; }
-.rg-feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; }
+.rg-feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
 .rg-feature { display: grid; grid-row: span 3; grid-template-rows: subgrid; min-inline-size: 0; gap: 0; }
 .rg-feature__face { display: grid; grid-row: span 2; grid-template-rows: subgrid; gap: 0; }
 .rg-feature:focus-within > .rg-panel {
-  --rg-panel-edge: color-mix(in srgb, var(--rg-panel-ink) 38%, var(--rg-panel-fill));
+  --rg-panel-edge: color-mix(in oklch, var(--rg-panel-ink) 30%, transparent);
 }
 @media (hover: hover) and (pointer: fine) {
   .rg-feature:hover > .rg-panel {
-    --rg-panel-edge: color-mix(in srgb, var(--rg-panel-ink) 38%, var(--rg-panel-fill));
+    --rg-panel-edge: color-mix(in oklch, var(--rg-panel-ink) 30%, transparent);
   }
 }
-.rg-feature__caption { min-block-size: 7rem; margin-block-start: 1px; padding: var(--rg-panel-padding); overflow-wrap: anywhere; }
+.rg-feature__caption { min-block-size: 7rem; margin-block-start: var(--space-1); padding: var(--rg-panel-padding); overflow-wrap: anywhere; }
 .rg-feature__caption p { margin: 0; }
 .rg-feature__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-block-start: var(--space-3); }
 .rg-feature__actions > * { min-inline-size: 0; max-inline-size: 100%; }
-.rg-feature .rg-panel__index { min-inline-size: 0; white-space: normal; overflow-wrap: anywhere; }
+.rg-feature .rg-panel__index { flex-shrink: 0; max-inline-size: 50%; white-space: normal; overflow-wrap: anywhere; }
 .rg-feature__face .rg-technical-figure__art > :is(img, svg) { display: block; width: 100%; max-inline-size: 100%; block-size: auto; aspect-ratio: 1; object-fit: contain; }
 .rg-technical-figure { display: grid; align-content: center; min-inline-size: 0; margin: 0; padding: var(--rg-panel-padding); color: inherit; }
 .rg-technical-figure__art {
   position: relative; isolation: isolate; min-inline-size: 0;
   /* The dots sit behind the drawing, inside the figure's own stacking root. */
-  &::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .1; background-image: radial-gradient(in oklch, currentColor .6px, oklch(from currentColor l c h / 0) .9px); background-size: 4px 4px; }
+  &::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: .1; background-image: radial-gradient(in oklch, currentColor .6px, oklch(from currentColor l c h / 0) .9px); background-size: 4px 4px; }
 }
 .rg-technical-figure__art > svg { display: block; inline-size: 100%; block-size: auto; max-inline-size: 100%; overflow: visible; }
 .rg-technical-figure svg :is(path, circle, ellipse, rect, line, polyline, polygon) { vector-effect: non-scaling-stroke; }
@@ -226,8 +159,7 @@
   .rg-feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 47.99rem) {
-  .rg-sheet { --rg-page-gutter: var(--space-2); --rg-section-gap: var(--space-5); --rg-cut-panel: 12px; --rg-cut-control: 8px; --rg-cut-nested-8: 8px; --rg-cut-nested-16: 0px; }
-  .rg-panel { --rg-cut-panel: 12px; --rg-cut-nested-8: 8px; --rg-cut-nested-16: 0px; }
+  .rg-sheet { --rg-page-gutter: var(--space-2); --rg-section-gap: var(--space-5); }
   .rg-feature-grid { grid-template-columns: minmax(0, 1fr); }
   .rg-section-bar__leader { display: none; }
 }
@@ -236,8 +168,7 @@
 }
 @media (forced-colors: active) {
   .rg-support-band, .rg-support-figure .rg-technical-figure__art { background: Canvas; color: CanvasText; }
-  .rg-panel::before, .rg-panel::after, .rg-technical-figure__art::before, .rg-section-bar__leader { display: none; }
-  .rg-dialog::before { display: none; }
+  .rg-technical-figure__art::before, .rg-section-bar__leader { display: none; }
   .rg-dialog { background: Canvas; color: CanvasText; border: 1px solid CanvasText; }
   .rg-panel { --rg-local-ink: CanvasText; --rg-local-fill: Canvas; color: CanvasText; background: Canvas; border: 1px solid CanvasText; }
   .rg-sheet :where(a, button, summary, input, select, textarea):focus-visible { outline-color: Highlight; }

@@ -15,10 +15,10 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
 .showcase-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 .showcase-menu { position: relative; }
 .showcase-menu > summary { min-height: 44px; cursor: pointer; }
-.showcase-menu__items { position: absolute; z-index: 5; inset-inline: 0; top: calc(100% - 8px); display: grid; border: 1px solid currentColor; background: var(--color-surface); color: var(--color-fg); padding: 16px; }
-.showcase-menu__items :is(a, button) { font: inherit; min-height: 44px; text-align: start; background: transparent; color: inherit; border: 0; padding: 8px; overflow-wrap: anywhere; }
+.showcase-menu__items { position: absolute; z-index: 5; inset-inline: 0; top: calc(100% - 8px); display: grid; border: 1px solid var(--hairline-strong); border-radius: var(--radius-lg); background: var(--color-surface-elevated); box-shadow: var(--shadow-md); color: var(--color-fg); padding: var(--space-1); }
+.showcase-menu__items :is(a, button) { font: inherit; min-height: 44px; text-align: start; background: transparent; color: inherit; border: 0; border-radius: calc(var(--radius-lg) - var(--space-1)); padding: 8px; overflow-wrap: anywhere; }
 .showcase-menu__items button { cursor: pointer; }
-#sample-dialog { color: var(--color-fg); background: var(--color-surface); border: 1px solid currentColor; padding: 32px; max-inline-size: min(32rem, calc(100% - 64px)); }
+#sample-dialog { color: var(--color-fg); background: var(--color-surface-elevated); border: 1px solid var(--hairline); border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); padding: 32px; max-inline-size: min(32rem, calc(100% - 64px)); }
 #sample-dialog::backdrop { background: rgb(0 0 0 / .5); }
 @media (max-width: 767px) { .showcase-toolbar { padding-inline: 16px; } }
 .showcase-figures { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); align-items: start; }
@@ -28,10 +28,8 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
 .showcase-table { border-collapse: collapse; inline-size: 100%; }
 .showcase-table :is(th, td) { padding: var(--space-1) 0; border-block-end: 1px solid var(--hairline); font-weight: 400; }
 .showcase-table th:not(.rg-figure) { text-align: start; }
-.showcase-nest--8 { padding: var(--space-1); }
-.showcase-nest--16 { padding: var(--space-2); }
-.showcase-nest--8 .showcase-nest__inner { --rg-cut-panel: var(--rg-cut-nested-8); }
-.showcase-nest--16 .showcase-nest__inner { --rg-cut-panel: var(--rg-cut-nested-16); }
+.showcase-nest--8 { padding: var(--space-1); border-radius: calc(var(--radius-lg) + var(--space-1)); }
+.showcase-nest--16 { padding: var(--space-2); border-radius: calc(var(--radius-lg) + var(--space-2)); }
 .showcase-nest__inner .rg-panel__body { margin: 0; padding: var(--space-3); }
 .showcase-wait { display: grid; align-content: center; block-size: 8rem; padding: var(--space-3); box-sizing: border-box; }
 .showcase-wait__figure { margin: 0; font-size: 1.5rem; }

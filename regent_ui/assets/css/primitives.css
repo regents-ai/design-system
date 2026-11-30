@@ -9,9 +9,7 @@
   --rg-p-text: var(--rg-local-ink, var(--color-fg, inherit));
   --rg-p-muted: var(--rg-local-ink, var(--color-fg-muted, currentColor));
   --rg-p-surface: var(--rg-local-fill, var(--color-surface, transparent));
-  /* Essential controls need stronger boundaries than decorative page hairlines. */
   --rg-p-border: var(--rg-local-rule, var(--color-border, currentColor));
-  --rg-p-control-border: color-mix(in srgb, var(--rg-p-text) 65%, var(--rg-p-surface));
   /* An action that cannot run right now fills inert gray instead of a dimmed accent. */
   --rg-p-disabled-fill: color-mix(in srgb, var(--rg-p-text) 22%, var(--rg-p-surface));
   /* A main button's fill and words; a site recolours one button by setting these on it. */
@@ -24,17 +22,15 @@
   font-family: var(--font-family-ui, inherit); font-size: inherit; line-height: 1.5;
   color: var(--rg-p-text); box-sizing: border-box;
 }
-/* A main button cuts two corners and rests as its plain fill. Hover and keyboard
-   focus bring in its marks in the site's own colours, or the brand's
-   --rg-button-mark-color and --rg-button-border-color when it sets them: in dark,
-   Powder Blue marks at the two square corners and Tangerine along the two cuts, both
-   in --color-button-mark when the theme sets it; in light, two opposite Tangerine
-   L-edges. Hover never takes a mark away (founder, 2026-10-19). Every button but a
-   quiet one, a copy button, the theme toggle, a tab and one that shows something
-   rather than going on (`.rg-button--no-arrow`) carries an arrow. Pure CSS nudges
-   the arrow on fine-pointer hover and scales the paint and label to `--active-scale`
-   on press (`:active`); the button's own box never moves, so a press held at its
-   edge still ends on the button. */
+/* A main button is a rounded plate in the site's button colour with a faint shadow
+   under it; on a fine pointer its fill moves a tenth of the way toward its words. A
+   secondary button is the surface with a hairline edge and the same shadow; a quiet
+   one has no paint until pointed at. Every button but a quiet one, a copy button, the
+   theme toggle, a tab and one that shows something rather than going on
+   (`.rg-button--no-arrow`) carries an arrow. Pure CSS nudges the arrow on
+   fine-pointer hover and scales the paint and label to `--active-scale` on press
+   (`:active`); the button's own box never moves, so a press held at its edge still
+   ends on the button. Keyboard focus draws the shared ring around its corners. */
 /* About 40px tall with its label on one line. A row never squeezes a button below
    its label; a `.rg-button__label` wider than the whole row ends in an ellipsis. */
 .rg-button {
@@ -42,7 +38,7 @@
   display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1);
   min-height: 2.5rem; padding: var(--space-1) var(--space-2); border: 1px solid transparent;
   max-inline-size: 100%; white-space: nowrap; text-align: center;
-  border-radius: 0; cursor: pointer; overflow: visible;
+  border-radius: var(--radius-md); cursor: pointer; overflow: visible;
   background: transparent; color: var(--rg-p-on-accent);
   text-decoration: none;
   user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
@@ -50,8 +46,9 @@
   /* Its own stacking root: the paint stays behind the label. */
   &::before {
     content: ""; position: absolute; inset: -1px; z-index: -1; pointer-events: none;
+    border-radius: inherit;
     transform: scale(var(--rg-press-scale, 1));
-    transition: transform 120ms var(--ease-out);
+    transition: background-color 150ms var(--ease-out), transform 120ms var(--ease-out);
   }
 }
 .rg-button__label {
@@ -63,138 +60,26 @@
 .rg-button:not(:disabled):not([disabled]):not([aria-disabled="true"]):active > .rg-button__label {
   transform: scale(var(--active-scale));
 }
-/* Registered private paint values interpolate colors and the diagonal inset.
-   Public override properties remain inherited and unset on the host. */
-@property --rg-button-edge-ink { syntax: "<color>"; inherits: false; initial-value: #ff5b19; }
-@property --rg-button-cut-ink { syntax: "<color>"; inherits: false; initial-value: transparent; }
-@property --rg-button-cut-gap { syntax: "<length>"; inherits: false; initial-value: 1px; }
 .rg-button:where(:not(.rg-button--secondary):not(.rg-button--quiet))::before {
-  --rg-button-active-border: var(--rg-button-border-color, var(--rg-shimmer-color, var(--palette-tangerine-tango, #ff5b19)));
-  --rg-button-edge-ink: var(--rg-button-active-border);
-  --rg-button-cut-ink: transparent;
-  --rg-button-cut-gap: 1px;
-  /* The focus ring's reach outside the button, and its two cut corners (see the
-     focus rule below): tiles at the outer corners, clear until keyboard focus.
-     .707107 is 1/√2, from a 45-degree diagonal to a distance along it. */
-  --rg-ring-reach: calc(var(--rg-ring-width) + var(--rg-ring-offset));
-  --rg-ring-tile: calc(var(--rg-cut-control) + 2 * var(--rg-ring-reach));
-  --rg-ring-diagonal: calc((2 * var(--rg-ring-reach) + var(--rg-cut-control)) * .707107 - var(--rg-ring-offset));
-  --rg-button-ring-ink: transparent;
-  /* Four edge tiles grow from the two square corners; the two fixed-size
-     diagonals draw the cut accents. At rest every edge tile is empty. */
-  background-image:
-    linear-gradient(135deg in oklch, transparent calc(50% + var(--rg-button-cut-gap)), var(--rg-button-cut-ink) calc(50% + var(--rg-button-cut-gap)) calc(50% + var(--rg-button-cut-gap) + 1px), transparent calc(50% + var(--rg-button-cut-gap) + 1px)),
-    linear-gradient(315deg in oklch, transparent calc(50% + var(--rg-button-cut-gap)), var(--rg-button-cut-ink) calc(50% + var(--rg-button-cut-gap)) calc(50% + var(--rg-button-cut-gap) + 1px), transparent calc(50% + var(--rg-button-cut-gap) + 1px)),
-    linear-gradient(in oklch, var(--rg-button-edge-ink) 0 0), linear-gradient(in oklch, var(--rg-button-edge-ink) 0 0),
-    linear-gradient(in oklch, var(--rg-button-edge-ink) 0 0), linear-gradient(in oklch, var(--rg-button-edge-ink) 0 0),
-    linear-gradient(135deg in oklch, var(--rg-button-ring-ink) var(--rg-ring-diagonal), transparent 0),
-    linear-gradient(315deg in oklch, var(--rg-button-ring-ink) var(--rg-ring-diagonal), transparent 0);
-  background-position: left top, right bottom, right top, right top, left bottom, left bottom, left top, right bottom;
-  background-size:
-    var(--rg-cut-control) var(--rg-cut-control), var(--rg-cut-control) var(--rg-cut-control),
-    0 1px, 1px 0, 0 1px, 1px 0, var(--rg-ring-tile) var(--rg-ring-tile), var(--rg-ring-tile) var(--rg-ring-tile);
-  background-repeat: no-repeat;
   background-color: var(--rg-p-accent);
-  clip-path: polygon(var(--rg-cut-control) 0, 100% 0, 100% calc(100% - var(--rg-cut-control)), calc(100% - var(--rg-cut-control)) 100%, 0 100%, 0 var(--rg-cut-control));
-  /* Base transitions reverse from the current paint on leave/interruption. */
-  transition: background-size 150ms var(--ease-out), --rg-button-edge-ink 150ms var(--ease-out),
-    --rg-button-cut-ink 150ms var(--ease-out), --rg-button-cut-gap 150ms var(--ease-out),
-    transform 120ms var(--ease-out);
+  box-shadow: var(--shadow-sm);
 }
-:root .rg-button.rg-button:where(:not(.rg-button--secondary):not(.rg-button--quiet)):is(:disabled, [disabled], [aria-disabled="true"])::before {
-  --rg-button-edge-ink: var(--rg-p-disabled-fill);
-  --rg-button-cut-ink: transparent;
+.rg-button--secondary::before {
+  border: 1px solid var(--hairline-strong);
+  background-color: var(--rg-p-surface);
+  box-shadow: var(--shadow-sm);
+}
+@media (hover: hover) and (pointer: fine) {
+  .rg-button:where(:not(.rg-button--secondary):not(.rg-button--quiet)):not(:disabled):not([disabled]):not([aria-disabled="true"]):hover::before {
+    background-color: color-mix(in oklab, var(--rg-p-accent) 90%, var(--rg-p-on-accent));
+  }
+  .rg-button:is(.rg-button--secondary, .rg-button--quiet):not(:disabled):not([disabled]):not([aria-disabled="true"]):hover::before {
+    background-color: var(--color-surface-hover);
+  }
+}
+.rg-button:where(:not(.rg-button--quiet)):is(:disabled, [disabled], [aria-disabled="true"])::before {
   background-color: var(--rg-p-disabled-fill);
-}
-/* Light: two opposite L-edges, each running from its square corner to the cuts. */
-:root .rg-button:where(:not(.rg-button--secondary):not(.rg-button--quiet)):not(:disabled):not([disabled]):not([aria-disabled="true"]):focus-visible::before {
-  background-size:
-    var(--rg-cut-control) var(--rg-cut-control), var(--rg-cut-control) var(--rg-cut-control),
-    calc(100% - var(--rg-cut-control) + 1px) 1px, 1px calc(100% - var(--rg-cut-control) + 1px),
-    calc(100% - var(--rg-cut-control) + 1px) 1px, 1px calc(100% - var(--rg-cut-control) + 1px), var(--rg-ring-tile) var(--rg-ring-tile), var(--rg-ring-tile) var(--rg-ring-tile);
-}
-@media (hover: hover) and (pointer: fine) {
-  :root .rg-button:where(:not(.rg-button--secondary):not(.rg-button--quiet)):not(:disabled):not([disabled]):not([aria-disabled="true"]):hover::before {
-    background-size:
-      var(--rg-cut-control) var(--rg-cut-control), var(--rg-cut-control) var(--rg-cut-control),
-      calc(100% - var(--rg-cut-control) + 1px) 1px, 1px calc(100% - var(--rg-cut-control) + 1px),
-      calc(100% - var(--rg-cut-control) + 1px) 1px, 1px calc(100% - var(--rg-cut-control) + 1px), var(--rg-ring-tile) var(--rg-ring-tile), var(--rg-ring-tile) var(--rg-ring-tile);
-  }
-}
-/* Dark when dark is showing (chosen, or no choice made and the device does not ask
-   for light): Powder Blue marks at the square corners, Tangerine along the cuts, or
-   both in the theme's --color-button-mark where its plate would hide them. */
-:root:is([data-theme="dark"], :not([data-theme])) .rg-button:where(:not(.rg-button--secondary):not(.rg-button--quiet)):not(:disabled):not([disabled]):not([aria-disabled="true"]):focus-visible::before {
-  --rg-button-edge-ink: var(--color-button-mark, var(--rg-button-mark-color, var(--palette-powder-blue, #aecacd)));
-  --rg-button-cut-ink: var(--color-button-mark, var(--rg-button-mark-color, var(--palette-tangerine-tango, #ff5b19)));
-  background-size:
-    var(--rg-cut-control) var(--rg-cut-control), var(--rg-cut-control) var(--rg-cut-control),
-    var(--rg-cut-control) 1px, 1px var(--rg-cut-control),
-    var(--rg-cut-control) 1px, 1px var(--rg-cut-control), var(--rg-ring-tile) var(--rg-ring-tile), var(--rg-ring-tile) var(--rg-ring-tile);
-}
-@media (hover: hover) and (pointer: fine) {
-  :root:is([data-theme="dark"], :not([data-theme])) .rg-button:where(:not(.rg-button--secondary):not(.rg-button--quiet)):not(:disabled):not([disabled]):not([aria-disabled="true"]):hover::before {
-    --rg-button-edge-ink: var(--color-button-mark, var(--rg-button-mark-color, var(--palette-powder-blue, #aecacd)));
-    --rg-button-cut-ink: var(--color-button-mark, var(--rg-button-mark-color, var(--palette-tangerine-tango, #ff5b19)));
-    background-size:
-      var(--rg-cut-control) var(--rg-cut-control), var(--rg-cut-control) var(--rg-cut-control),
-      var(--rg-cut-control) 1px, 1px var(--rg-cut-control),
-      var(--rg-cut-control) 1px, 1px var(--rg-cut-control), var(--rg-ring-tile) var(--rg-ring-tile), var(--rg-ring-tile) var(--rg-ring-tile);
-  }
-}
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme]) .rg-button:where(:not(.rg-button--secondary):not(.rg-button--quiet)):not(:disabled):not([disabled]):not([aria-disabled="true"]):focus-visible::before {
-    --rg-button-edge-ink: var(--rg-button-active-border);
-    --rg-button-cut-ink: transparent;
-    background-size:
-      var(--rg-cut-control) var(--rg-cut-control), var(--rg-cut-control) var(--rg-cut-control),
-      calc(100% - var(--rg-cut-control) + 1px) 1px, 1px calc(100% - var(--rg-cut-control) + 1px),
-      calc(100% - var(--rg-cut-control) + 1px) 1px, 1px calc(100% - var(--rg-cut-control) + 1px), var(--rg-ring-tile) var(--rg-ring-tile), var(--rg-ring-tile) var(--rg-ring-tile);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    :root:not([data-theme]) .rg-button:where(:not(.rg-button--secondary):not(.rg-button--quiet)):not(:disabled):not([disabled]):not([aria-disabled="true"]):hover::before {
-      --rg-button-edge-ink: var(--rg-button-active-border);
-      --rg-button-cut-ink: transparent;
-      background-size:
-        var(--rg-cut-control) var(--rg-cut-control), var(--rg-cut-control) var(--rg-cut-control),
-        calc(100% - var(--rg-cut-control) + 1px) 1px, 1px calc(100% - var(--rg-cut-control) + 1px),
-        calc(100% - var(--rg-cut-control) + 1px) 1px, 1px calc(100% - var(--rg-cut-control) + 1px), var(--rg-ring-tile) var(--rg-ring-tile), var(--rg-ring-tile) var(--rg-ring-tile);
-    }
-  }
-}
-/* Keyboard focus on a cut button: a ring --rg-ring-width wide, --rg-ring-offset
-   outside the button, cut to follow its corners (ring cut = cut + 0.59 × reach), so it
-   adds to the shape and never cuts into it. The paint skin grows by the reach and
-   draws the ring as its border and two corner tiles; the paint itself stays where it
-   was, and the gap is clipped away. */
-:root .rg-button:where(:not(.rg-button--secondary):not(.rg-button--quiet)):focus-visible { outline: none; }
-.rg-button:where(:not(.rg-button--secondary):not(.rg-button--quiet)):focus-visible::before {
-  --rg-button-ring-ink: var(--color-focus);
-  --rg-ring-cut: calc(var(--rg-cut-control) + var(--rg-cut-nest) * var(--rg-ring-reach));
-  --rg-ring-gap-cut: calc(var(--rg-cut-control) + var(--rg-cut-nest) * var(--rg-ring-offset));
-  inset: calc(-1px - var(--rg-ring-reach));
-  border: var(--rg-ring-reach) solid var(--color-focus);
-  background-origin: content-box, content-box, content-box, content-box, content-box, content-box, border-box, border-box;
-  background-clip: content-box;
-  clip-path: polygon(evenodd,
-    var(--rg-ring-cut) 0, 100% 0, 100% calc(100% - var(--rg-ring-cut)), calc(100% - var(--rg-ring-cut)) 100%,
-    0 100%, 0 var(--rg-ring-cut), var(--rg-ring-cut) 0,
-    calc(var(--rg-ring-width) + var(--rg-ring-gap-cut)) var(--rg-ring-width),
-    calc(100% - var(--rg-ring-width)) var(--rg-ring-width),
-    calc(100% - var(--rg-ring-width)) calc(100% - var(--rg-ring-width) - var(--rg-ring-gap-cut)),
-    calc(100% - var(--rg-ring-width) - var(--rg-ring-gap-cut)) calc(100% - var(--rg-ring-width)),
-    var(--rg-ring-width) calc(100% - var(--rg-ring-width)),
-    var(--rg-ring-width) calc(var(--rg-ring-width) + var(--rg-ring-gap-cut)),
-    calc(var(--rg-ring-width) + var(--rg-ring-gap-cut)) var(--rg-ring-width),
-    calc(var(--rg-ring-reach) + var(--rg-cut-control)) var(--rg-ring-reach),
-    calc(100% - var(--rg-ring-reach)) var(--rg-ring-reach),
-    calc(100% - var(--rg-ring-reach)) calc(100% - var(--rg-ring-reach) - var(--rg-cut-control)),
-    calc(100% - var(--rg-ring-reach) - var(--rg-cut-control)) calc(100% - var(--rg-ring-reach)),
-    var(--rg-ring-reach) calc(100% - var(--rg-ring-reach)),
-    var(--rg-ring-reach) calc(var(--rg-ring-reach) + var(--rg-cut-control)),
-    calc(var(--rg-ring-reach) + var(--rg-cut-control)) var(--rg-ring-reach),
-    calc(var(--rg-ring-width) + var(--rg-ring-gap-cut)) var(--rg-ring-width),
-    var(--rg-ring-cut) 0);
+  box-shadow: none;
 }
 .rg-button:where(:not(.rg-button--quiet):not(.rg-button--no-arrow):not(.rg-copy):not(.rg-theme-toggle):not([role="tab"]))::after {
   content: ""; flex: 0 0 1em; width: 1em; height: 1em; background: currentColor;
@@ -230,21 +115,12 @@
   .rg-button.rg-button:hover { text-decoration: none; }
 }
 .rg-button--secondary, .rg-button--quiet { color: var(--rg-p-text); }
-.rg-button--secondary::before {
-  background: var(--rg-p-surface); border: 1px solid var(--rg-p-control-border); border-radius: var(--radius);
-  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), transform 120ms var(--ease-out);
-}
 .rg-button--quiet, .rg-copy {
   transition: color 150ms var(--ease-out), background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), transform 120ms var(--ease-out);
-}
-.rg-button--quiet::before { display: none; }
-@media (hover: hover) and (pointer: fine) {
-  .rg-button--quiet:hover:not(:disabled):not([aria-disabled="true"]) { text-decoration: underline; text-underline-offset: .2em; }
 }
 .rg-button.rg-theme-toggle::before, .rg-button.rg-theme-toggle::after { display: none; }
 .rg-button[hidden] { display: none; }
 .rg-button:is(:disabled, [disabled], [aria-disabled="true"]) { cursor: default; color: var(--rg-p-muted); }
-.rg-button--secondary:is(:disabled, [disabled], [aria-disabled="true"])::before { background: var(--rg-p-disabled-fill); }
 @media (prefers-reduced-motion: reduce) {
   .rg-button::before, .rg-button__label, .rg-button::after, .rg-button--quiet, .rg-copy { transition: none !important; }
   .rg-button::before, .rg-button__label { transform: none !important; }
@@ -270,25 +146,26 @@
 .rg-copy--icon {
   display: inline-grid; place-items: center; flex: none;
   inline-size: 2rem; block-size: 2rem; min-block-size: 2rem; padding: 0;
-  border: 1px solid transparent; border-radius: 0;
+  border: 1px solid transparent; border-radius: var(--radius-sm);
   background: var(--color-bg, transparent); color: var(--color-fg-muted, currentColor);
   cursor: pointer;
-  transition: color 120ms var(--ease-out), border-color 120ms var(--ease-out);
+  transition: color 120ms var(--ease-out), border-color 120ms var(--ease-out), background-color 120ms var(--ease-out);
 }
 .rg-copy--icon svg { grid-area: 1 / 1; inline-size: 1.125rem; block-size: 1.125rem; transition: transform 160ms var(--ease-out); }
-.rg-copy--icon:focus-visible { border-color: var(--color-border, currentColor); color: var(--color-fg, currentColor); outline: 2px solid var(--color-fg, currentColor); outline-offset: 2px; }
+.rg-copy--icon:focus-visible { border-color: var(--hairline-strong); color: var(--color-fg, currentColor); outline: 2px solid var(--color-fg, currentColor); outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) {
-  .rg-copy--icon:hover { border-color: var(--color-border, currentColor); color: var(--color-fg, currentColor); }
+  .rg-copy--icon:hover { border-color: var(--hairline-strong); background-color: var(--color-surface-hover); color: var(--color-fg, currentColor); }
   .rg-copy--icon:hover svg { transform: scale(1.08); }
 }
 .rg-copy--icon:active svg { transform: scale(.88); transition-duration: 100ms; }
 .rg-copy--icon[data-copy-state="copied"],
 .rg-copy--icon[data-copy-state="selected"] { color: var(--color-success, currentColor); }
 .rg-copy--icon[data-copy-state="failed"] { color: var(--color-error, currentColor); }
-/* When the browser declines clipboard write, reveal a square ruled box to copy manually. */
+/* When the browser declines clipboard write, reveal a ruled box to copy manually. Its
+   corners are the field's plus the padding around it. */
 .rg-copy-fallback {
   display: grid; gap: 6px; margin-block-start: var(--space-1); padding: 10px 12px;
-  border: 1px solid var(--color-border, currentColor); border-radius: var(--radius);
+  border: 1px solid var(--hairline-strong); border-radius: calc(var(--radius-sm) + 10px);
   background: var(--color-surface, transparent); color: var(--color-fg, currentColor); text-align: start;
 }
 .rg-copy-fallback__head {
@@ -296,12 +173,12 @@
   font-size: var(--type-caption-size); color: var(--color-fg-muted, currentColor);
 }
 .rg-copy-fallback__close {
-  padding: 2px var(--space-1); border: 1px solid currentColor; border-radius: var(--radius);
+  padding: 2px var(--space-1); border: 1px solid var(--hairline-strong); border-radius: var(--radius-sm);
   background: transparent; color: inherit; font: inherit; cursor: pointer;
 }
 .rg-copy-fallback__field {
   width: 100%; min-width: 0; padding: var(--space-1) 10px;
-  border: 1px solid var(--color-border, currentColor); border-radius: var(--radius);
+  border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm);
   background: var(--color-bg, transparent); color: var(--color-fg, currentColor);
   font-family: var(--font-family-mono); font-size: var(--type-caption-size); line-height: 1.45; resize: vertical;
 }
@@ -319,7 +196,7 @@
 /* The words open the full address. Two classes deep, so a site's plain-button look
    does not reach them. */
 .rg-address .rg-address__label {
-  min-inline-size: 0; min-block-size: 0; padding: 0; border: 0; border-radius: 0;
+  min-inline-size: 0; min-block-size: 0; padding: 0; border: 0; border-radius: var(--radius-xs);
   background: transparent; color: inherit; font: inherit; font-family: var(--font-family-ui);
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums;
   cursor: pointer; text-decoration: underline dotted; text-underline-offset: .2em;
@@ -346,9 +223,9 @@
   inline-size: 1.75rem; block-size: 1.75rem; min-inline-size: 0; min-block-size: 1.75rem; padding: 0;
   border: 1px solid transparent; background: transparent; color: var(--color-fg-muted, currentColor);
 }
-.rg-address .rg-copy--icon:focus-visible { border-color: var(--color-border, currentColor); color: var(--color-fg, currentColor); }
+.rg-address .rg-copy--icon:focus-visible { border-color: var(--hairline-strong); color: var(--color-fg, currentColor); }
 @media (hover: hover) and (pointer: fine) {
-  .rg-address .rg-copy--icon:hover { border-color: var(--color-border, currentColor); color: var(--color-fg, currentColor); }
+  .rg-address .rg-copy--icon:hover { border-color: var(--hairline-strong); background-color: var(--color-surface-hover); color: var(--color-fg, currentColor); }
 }
 .rg-address .rg-copy--icon[data-copy-state="copied"],
 .rg-address .rg-copy--icon[data-copy-state="selected"] { color: var(--color-success, currentColor); }
@@ -358,14 +235,14 @@
    then it leans up and right toward where it goes, and gives a little on a press. */
 .rg-address .rg-address__explorer {
   display: inline-grid; place-items: center; flex: none; box-sizing: border-box;
-  inline-size: 1.75rem; block-size: 1.75rem; border: 1px solid transparent;
+  inline-size: 1.75rem; block-size: 1.75rem; border: 1px solid transparent; border-radius: var(--radius-sm);
   color: var(--color-fg-muted, currentColor); text-decoration: none;
-  transition: color 120ms var(--ease-out), border-color 120ms var(--ease-out);
+  transition: color 120ms var(--ease-out), border-color 120ms var(--ease-out), background-color 120ms var(--ease-out);
 }
 .rg-address__explorer svg { inline-size: 1rem; block-size: 1rem; transition: transform 160ms var(--ease-out); }
-.rg-address__explorer:focus-visible { border-color: var(--color-border, currentColor); color: var(--color-fg, currentColor); outline: 2px solid var(--color-fg, currentColor); outline-offset: 2px; }
+.rg-address__explorer:focus-visible { border-color: var(--hairline-strong); color: var(--color-fg, currentColor); outline: 2px solid var(--color-fg, currentColor); outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) {
-  .rg-address__explorer:hover { border-color: var(--color-border, currentColor); color: var(--color-fg, currentColor); }
+  .rg-address__explorer:hover { border-color: var(--hairline-strong); background-color: var(--color-surface-hover); color: var(--color-fg, currentColor); }
   .rg-address__explorer:hover svg { transform: translate(1.5px, -1.5px); }
 }
 .rg-address__explorer:active svg { transform: scale(.88); transition-duration: 100ms; }
@@ -381,19 +258,35 @@
   .rg-copy--icon, .rg-copy--icon svg, .rg-address__explorer, .rg-address__explorer svg { transition: none; }
   :is(.rg-copy--icon, .rg-address__explorer) svg { transform: none !important; }
 }
-.rg-button:focus-visible, .rg-disclosure > summary:focus-visible,
-.rg-field :is(input, select, textarea):focus-visible { outline: var(--rg-ring-width) solid var(--color-focus); outline-offset: var(--rg-ring-offset); }
+.rg-button:focus-visible, .rg-disclosure > summary:focus-visible { outline: var(--rg-ring-width) solid var(--color-focus); outline-offset: var(--rg-ring-offset); }
 .rg-field { display: grid; gap: var(--space-1); }
 .rg-field__label { display: flex; align-items: center; gap: .375rem; }
+/* A field is a rounded box on the surface with a firm edge, which darkens under a fine
+   pointer. Focus turns the edge the focus colour and lays a soft ring around it, drawn
+   as an outline so forced colours still show it. */
 .rg-field :where(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]), select, textarea) {
-  min-width: 0; width: 100%; min-height: 2.75rem; box-sizing: border-box; padding: var(--space-1) var(--space-2);
-  border: 1px solid var(--rg-p-control-border); border-radius: var(--radius);
-  color: var(--rg-p-text); background: var(--rg-p-surface); font: inherit;
+  min-width: 0; width: 100%; min-height: 2.75rem; box-sizing: border-box; padding: 10px 12px;
+  border: 1px solid var(--color-border-strong); border-radius: var(--radius-md);
+  color: var(--rg-p-text); background-color: var(--rg-p-surface); font: inherit;
+  transition: border-color 150ms var(--ease-out), outline-color 150ms var(--ease-out);
 }
-/* A field to fix doubles its edge in the error ink, inside the edge so nothing moves. */
+@media (hover: hover) and (pointer: fine) {
+  .rg-field :where(input, select, textarea):where(:not(:disabled):not(:focus-visible):not([aria-invalid="true"])):hover {
+    border-color: color-mix(in oklab, var(--rg-p-text) 72%, var(--rg-p-surface));
+  }
+}
+.rg-field :is(input, select, textarea):focus-visible {
+  border-color: var(--color-focus);
+  outline: 3px solid color-mix(in oklch, var(--color-focus) 28%, transparent); outline-offset: 0;
+}
+/* A field to fix takes the error ink for its edge and the error tint behind its words. */
 .rg-field [aria-invalid="true"] {
   border-color: var(--rg-local-ink, var(--rg-p-error));
-  outline: 1px solid var(--rg-local-ink, var(--rg-p-error)); outline-offset: -2px;
+  background-color: var(--rg-local-tint, var(--color-error-tint));
+}
+.rg-field [aria-invalid="true"]:focus-visible {
+  border-color: var(--rg-local-ink, var(--rg-p-error));
+  outline-color: color-mix(in oklch, var(--rg-local-ink, var(--rg-p-error)) 28%, transparent);
 }
 /* The line under a field that says what to fix keeps its space while empty, so an
    error showing up never moves the fields below it. */
@@ -411,19 +304,31 @@
    shows its phx-disable-with words; the words in the fields dim to match. */
 .phx-submit-loading .rg-field :is(input, select, textarea) { color: var(--rg-p-muted); cursor: progress; }
 .rg-muted { color: var(--rg-p-muted, inherit); }
-.rg-status { display: inline-flex; width: fit-content; padding: var(--space-0) var(--space-1); border: 1px solid var(--rg-p-tone, currentColor); border-radius: var(--radius); font-size: .8125rem; }
-.rg-tone--error { --rg-p-tone: var(--rg-p-error); color: var(--rg-local-ink, var(--rg-p-error)); }
-.rg-tone--success { --rg-p-tone: var(--rg-p-success); color: var(--rg-local-ink, var(--rg-p-success)); }
-.rg-tone--warning { --rg-p-tone: var(--rg-p-warning); color: var(--rg-local-ink, var(--rg-p-warning)); }
+/* A status is a pill tinted by its tone, in the tone's ink; one with no tone sits on
+   the hover tint in the body ink. A notice is a rounded box on its tone's tint. On a
+   panel or card with its own fill and ink, every tone takes that ink and tint. */
+:where(.rg-status) { --rg-p-tint: var(--rg-local-tint, var(--color-surface-hover)); }
+:where(.rg-notice) { --rg-p-tint: var(--rg-p-surface); }
+.rg-status {
+  display: inline-flex; align-items: center; width: fit-content; padding: 2px 10px;
+  border-radius: var(--radius-full); background-color: var(--rg-p-tint); font-size: .8125rem;
+}
+.rg-tone--error { --rg-p-tint: var(--rg-local-tint, var(--color-error-tint)); color: var(--rg-local-ink, var(--rg-p-error)); }
+.rg-tone--success { --rg-p-tint: var(--rg-local-tint, var(--color-success-tint)); color: var(--rg-local-ink, var(--rg-p-success)); }
+.rg-tone--warning { --rg-p-tint: var(--rg-local-tint, var(--color-warning-tint)); color: var(--rg-local-ink, var(--rg-p-warning)); }
 /* An info chip, such as a step that is ready, reads apart from plain text; an info notice keeps the body ink. */
-.rg-status.rg-tone--info { --rg-p-tone: var(--rg-p-info); color: var(--rg-local-ink, var(--rg-p-info)); }
-.rg-notice { padding: var(--container-padding); border-inline-start: 3px solid var(--rg-p-tone, currentColor); background: var(--rg-p-surface); overflow-wrap: anywhere; }
-.rg-empty { display: grid; gap: var(--space-2); padding: var(--container-padding); text-align: start; }
+.rg-tone--info { --rg-p-tint: var(--rg-local-tint, var(--color-info-tint)); }
+.rg-status.rg-tone--info { color: var(--rg-local-ink, var(--rg-p-info)); }
+.rg-notice {
+  padding: var(--container-padding); border: 1px solid var(--hairline); border-radius: var(--radius-md);
+  background-color: var(--rg-p-tint); overflow-wrap: anywhere;
+}
+.rg-empty { display: grid; gap: var(--space-2); padding: var(--container-padding); border: 1px solid var(--hairline); border-radius: var(--radius-lg); text-align: start; }
 .rg-empty-title { margin: 0; font-family: var(--font-family-title); font-weight: 400; font-synthesis: none; }
 .rg-disclosure { padding: 0; border-block-end: 1px solid var(--rg-p-border); }
 .rg-disclosure > summary {
   display: flex; align-items: center; gap: var(--space-2); min-height: 4rem; padding-block: var(--space-2);
-  cursor: pointer; list-style: none; box-sizing: border-box;
+  border-radius: var(--radius-sm); cursor: pointer; list-style: none; box-sizing: border-box;
   user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 }
 .rg-disclosure-index { flex: 0 0 2rem; font-family: var(--font-family-ui); font-size: .8125rem; }
@@ -439,7 +344,7 @@
 .rg-tip { display: inline-flex; vertical-align: middle; }
 .rg-tip .rg-tip-button {
   display: inline-grid; place-items: center; inline-size: 2rem; block-size: 2rem;
-  min-width: 0; min-height: 0; margin: -0.25rem; padding: 0; border: 0; border-radius: 50%;
+  min-width: 0; min-height: 0; margin: -0.25rem; padding: 0; border: 0; border-radius: var(--radius-full);
   background: transparent; color: var(--rg-p-muted); cursor: pointer;
   transition: color var(--duration-fast) var(--ease-out);
 }
@@ -450,7 +355,7 @@
 /* A figure that opens its own words: it reads as the text around it, with a dotted
    underline saying there is more. */
 .rg-tip .rg-tip-button.rg-tip-button--figure {
-  display: inline; inline-size: auto; block-size: auto; margin: 0; border-radius: 0;
+  display: inline; inline-size: auto; block-size: auto; margin: 0; border-radius: var(--radius-xs);
   color: inherit; font: inherit; letter-spacing: inherit; cursor: help;
   text-decoration: underline dotted; text-decoration-color: var(--rg-p-muted); text-underline-offset: 0.2em;
 }
@@ -459,9 +364,10 @@
 }
 .rg-tip-body {
   inline-size: max-content;
-  max-inline-size: min(21rem, calc(100vw - 2rem)); margin: auto; padding: var(--space-1) var(--space-2);
-  border: 1px solid var(--rg-p-border); border-radius: var(--radius);
+  max-inline-size: min(21rem, calc(100vw - 2rem)); margin: auto; padding: 10px 12px;
+  border: 1px solid var(--hairline-strong); border-radius: var(--radius-lg);
   background: var(--color-surface-elevated, var(--rg-p-surface)); color: var(--rg-p-text);
+  box-shadow: var(--shadow-md);
   font-family: var(--font-family-ui, inherit); font-size: .875rem; font-weight: 400; line-height: 1.4;
   letter-spacing: normal; text-align: start; text-transform: none; overflow-wrap: anywhere;
   transform-origin: bottom left;
@@ -510,9 +416,9 @@
   cursor: pointer;
 }
 
-/* Shared rectangular select wrapper (`.rg-select`): pairs with `.rg-pill-select`
-   so every app renders the same inset SVG chevron and open rotation while matching
-   adjacent text inputs and square buttons. */
+/* Shared select wrapper (`.rg-select`): pairs with `.rg-pill-select` so every app
+   renders the same inset SVG chevron and open rotation while matching adjacent text
+   inputs and buttons. */
 :where(.rg-select) {
   position: relative; display: inline-flex; align-items: center;
   max-inline-size: 100%; min-inline-size: 0;
@@ -521,7 +427,7 @@
 :where(.rg-select > select) {
   inline-size: 100%; block-size: 100%; min-inline-size: 0; min-height: 2.75rem;
   padding: 0.45rem 2.5rem 0.45rem 0.75rem;
-  border: 1px solid var(--rg-p-control-border, var(--color-border, currentColor)); border-radius: var(--radius);
+  border: 1px solid var(--color-border-strong); border-radius: var(--radius-md);
   background: var(--rg-p-surface, var(--color-surface, transparent)); color: inherit; font: inherit; cursor: pointer;
   appearance: none; -webkit-appearance: none;
 }
@@ -539,9 +445,8 @@
    opens a menu. Form fields keep `.rg-field select`, with corners that match their inputs. */
 .rg-pill-select { position: relative; display: inline-flex; }
 .rg-pill-select > :is(select, summary) {
-  --pill-h: 44px;
-  display: inline-flex; align-items: center; box-sizing: border-box; min-height: var(--pill-h);
-  padding: 8px 40px 8px 18px; border: 1px solid var(--rg-p-control-border); border-radius: calc(var(--pill-h) / 2);
+  display: inline-flex; align-items: center; box-sizing: border-box; min-height: 2.75rem;
+  padding: 8px 40px 8px 18px; border: 1px solid var(--hairline-strong); border-radius: var(--radius-full);
   background: var(--rg-p-surface); color: var(--rg-p-text); font: inherit; cursor: pointer;
   appearance: none; -webkit-appearance: none; list-style: none;
   user-select: none; -webkit-user-select: none;
@@ -558,7 +463,9 @@
 .rg-pill-select[open] > summary::after,
 .rg-pill-select:has(select:open)::after { transform: rotate(180deg); }
 .rg-pill-select:not(details) { color: var(--rg-p-text); }
-/* The ring follows the pill's round ends: its radius is the pill's plus the offset. */
+@media (hover: hover) and (pointer: fine) {
+  .rg-pill-select > :is(select, summary):hover { background-color: var(--color-surface-hover); }
+}
 .rg-pill-select > :is(select, summary):focus-visible { outline: var(--rg-ring-width) solid var(--color-focus); outline-offset: var(--rg-ring-offset); }
 
 /* The page that holds the form places it, as it does its other panels. */
@@ -573,9 +480,6 @@
   flex: 1; min-width: 0; margin: 0; font-size: 0.875rem; line-height: 1.35; overflow-wrap: anywhere;
 }
 
-@media (max-width: 47.99rem) {
-  .rg-button { --rg-cut-control: 8px; }
-}
 /* Touch defaults are independent of viewport width (including tablets): every
    button is at least 44px each way. Keep larger inherited text; never disable
    Safari page zoom. */
@@ -599,8 +503,8 @@
   .rg-pill-select > select { appearance: auto; padding-right: 18px; }
   .rg-pill-select:not(details)::after { display: none; }
   .rg-pill-select > summary::after { background: ButtonText; }
-  :root .rg-button:focus-visible, .rg-disclosure > summary:focus-visible,
-  .rg-field :is(input, select, textarea):focus-visible { outline: var(--rg-ring-width) solid Highlight; outline-offset: var(--rg-ring-offset); }
+  :root .rg-button:focus-visible, .rg-disclosure > summary:focus-visible { outline: var(--rg-ring-width) solid Highlight; outline-offset: var(--rg-ring-offset); }
+  .rg-field :is(input, select, textarea):focus-visible { outline: 3px solid Highlight; outline-offset: 0; }
 }
 /* A figure: equal-width digits, so a figure that changes or sits in a column never
    shakes, and a column of them lines up on the right. `Regent.Primitives.figure`
@@ -616,14 +520,14 @@
 .rg-last-read .rg-last-read__again {
   display: inline-grid; place-items: center; flex: none; box-sizing: border-box;
   inline-size: 1.75rem; block-size: 1.75rem; min-inline-size: 0; min-block-size: 1.75rem; padding: 0;
-  border: 1px solid transparent; border-radius: 0; background: transparent;
+  border: 1px solid transparent; border-radius: var(--radius-sm); background: transparent;
   color: var(--color-fg-muted, currentColor); cursor: pointer; -webkit-tap-highlight-color: transparent;
-  transition: color 120ms ease, border-color 120ms ease;
+  transition: color 120ms ease, border-color 120ms ease, background-color 120ms ease;
 }
 .rg-last-read .rg-last-read__again svg { inline-size: 1rem; block-size: 1rem; transition: transform 160ms var(--ease-out); }
-.rg-last-read .rg-last-read__again:not(:disabled):focus-visible { border-color: var(--color-border, currentColor); color: var(--color-fg, currentColor); outline: 2px solid var(--color-fg, currentColor); outline-offset: 2px; }
+.rg-last-read .rg-last-read__again:not(:disabled):focus-visible { border-color: var(--hairline-strong); color: var(--color-fg, currentColor); outline: 2px solid var(--color-fg, currentColor); outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) {
-  .rg-last-read .rg-last-read__again:not(:disabled):hover { border-color: var(--color-border, currentColor); color: var(--color-fg, currentColor); }
+  .rg-last-read .rg-last-read__again:not(:disabled):hover { border-color: var(--hairline-strong); background-color: var(--color-surface-hover); color: var(--color-fg, currentColor); }
 }
 /* A page may rest the icon (`disabled`) while its own limit on presses runs. */
 .rg-last-read .rg-last-read__again:disabled { cursor: default; opacity: .4; }
@@ -644,7 +548,7 @@
    shimmer, no pulse. Content that lands fades in. */
 .rg-waiting:not([data-state="ready"]) {
   position: relative; display: grid; place-content: center; justify-items: center; gap: var(--space-1);
-  outline: 1px dashed var(--hairline-strong); outline-offset: -1px;
+  outline: 1px dashed var(--hairline-strong); outline-offset: -1px; border-radius: var(--radius-md);
   color: var(--color-fg-muted, currentColor); text-align: center;
 }
 .rg-waiting__line { margin: 0; }
@@ -675,7 +579,7 @@
 /* A step's mark: a dashed ring while it waits, then a tick that draws in. */
 .rg-tick {
   inline-size: 1.25rem; block-size: 1.25rem; padding: 2px; box-sizing: border-box;
-  border: 1px dashed var(--hairline-strong); border-radius: 50%;
+  border: 1px dashed var(--hairline-strong); border-radius: var(--radius-full);
   stroke-dasharray: 24; stroke-dashoffset: 24;
 }
 .rg-tick[data-done] {
@@ -690,38 +594,31 @@
   .rg-waiting:not([data-state="ready"]) { outline-color: CanvasText; }
   .rg-tick { border-color: CanvasText; }
 }
-/* A segmented control: one frame cut at two corners like a primary button, equal
-   cells split by hairlines, and one filled indicator on the chosen cell. The frame
-   and the indicator are an inert skin clipped to the cut; the cells, their words and
-   the focus ring are never clipped. The indicator's edges are --rg-travel-start and
-   --rg-travel-end, in cells, set from the chosen radio; they slide on a press, sit
+/* A segmented control: a sunken rounded track holding equal cells, and one raised
+   indicator in the chosen colour on the chosen cell, 3px inside the track with corners
+   to match. The track and the indicator are an inert skin. The indicator's edges are
+   --rg-travel-start and --rg-travel-end, in cells, set from the chosen radio; they slide on a press, sit
    still for a key press (the radio then shows keyboard focus) and under reduced
    motion. The motion kit marks the control data-travel="kit" when it moves them
    itself, with the stretch that leads with the new side. */
 @property --rg-travel-start { syntax: "<number>"; inherits: false; initial-value: 0; }
 @property --rg-travel-end { syntax: "<number>"; inherits: false; initial-value: 1; }
 .rg-segmented {
-  --rg-segment-h: 2.5rem; --rg-shape-cut: var(--rg-cut-control);
+  --rg-segment-h: 2.5rem;
   position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
   inline-size: max-content; min-inline-size: min(100%, calc(var(--rg-segments) * 4rem)); max-inline-size: 100%;
-  block-size: var(--rg-segment-h); margin: 0; padding: 0; border: 0; box-sizing: border-box;
+  block-size: var(--rg-segment-h); margin: 0; padding: 3px; border: 0; border-radius: var(--radius-md); box-sizing: border-box;
   color: var(--color-fg); font-family: var(--font-family-ui); font-size: var(--type-label-size); line-height: var(--type-label-line);
 }
+/* The indicator measures from the control's edge, so the track's hairline sits inside it. */
 .rg-segmented__track {
-  --rg-inner-cut: max(0px, calc(var(--rg-cut-control) - var(--rg-cut-nest) * 1px));
   position: absolute; inset: 0; pointer-events: none;
-  background: var(--hairline-strong);
-  clip-path: polygon(var(--rg-cut-control) 0, 100% 0, 100% calc(100% - var(--rg-cut-control)), calc(100% - var(--rg-cut-control)) 100%, 0 100%, 0 var(--rg-cut-control));
-}
-/* The ground inside the edge, with a hairline at each cell's start. */
-.rg-segmented__track::before {
-  content: ""; position: absolute; inset: 1px;
-  background: linear-gradient(to right in oklch, var(--hairline) 0 1px, transparent 1px) -1px 0 / calc((100% + 2px) / var(--rg-segments)) 100% repeat-x, var(--color-surface);
-  clip-path: polygon(var(--rg-inner-cut) 0, 100% 0, 100% calc(100% - var(--rg-inner-cut)), calc(100% - var(--rg-inner-cut)) 100%, 0 100%, 0 var(--rg-inner-cut));
+  border: 1px solid var(--hairline); border-radius: inherit; background-color: var(--color-surface-sunken);
 }
 .rg-segmented__indicator {
-  position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: calc(100% / var(--rg-segments));
-  background: var(--color-chosen); transform-origin: left;
+  position: absolute; inset-block: 3px; inset-inline-start: 3px; inline-size: calc((100% - 6px) / var(--rg-segments));
+  border-radius: calc(var(--radius-md) - 3px);
+  background-color: var(--color-chosen); box-shadow: var(--shadow-sm); transform-origin: left;
   transform: translateX(calc(var(--rg-travel-start) * 100%)) scaleX(calc(var(--rg-travel-end) - var(--rg-travel-start)));
   transition: --rg-travel-start var(--duration-base) var(--ease-out), --rg-travel-end var(--duration-base) var(--ease-out);
 }
@@ -742,27 +639,8 @@
 .rg-segmented__cell:has(:checked) { color: var(--color-fg-on-chosen); }
 .rg-segmented__input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; appearance: none; }
 .rg-segmented__label { max-inline-size: 100%; overflow: hidden; text-overflow: ellipsis; }
-/* Keyboard focus rings a whole segmented control or breadcrumb chip and follows its
-   cut (--rg-shape-cut): ring cut = cut + 0.59 ×
-   reach outside, and the gap inside it cut = cut + 0.59 × offset. */
-:is(.rg-segmented, .rg-crumbs__chip):has(:focus-visible)::after {
-  --rg-ring-reach: calc(var(--rg-ring-width) + var(--rg-ring-offset));
-  --rg-ring-cut: calc(var(--rg-shape-cut) + var(--rg-cut-nest) * var(--rg-ring-reach));
-  --rg-ring-gap-cut: calc(var(--rg-shape-cut) + var(--rg-cut-nest) * var(--rg-ring-offset));
-  content: ""; position: absolute; inset: calc(-1 * var(--rg-ring-reach)); pointer-events: none;
-  background: var(--color-focus);
-  clip-path: polygon(evenodd,
-    var(--rg-ring-cut) 0, 100% 0, 100% calc(100% - var(--rg-ring-cut)), calc(100% - var(--rg-ring-cut)) 100%,
-    0 100%, 0 var(--rg-ring-cut), var(--rg-ring-cut) 0,
-    calc(var(--rg-ring-width) + var(--rg-ring-gap-cut)) var(--rg-ring-width),
-    calc(100% - var(--rg-ring-width)) var(--rg-ring-width),
-    calc(100% - var(--rg-ring-width)) calc(100% - var(--rg-ring-width) - var(--rg-ring-gap-cut)),
-    calc(100% - var(--rg-ring-width) - var(--rg-ring-gap-cut)) calc(100% - var(--rg-ring-width)),
-    var(--rg-ring-width) calc(100% - var(--rg-ring-width)),
-    var(--rg-ring-width) calc(var(--rg-ring-width) + var(--rg-ring-gap-cut)),
-    calc(var(--rg-ring-width) + var(--rg-ring-gap-cut)) var(--rg-ring-width),
-    var(--rg-ring-cut) 0);
-}
+/* Keyboard focus rings the whole control. */
+.rg-segmented:has(:focus-visible) { outline: var(--rg-ring-width) solid var(--color-focus); outline-offset: var(--rg-ring-offset); }
 /* Link tabs: words on a hairline baseline; the page showing has the full ink and a
    2px bar on the baseline, which the motion kit slides from the tab before through
    --rg-travel-x and --rg-travel-scale on the new tab. A row too wide scrolls inside
@@ -776,14 +654,14 @@
 .rg-tabs::-webkit-scrollbar { display: none; }
 .rg-tabs .rg-tabs__tab {
   position: relative; display: inline-flex; flex: none; align-items: center;
-  min-block-size: 2.25rem; color: var(--color-fg-muted); text-decoration: none; white-space: nowrap;
+  min-block-size: 2.25rem; border-radius: var(--radius-xs); color: var(--color-fg-muted); text-decoration: none; white-space: nowrap;
   user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
   transition: color var(--duration-fast) var(--ease-out);
 }
 .rg-tabs .rg-tabs__tab[aria-current="page"] { color: var(--color-fg); }
 .rg-tabs .rg-tabs__tab[aria-current="page"]::after {
   content: ""; position: absolute; inset-inline: 0; inset-block-end: -4px; block-size: 2px;
-  background: var(--color-chosen); transform-origin: left;
+  border-radius: var(--radius-full); background: var(--color-chosen); transform-origin: left;
   transform: translateX(var(--rg-travel-x, 0px)) scaleX(var(--rg-travel-scale, 1));
 }
 @media (hover: hover) and (pointer: fine) { .rg-tabs .rg-tabs__tab:hover { color: var(--color-fg); } }
@@ -803,9 +681,6 @@
   99% { --rg-tabs-fade-end: 16px; }
   to { --rg-tabs-fade-start: 16px; --rg-tabs-fade-end: 0px; }
 }
-@media (max-width: 47.99rem) {
-  .rg-segmented { --rg-cut-control: 8px; }
-}
 @media (hover: none), (pointer: coarse) {
   .rg-segmented { --rg-segment-h: 44px; }
   .rg-tabs .rg-tabs__tab { min-block-size: 44px; }
@@ -821,9 +696,9 @@
   .rg-tabs .rg-tabs__tab[aria-current="page"]::after { background: Highlight; }
   .rg-tabs .rg-tabs__tab:focus-visible { outline-color: Highlight; }
 }
-/* A breadcrumb: joined chips cut at two corners, the page showing last. Each chip's
-   edge is an inert skin, a 1px ring clipped to the cut; the words, the menus and the
-   focus ring are not clipped. The row never wraps: the page showing ends in an
+/* A breadcrumb: quiet crumbs joined by a small chevron, the page showing last in the
+   full ink and the levels above muted; a level above takes the hover tint under a fine
+   pointer. The row never wraps: the page showing ends in an
    ellipsis, and the row measures itself, so a narrow row shows each level above as its
    icon and first two letters, and the narrowest keeps only the parent and the page
    showing, the rest in the "…" menu. The levels between the top and the parent are
@@ -835,53 +710,48 @@
 .rg-crumbs__list { display: flex; align-items: center; min-inline-size: 0; margin: 0; padding: 0; list-style: none; }
 .rg-crumbs__crumb { display: flex; flex: none; align-items: center; min-inline-size: 0; }
 .rg-crumbs__crumb[data-place="here"] { flex: 0 1 auto; }
-/* The line that joins a chip to the next. */
+/* The chevron that joins a crumb to the next, pointing along the row. */
 .rg-crumbs__crumb:not(:last-child)::after {
-  content: ""; flex: none; inline-size: var(--space-1); block-size: 1px; background: var(--hairline-strong);
+  content: ""; flex: none; inline-size: .875rem; block-size: .875rem; margin-inline: 2px;
+  background: var(--color-fg-muted);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E") center / contain no-repeat;
 }
+.rg-crumbs:dir(rtl) .rg-crumbs__crumb:not(:last-child)::after { transform: scaleX(-1); }
 .rg-crumbs__chip {
-  --rg-shape-cut: var(--rg-cut-chip);
-  --rg-chip-inner-cut: max(0px, calc(var(--rg-cut-chip) - var(--rg-cut-nest) * 1px));
   position: relative; display: inline-flex; align-items: stretch; min-inline-size: 0;
   block-size: 2rem; color: var(--color-fg-muted);
-  transition: color var(--duration-fast) var(--ease-out);
 }
 .rg-crumbs__chip[aria-current="page"] { color: var(--color-fg); }
-.rg-crumbs__chip::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--hairline-strong);
-  clip-path: polygon(evenodd,
-    var(--rg-cut-chip) 0, 100% 0, 100% calc(100% - var(--rg-cut-chip)), calc(100% - var(--rg-cut-chip)) 100%,
-    0 100%, 0 var(--rg-cut-chip), var(--rg-cut-chip) 0,
-    calc(1px + var(--rg-chip-inner-cut)) 1px, calc(100% - 1px) 1px,
-    calc(100% - 1px) calc(100% - 1px - var(--rg-chip-inner-cut)), calc(100% - 1px - var(--rg-chip-inner-cut)) calc(100% - 1px),
-    1px calc(100% - 1px), 1px calc(1px + var(--rg-chip-inner-cut)), calc(1px + var(--rg-chip-inner-cut)) 1px);
-}
 .rg-crumbs .rg-crumbs__link,
 .rg-crumbs .rg-tip .rg-tip-button.rg-tip-button--figure {
   position: relative; display: inline-flex; align-items: center; gap: .375rem; min-inline-size: 0;
-  margin: 0; padding: 0 .75rem; border: 0; background: transparent; color: inherit;
+  margin: 0; padding: 0 .625rem; border: 0; border-radius: var(--radius-sm); background: transparent; color: inherit;
   font: inherit; text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
 }
 .rg-crumbs span.rg-crumbs__link { cursor: default; }
 .rg-crumbs .rg-tip.rg-crumbs__card { display: flex; min-inline-size: 0; }
 .rg-crumbs .rg-tip .rg-tip-button.rg-tip-button--figure .rg-crumbs__name { text-decoration: underline dotted; text-decoration-color: var(--color-fg-muted); text-underline-offset: .2em; }
-.rg-crumbs .rg-crumbs__chip :focus-visible { outline: none; }
+.rg-crumbs .rg-crumbs__chip :focus-visible { outline: var(--rg-ring-width) solid var(--color-focus); outline-offset: var(--rg-ring-offset); }
 .rg-crumbs__name { min-inline-size: 0; max-inline-size: 14rem; overflow: hidden; text-overflow: ellipsis; }
 .rg-crumbs__initials { display: none; }
 @media (hover: hover) and (pointer: fine) {
-  .rg-crumbs a.rg-crumbs__link:hover, .rg-crumbs button.rg-crumbs__link:hover { color: var(--color-fg); }
+  .rg-crumbs a.rg-crumbs__link:hover, .rg-crumbs button.rg-crumbs__link:hover,
+  .rg-crumbs .rg-tip .rg-tip-button.rg-tip-button--figure:hover { color: var(--color-fg); background-color: var(--color-surface-hover); }
 }
 /* A level's pages beside it open from a chevron after its chip. */
 .rg-crumbs .rg-crumbs__beside {
   display: inline-grid; place-items: center; flex: none; inline-size: 1.5rem; block-size: 2rem;
-  margin: 0; padding: 0; border: 0; background: transparent; color: var(--color-fg-muted); cursor: pointer;
+  margin: 0; padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--color-fg-muted); cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
 }
 .rg-crumbs .rg-crumbs__beside:focus-visible { outline: var(--rg-ring-width) solid var(--color-focus); outline-offset: var(--rg-ring-offset); }
-@media (hover: hover) and (pointer: fine) { .rg-crumbs .rg-crumbs__beside:hover { color: var(--color-fg); } }
-/* The menus: on the Tip layer, a firm edge and the raised fill, one level a line. */
+@media (hover: hover) and (pointer: fine) { .rg-crumbs .rg-crumbs__beside:hover { color: var(--color-fg); background-color: var(--color-surface-hover); } }
+/* The menus: on the Tip layer, a rounded raised card with a firm hairline, one level a
+   row; a row's corners are the card's less the padding around it. */
 .rg-crumbs__menu {
   inline-size: max-content; min-inline-size: 12.5rem; max-inline-size: min(20rem, calc(100vw - 16px));
-  margin: auto; padding: var(--space-0); border: 1px solid var(--color-border); border-radius: 0;
+  margin: auto; padding: var(--space-1); border: 1px solid var(--hairline-strong); border-radius: var(--radius-lg);
   background: var(--color-surface-elevated, var(--color-surface)); color: var(--color-fg);
   box-shadow: var(--rg-layer-tip-shadow);
   overscroll-behavior: contain;
@@ -900,12 +770,13 @@
 }
 .rg-crumbs__menu[data-instant] { transition: none; }
 .rg-crumbs__menu a {
-  display: flex; align-items: center; gap: .5rem; min-block-size: 2.5rem; padding-inline: var(--space-2);
+  display: flex; align-items: center; gap: .5rem; min-block-size: 2.5rem; padding-inline: var(--space-1);
+  border-radius: calc(var(--radius-lg) - var(--space-1));
   color: inherit; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   transition: background-color var(--duration-fast) var(--ease-out);
 }
 @media (hover: hover) and (pointer: fine) {
-  .rg-crumbs__menu a:hover { background: var(--hairline); }
+  .rg-crumbs__menu a:hover { background-color: var(--color-surface-hover); }
 }
 .rg-crumbs__menu a:focus-visible { outline: var(--rg-ring-width) solid var(--color-focus); outline-offset: calc(-1 * var(--rg-ring-width)); }
 @supports (position-area: block-end) {
@@ -930,10 +801,8 @@
   .rg-crumbs .rg-crumbs__beside { inline-size: 44px; }
   .rg-crumbs__menu a { min-block-size: 44px; }
 }
-@media (prefers-reduced-motion: reduce) { .rg-crumbs__chip, .rg-crumbs__menu { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .rg-crumbs .rg-crumbs__link, .rg-crumbs .rg-crumbs__beside, .rg-crumbs__menu { transition: none; } }
 @media (forced-colors: active) {
-  .rg-crumbs__chip::before { display: none; }
-  .rg-crumbs__chip { border: 1px solid CanvasText; }
-  .rg-crumbs .rg-crumbs__chip:has(:focus-visible) { outline: var(--rg-ring-width) solid Highlight; outline-offset: var(--rg-ring-offset); }
-  :is(.rg-segmented, .rg-crumbs__chip):has(:focus-visible)::after { display: none; }
+  .rg-crumbs__crumb:not(:last-child)::after { background: CanvasText; }
+  .rg-crumbs .rg-crumbs__chip :focus-visible { outline-color: Highlight; }
 }

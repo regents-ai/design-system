@@ -44,7 +44,9 @@
   flex: none;
   inline-size: 4rem;
   block-size: 4rem;
+  overflow: hidden;
   border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
 }
 
 .rg-account-identity__picture > * { display: block; inline-size: 100%; block-size: 100%; }
@@ -176,12 +178,13 @@
   block-size: 3rem;
   overflow: hidden;
   border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
   background: #fff;
 }
 .rg-account__mark img { inline-size: 100%; block-size: 100%; object-fit: contain; }
 
-/* The account menu, a menu on the Tip layer: a firm edge, a raised fill and no
-   shadow. It hangs under the button that opens it, which the site names with
+/* The account menu, a menu on the Tip layer: a firm edge, a raised fill, rounded
+   corners and the Tip shadow. It hangs under the button that opens it, which the site names with
    `anchor-name: --rg-account-menu`, right edges in line, and is never taller than
    the room between that button and the bottom of the screen, whatever the header's
    height; a short screen scrolls it. It drops in from the button and leaves faster;
@@ -198,6 +201,7 @@
   overflow: hidden auto;
   overscroll-behavior: contain;
   border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-lg);
   background: var(--color-surface-elevated, var(--color-surface));
   color: var(--color-fg);
   font-family: var(--font-family-ui);
@@ -231,7 +235,7 @@
   align-items: center;
   column-gap: 0.75rem;
 }
-.rg-account-menu__picture { grid-row: span 2; display: grid; inline-size: 2.5rem; block-size: 2.5rem; overflow: hidden; }
+.rg-account-menu__picture { grid-row: span 2; display: grid; inline-size: 2.5rem; block-size: 2.5rem; overflow: hidden; border-radius: var(--radius-md); }
 .rg-account-menu__picture :where(img, svg, span) { inline-size: 100%; block-size: 100%; }
 .rg-account-menu__name { min-inline-size: 0; font-size: .95rem; }
 .rg-account-menu__name strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -253,11 +257,12 @@
   font-size: .875rem;
   text-align: start;
   cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out);
 }
 .rg-account-menu__pair svg { inline-size: 1rem; block-size: 1rem; }
 .rg-account-menu__pair:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
 @media (hover: hover) and (pointer: fine) {
-  .rg-account-menu__pair:hover { background: color-mix(in oklch, var(--color-fg) 6%, transparent); }
+  .rg-account-menu__pair:hover { background: var(--color-surface-hover); }
 }
 /* The site's theme switch: its words at the start, the switch at the end. */
 .rg-account-menu__theme { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
@@ -281,17 +286,18 @@
   align-items: center;
   block-size: 1.75rem;
   padding: 0 var(--space-1);
-  border: 1px solid var(--color-border, currentColor);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-sm);
   color: var(--color-fg);
   font-size: var(--type-label-size);
   text-decoration: none;
   opacity: 0;
-  transition: opacity 120ms ease, border-color 120ms ease;
+  transition: opacity 120ms ease, background-color 120ms ease;
 }
 .rg-account__brief:focus-within .rg-account__brief-manage { opacity: 1; }
 @media (hover: hover) and (pointer: fine) {
   .rg-account__brief:hover .rg-account__brief-manage { opacity: 1; }
-  .rg-account__brief-manage:hover { border-color: var(--color-fg); }
+  .rg-account__brief-manage:hover { background-color: var(--color-surface-hover); }
 }
 .rg-account__brief-manage:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 @media (hover: none) { .rg-account__brief-manage { opacity: 1; } }
@@ -336,7 +342,7 @@
   block-size: 8px;
   margin-inline-end: 6px;
   box-sizing: border-box;
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   vertical-align: 0.05em;
   background: var(--color-error);
 }
@@ -358,7 +364,7 @@
 .rg-account__pair [data-unused] { visibility: hidden; }
 
 /* The dropdown: the shared details dropdown (`rg-pill-select`, which closes it on
-   Escape and on a press outside), with a field's square corners, the whole width.
+   Escape and on a press outside), with a field's corners, the whole width.
    Its list drops over what is below, on the Tip layer, so opening it moves nothing.
    The list is `data-panel="list"`: the site's motion script moves it in and out. */
 .rg-account__pick.rg-pill-select { display: flex; }
@@ -369,9 +375,9 @@
   padding-block: 0;
   inline-size: 100%;
   padding-inline-start: 8px;
-  border-radius: 0;
+  border-radius: var(--radius-md);
 }
-.rg-account__pick > summary .rg-account__mark { inline-size: 1.75rem; block-size: 1.75rem; }
+.rg-account__pick > summary .rg-account__mark { inline-size: 1.75rem; block-size: 1.75rem; border-radius: var(--radius-sm); }
 .rg-account__choices {
   position: absolute;
   inset-block-start: calc(100% + 4px);
@@ -381,8 +387,9 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2px;
   margin: 0;
-  padding: 4px;
+  padding: var(--space-1);
   border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-lg);
   background: var(--color-surface-elevated, var(--color-surface));
   box-shadow: var(--rg-layer-tip-shadow);
 }
@@ -401,17 +408,19 @@
   min-inline-size: 0;
   min-block-size: 2.75rem;
   padding: 4px 8px 4px 4px;
+  border-radius: calc(var(--radius-lg) - var(--space-1));
   color: var(--color-fg);
   font-size: .875rem;
   cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out);
 }
 .rg-account__choice > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (hover: hover) and (pointer: fine) {
-  .rg-account__choice:hover { background: color-mix(in oklch, var(--color-fg) 6%, transparent); }
+  .rg-account__choice:hover { background: var(--color-surface-hover); }
 }
-.rg-account__choice:has(input:checked) { outline: 1px solid var(--color-fg); outline-offset: -1px; }
+.rg-account__choice:has(input:checked) { background: var(--color-accent-tint); outline: 1px solid var(--color-fg); outline-offset: -1px; }
 .rg-account__choice:has(input:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: -2px; }
-.rg-account__choice .rg-account__mark { inline-size: 1.75rem; block-size: 1.75rem; }
+.rg-account__choice .rg-account__mark { inline-size: 1.75rem; block-size: 1.75rem; border-radius: var(--radius-sm); }
 .rg-account__radio {
   position: absolute;
   inline-size: 1px;
@@ -430,6 +439,7 @@
   place-items: center;
   aspect-ratio: 4 / 1;
   border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
   background: var(--color-bg);
 }
 .rg-account__stage[data-waiting] { border-style: dashed; }
@@ -461,7 +471,9 @@
   grid-template-rows: minmax(0, 1fr);
   inline-size: 100%;
   block-size: 5.5rem;
+  overflow: hidden;
   border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
   background: var(--color-bg);
 }
 .rg-account__prompt[data-waiting] { border-style: dashed; }
@@ -507,16 +519,16 @@
   place-items: center;
   padding: 0;
   border: 1px solid transparent;
-  border-radius: 0;
-  background: var(--color-bg);
+  border-radius: var(--radius-sm);
+  background: transparent;
   color: var(--color-fg-muted);
   cursor: pointer;
-  transition: color 120ms ease, border-color 120ms ease;
+  transition: color 120ms ease, border-color 120ms ease, background-color 120ms ease;
 }
 .rg-account__renew svg { transition: transform 120ms var(--ease-out); }
-.rg-account__renew:focus-visible { border-color: var(--color-border); color: var(--color-fg); outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.rg-account__renew:focus-visible { border-color: var(--hairline-strong); background-color: var(--color-surface-hover); color: var(--color-fg); outline: 2px solid var(--color-focus); outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) {
-  .rg-account__renew:hover { border-color: var(--color-border); color: var(--color-fg); }
+  .rg-account__renew:hover { border-color: var(--hairline-strong); background-color: var(--color-surface-hover); color: var(--color-fg); }
 }
 .rg-account__renew:active svg { transform: rotate(-60deg); }
 

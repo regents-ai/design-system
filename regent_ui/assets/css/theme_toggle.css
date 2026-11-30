@@ -1,5 +1,5 @@
 /* Shared Techtree prism motif. The application owns theme state and events.
-   The button is a borderless 2.75rem press target; the prism shows as a flat, square
+   The button is a borderless 2.75rem press target; the prism shows as a flat, rounded
    1.75rem box in its middle, so it sits beside header icons at their height instead of
    filling the bar.
    Pointing at it shows the other theme's colours, which is what a press switches to.
@@ -22,6 +22,7 @@
   width: 1.75rem;
   height: 1.75rem;
   overflow: hidden;
+  border-radius: var(--radius-sm);
   background: var(--rg-p-surface);
   transform-style: preserve-3d;
   --prism-laser: var(--rg-theme-laser-light, var(--palette-tangerine-tango));

@@ -303,32 +303,80 @@ Geist Mono 400 for code only. Never synthesize bold. The generator packages
 roles expose the other three palette constants per brand; use their paired utility
 classes coherently, not random per-card accents.
 Shared selects reserve a 24px right chevron inset and 48px text padding, with native
-forced-colors appearance. Primary CTAs cut two corners and fill with `--color-button`
+forced-colors appearance. Primary CTAs are rounded plates (`--radius-md`, about 40px
+tall, 16px inline padding, `--shadow-sm`) filled with `--color-button`
 and `--color-fg-on-button`: the site's accent pair, except where it sits too close to
 the page: Regents fills Charcoal with Platinum words in light and Platinum with
 Charcoal words in dark, and Techtree in light fills its green-black with lime words.
 A site part drawn to match the main button reads `--color-button`, not
 `--color-accent`; to recolour one button, set `--rg-p-accent` (fill) and
-`--rg-p-on-accent` (words) on it. Primaries show Powder Blue and Tangerine marks in
-dark mode and Tangerine L-edges in light mode that grow into a cut outline on hover
-and focus; Regents' dark Platinum primaries show Tangerine at both marks
-(`--color-button-mark`). A Regents main button in dark is Platinum, so it does not
+`--rg-p-on-accent` (words) on it. On hover the fill moves 10% toward the words; focus
+draws the ring outside the plate; a disabled primary is gray with no shadow. A Regents
+main button in dark is Platinum, so it does not
 show on a Platinum panel (`rg-support-panel`); put it on the page or a surface there,
 or give that one button a pair of its own. Secondary CTAs
-use the site's surface and foreground with a visible border.
+sit on the site's surface with a `--hairline-strong` edge and `--shadow-sm`; quiet
+controls have no edge and take `--color-surface-hover` on hover.
 The template's `hooks/motion/buttons.ts` supplies a single chevron nudge on pointer
 entry and a small press response on pointer-down through Anime.js. Copy that module
 and its `mountMotion` integration when adopting this package. CSS-only consumers
 receive the same static appearance. Quiet, copy, theme and tab controls do not gain
 CTA chevrons. Reduced motion and keyboard activation stay still. Hit areas never
 scale and actions are never delayed. Disabled controls stay still.
-Feature-card edge ripples remain independent and retain their existing overrides.
 Import canonical token CSS then
 `primitives.css`, which now includes `structure.css`. Use `Regent.Structure` for the
-optional ruled frame, section bars, cut panels and technical figures, and existing
+optional ruled frame, section bars, rounded panels and technical figures, and existing
 `Regent.Primitives` for primary/secondary/quiet buttons and indexed native disclosures.
-The old universal 24px radius is retired: plain cells are square; panel skins cut
-16px/12px (desktop/mobile); primary button skins cut 12px/8px.
+Every corner comes from the radius scale: `--radius-xs` 4px, `--radius-sm` 6px,
+`--radius-md` 10px (buttons, fields), `--radius-lg` 16px (panels, cards, menus, tips),
+`--radius-xl` 24px (windows) and `--radius-full` (pills). A surface nested inside another
+with an even gap takes the outer radius less the gap, written as
+`calc(var(--radius-lg) - var(--space-1))`. Only the Cells meter's cells and the activity
+marks stay square.
+
+### Rounded look, 30 November 2026
+
+The cut-corner look is gone; a site taking this version drops its own cut, bracket and
+corner-mark styles in the same change. Removed, with what replaces each:
+
+| Removed | Use instead |
+| --- | --- |
+| `--radius` | a `--radius-*` step |
+| `--rg-cut-panel`, `--rg-cut-control`, `--rg-cut-nest`, `--rg-cut-nested-8`, `--rg-cut-nested-16`, `--rg-cut-chip` and every `clip-path: polygon(…)` cut | `--radius-lg` (panels), `--radius-md` (controls), `--radius-full` (chips), `calc` nesting |
+| `--color-button-mark`, `--rg-button-border-color`, `--rg-button-mark-color`, `--rg-button-edge-ink`, `--rg-button-cut-ink`, `--rg-button-cut-gap`, `--rg-button-ring-ink`, `--rg-button-active-border` | nothing: the main button is a filled plate with `--shadow-sm`, and focus uses the shared ring |
+| `--rg-dialog-cut`, `--rg-dialog-mark-length`, `--rg-dialog-fill`, `--rg-dialog-edge`, `--rg-dialog-cut-ink`, `--rg-dialog-mark-ink` | the window's `--radius-xl`, `--hairline` and `--shadow-lg` on `--color-surface-elevated` |
+| `--rg-shimmer-color` and the card shimmer | nothing: cards hold still and their edge firms on hover |
+| `--rg-p-control-border` | `--color-border-strong` |
+| `--rg-p-tone` (a status pill's or notice's edge colour) | `--rg-p-tint`, the tinted fill behind it |
+| `--pill-h` | `--radius-full` |
+| Patchbay's fixed `--color-accent-tint` (`#E5EBFF` / `#273853`) | the shared mix below |
+
+Added:
+
+| Token | Value |
+| --- | --- |
+| `--radius-xs` … `--radius-full` | `4px`, `6px`, `10px`, `16px`, `24px`, `999px` |
+| `--shadow-sm` | `0 1px 2px` at 6% black and `0 1px 3px` at 4% (18% and 12% in dark) |
+| `--shadow-md` | `0 6px 16px -4px` at 12% and `0 2px 4px` at 6% (34% and 18% in dark) |
+| `--shadow-lg` | `0 24px 48px -12px` at 22% and `0 8px 16px -4px` at 8% (60% and 24% in dark) |
+| `--rg-layer-panel-shadow` / `--rg-layer-tip-shadow` | `--shadow-lg` / `--shadow-md` (were `none`) |
+| `--color-accent-tint` | `--color-button` 9% into `--color-surface`, in oklab |
+| `--color-success-tint`, `--color-warning-tint`, `--color-error-tint`, `--color-info-tint` | the tone 14% into `--color-surface` |
+| `--color-surface-hover` | `--color-fg` 6% into `--color-surface` |
+| `--color-surface-sunken` | `--color-fg` 4% into `--color-bg` in light; 25% black into `--color-bg` in dark |
+| `--color-border-strong` | `--color-fg` 52% into `--color-surface`, at least 3:1 on every surface |
+| `--rg-local-tint` | the tint a panel with its own fill hands to the status pills and field errors inside it |
+| `--rg-p-tint` | the fill behind one status pill or notice, from its tone's tint |
+
+Patchbay's light `--color-surface-elevated` is now `#FFFFFF` (was `#EAEDF4`); a Patchbay
+fill that used it as a tinted block moves to `--color-surface-sunken`.
+Patchbay's `--color-border` is now the hairline `#DCE1EB` / `#2C3852` (was `#7B869B` / `#6D7D99`);
+a Patchbay control that drew its edge in `--color-border` moves to `--color-border-strong`
+to keep 3:1. A section bar marked
+`rg-support-band` is a rounded strip of `--color-accent-tint` behind the body words, its
+diamond in `--color-chart-line`, no longer a full-width slab of the support band colour.
+Popovers grow in from 96% as they fade; under reduced motion they only fade. A window has
+no motion of its own here: the template's motion script opens and closes it.
 
 Page background SVGs are no longer used; the package ships no background component and no
 background images. The source SVGs stay in `site svg backgrounds/` for future smaller
@@ -405,9 +453,11 @@ sh assets/vendor/regent_ui/style-check.sh
 
 It reads the site's own CSS and scripts under `assets/` and its templates under `lib/`,
 skipping `assets/vendor/`, `node_modules` and anything the site's git ignores, and prints
-`file:line: rule: text` for each break of a `STYLE.md` rule: soft shadows (`flat`),
+`file:line: rule: text` for each break of a `STYLE.md` rule: a shadow other than `none`,
+a `--shadow-*` step or a layer token (`flat`),
 stacking numbers outside an isolated artwork root (`stacking`), glass and blur (`glass`),
-weights above 400 (`weight`), radii other than 0, 50% or a pill's half height (`shape`),
+weights above 400 (`weight`), a radius that is not a `--radius-*` step, a `calc` starting
+from one, 50% or `inherit`, and any `polygon` clip (`shape`),
 layout properties animated from scripts (`motion`), an `<svg>` that is neither hidden
 artwork nor a named logo (`icon`), "KeyFleet" (`name`), page words that say how a
 page is built (`words`) and a CSS gradient that does not blend `in oklch` (`gradient`).

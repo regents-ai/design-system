@@ -90,10 +90,12 @@
   inline-size: 100%;
   block-size: 6px;
   border: 0;
+  border-radius: var(--radius-full);
+  overflow: hidden;
   background: var(--hairline-strong);
   color: var(--brand-accent);
 }
-.rg-points progress::-webkit-progress-bar { background: var(--hairline-strong); }
+.rg-points progress::-webkit-progress-bar { border-radius: inherit; background: var(--hairline-strong); }
 .rg-points progress::-webkit-progress-value {
   background: var(--brand-accent);
   transition: inline-size var(--duration-slow) var(--ease-out);
@@ -102,7 +104,6 @@
 
 /* The total. */
 .rg-points-total {
-  --rg-points-cut: var(--rg-cut-panel);
   --rg-points-rule: color-mix(in oklch, currentColor 30%, transparent);
   container: rg-points-total / inline-size;
   display: grid;
@@ -110,9 +111,9 @@
   gap: var(--space-2) var(--space-6);
   min-inline-size: 0;
   padding: var(--space-3);
+  border-radius: var(--radius-lg);
   background: var(--support-band-surface);
   color: var(--support-band-ink);
-  clip-path: polygon(0 0, calc(100% - var(--rg-points-cut)) 0, 100% var(--rg-points-cut), 100% 100%, var(--rg-points-cut) 100%, 0 calc(100% - var(--rg-points-cut)));
 }
 
 /* The notice shares the title's line, so it never moves the page under it. */
@@ -122,7 +123,6 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 0 var(--space-2);
-  padding-inline-end: var(--rg-points-cut);
 }
 .rg-points-total__note {
   font-size: var(--type-label-size);
@@ -234,6 +234,7 @@
 
 .rg-points-todo__left {
   padding: 2px 10px;
+  border-radius: var(--radius-full);
   background: var(--support-figure-surface);
   color: var(--support-figure-ink);
   font-size: var(--type-label-size);
@@ -281,6 +282,7 @@
 .rg-points-todo__points {
   grid-area: points;
   padding: 2px 10px;
+  border-radius: var(--radius-full);
   background: var(--support-band-surface);
   color: var(--support-band-ink);
   white-space: nowrap;
@@ -313,6 +315,7 @@
   place-items: center;
   min-inline-size: 1.75rem;
   block-size: 1.75rem;
+  border-radius: var(--radius-sm);
   color: var(--color-fg-muted);
 }
 
@@ -353,6 +356,7 @@
 .rg-points-board__tag {
   flex: none;
   padding: 0 6px;
+  border-radius: var(--radius-full);
   font-size: var(--type-caption-size);
   line-height: var(--type-caption-line);
   outline: 1px solid currentColor;
@@ -384,6 +388,7 @@
 
 .rg-points-board li[data-you="true"],
 .rg-points-board__you {
+  border-radius: var(--radius-md);
   background: var(--support-figure-surface);
   color: var(--support-figure-ink);
   border-block-start-color: transparent;
@@ -416,6 +421,7 @@
   display: grid;
   gap: 2px;
   padding: 10px 12px;
+  border-radius: var(--radius-md);
   outline: 1px solid var(--hairline-strong);
   outline-offset: -1px;
 }
@@ -453,6 +459,7 @@
 .rg-points-activity__more { color: var(--color-fg-muted); }
 .rg-points-activity__status {
   padding: 0 8px;
+  border-radius: var(--radius-full);
   color: var(--color-fg-muted);
   font-size: var(--type-caption-size);
   line-height: var(--type-label-line);
@@ -468,7 +475,7 @@
 }
 
 @media (forced-colors: active) {
-  .rg-points-total { clip-path: none; border: 1px solid CanvasText; }
+  .rg-points-total { border: 1px solid CanvasText; }
   .rg-points-total,
   .rg-points-todo__left,
   .rg-points-todo__points,

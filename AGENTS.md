@@ -38,14 +38,23 @@ Ash Template and Keyfleet platforms and the `elixir-utils/erc8004` components.
   admission, money movement or product workflow state lives in this package.
 - Typography: Geist Serif 400 for every heading, body line, control, label and address;
   Geist Mono 400 for code only. Never synthesize bold. Fonts are served same-origin from `/fonts/regent-ui/`.
-- Shape: a ruled technical sheet. `--radius` is 0; brand panels may use fixed 45-degree cuts; utility sections use quiet separators
-  and primary buttons cut two corners. Only inert CSS skins clip; content, menus and focus rings never do.
-  Flat, opaque surfaces with paired surface/ink roles; no glass, blur, glow, lift or idle motion.
+- Shape: the Stripe and Coinbase look. Every corner comes from the `--radius-*` scale (xs 4,
+  sm 6, md 10, lg 16, xl 24, full); a surface nested with an even gap takes the outer radius
+  less the gap, written as a `calc`; pills take `--radius-full`. Nothing is cut or bracketed,
+  and only the Cells meter's cells and the activity marks stay square. Elevation is
+  `--shadow-sm` (cards, panels, buttons), `--shadow-md` (menus, tips) and `--shadow-lg`
+  (windows); hairline edges stay quiet; status and chosen states sit on tints. Content,
+  menus and focus rings never clip. Opaque surfaces with paired surface/ink roles; no glass,
+  blur, glow, lift or idle motion.
 - Palette: preserve the eight brand/mode definitions (`platform`, `autolaunch`, `patchbay`,
   `techtree` × `light`, `dark`). Shared CSS reads only the shared `--color-*` names. Status
   colors report state, never identity.
-- Motion: transform and opacity only, with pointer-driven CTA chevron/press feedback,
-  interaction-only card effects and the outline transitions defined in `STYLE.md`. Reduced motion and forced colors are honored.
+- Motion: movement is transform and opacity only: pointer-driven CTA chevron and press
+  feedback, popovers growing in from 96%, and the travel of a chosen indicator. A window's
+  opening and closing motion belongs to the template's motion script, not this library.
+  Hover and focus change fills, edges and outlines over 150ms, inside
+  `(hover: hover) and (pointer: fine)` for hover; shadows never animate and nothing loops.
+  Reduced motion and forced colors are honored.
 - Keep examples public-safe: no private user data, billing data, wallet secrets or support details.
 - Never read `.env` files. `.env.example` is allowed.
 

@@ -68,7 +68,7 @@ html:has(.rg-bar) { scroll-padding-block-start: calc(var(--rg-bar-height) + var(
   margin: 0;
   padding: 0 var(--space-1);
   border: 1px solid var(--color-border);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   background: var(--color-bg);
   color: var(--color-fg);
   font: inherit;
@@ -81,7 +81,7 @@ html:has(.rg-bar) { scroll-padding-block-start: calc(var(--rg-bar-height) + var(
   transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
 }
 @media (hover: hover) and (pointer: fine) {
-  .rg-bar__product:hover { border-color: var(--hairline-strong); }
+  .rg-bar__product:hover { border-color: var(--hairline-strong); background-color: var(--color-surface-hover); }
 }
 .rg-bar__name { flex: 1; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rg-bar__chevron { color: var(--color-fg-muted); transition: transform var(--duration-popover-in) var(--ease-out); }
@@ -95,6 +95,7 @@ html:has(.rg-bar) { scroll-padding-block-start: calc(var(--rg-bar-height) + var(
   flex: none;
   inline-size: 1.375rem;
   block-size: 1.375rem;
+  border-radius: var(--radius-xs);
 }
 .rg-bar__tile svg { inline-size: 72%; block-size: 72%; fill: currentColor; }
 .rg-bar__tile[data-product="regents"] { background: var(--rg-tile-regents); color: var(--rg-tile-mark-regents); }
@@ -105,13 +106,14 @@ html:has(.rg-bar) { scroll-padding-block-start: calc(var(--rg-bar-height) + var(
 .rg-bar__tile[data-product="protocol"] { background: var(--rg-tile-protocol); color: var(--rg-tile-mark-protocol); }
 .rg-bar__tile[data-product="siwa"] { background: var(--rg-tile-siwa); color: var(--rg-tile-mark-siwa); }
 .rg-bar__tile[data-product="cloak"] { background: var(--rg-tile-cloak); color: var(--rg-tile-mark-cloak); }
-/* A tile that would sink into its ground keeps its square with a hairline: Protocol's
+/* A tile that would sink into its ground keeps its edge with a hairline: Protocol's
    platinum in light, and Ink's charcoal Regents tile in dark. */
 .rg-bar__tile[data-product="protocol"] { outline: 1px solid light-dark(var(--hairline-strong), transparent); outline-offset: -1px; }
 :root[data-home="ink"] .rg-bar__tile[data-product="regents"] { outline: 1px solid light-dark(transparent, var(--hairline-strong)); outline-offset: -1px; }
 
 /* The menu of all eight: the browser's popover, hung under its button with left edges in
-   line. A tip, like the account menu: a firm edge, the raised fill, no shadow. A pointer
+   line. A tip, like the account menu: a firm edge, the raised fill, rounded corners and
+   the Tip shadow. A pointer
    opens it with a short drop from the button; a key opens it at once, it closes at once,
    and with reduced motion asked for it is simply there. A short screen scrolls it. */
 .rg-bar__menu {
@@ -122,13 +124,15 @@ html:has(.rg-bar) { scroll-padding-block-start: calc(var(--rg-bar-height) + var(
   min-inline-size: 13rem;
   max-block-size: calc(100% - var(--space-1) - env(safe-area-inset-bottom));
   margin: var(--space-1) 0 0;
-  padding: var(--space-1) 0;
+  padding: var(--space-1);
   overflow: hidden auto;
   overscroll-behavior: contain;
   border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-lg);
   background: var(--color-surface-elevated);
   color: var(--color-fg);
   font-family: var(--font-family-ui);
+  box-shadow: var(--rg-layer-tip-shadow);
   transform-origin: top left;
   transition:
     opacity var(--duration-popover-out) var(--ease-out),
@@ -150,7 +154,8 @@ html:has(.rg-bar) { scroll-padding-block-start: calc(var(--rg-bar-height) + var(
   align-items: center;
   gap: var(--space-2);
   min-block-size: 2.75rem;
-  padding: 0 var(--space-2);
+  padding: 0 var(--space-1);
+  border-radius: calc(var(--radius-lg) - var(--space-1));
   color: var(--color-fg);
   font-size: 0.9375rem;
   text-decoration: none;
@@ -158,13 +163,14 @@ html:has(.rg-bar) { scroll-padding-block-start: calc(var(--rg-bar-height) + var(
   -webkit-user-select: none;
   transition: background-color var(--duration-fast) var(--ease-out);
 }
-.rg-bar__item:focus-visible { background: var(--hairline); }
+.rg-bar__item:focus-visible { background: var(--color-surface-hover); }
 .rg-bar__menu .rg-bar__item:focus-visible { outline-offset: calc(-1 * var(--rg-ring-width)); }
 .rg-bar__item[aria-current]::after {
   content: "";
   margin-inline-start: auto;
   inline-size: 0.5rem;
   block-size: 0.5rem;
+  border-radius: var(--radius-full);
   background: currentColor;
 }
 .rg-bar__rule { block-size: 1px; margin: var(--space-1) 0; background: var(--hairline); }
@@ -196,7 +202,7 @@ html:has(.rg-bar) { scroll-padding-block-start: calc(var(--rg-bar-height) + var(
   -webkit-touch-callout: none;
 }
 @media (hover: hover) and (pointer: fine) {
-  .rg-bar__item:hover { background: var(--hairline); }
+  .rg-bar__item:hover { background: var(--color-surface-hover); }
   .rg-bar__links a:hover { text-decoration: underline; text-underline-offset: 0.35em; }
 }
 .rg-bar__links a[aria-current] {
@@ -204,13 +210,11 @@ html:has(.rg-bar) { scroll-padding-block-start: calc(var(--rg-bar-height) + var(
   text-underline-offset: 0.35em;
 }
 
-/* Account: the site's own control. Its main button keeps the Regents plate, and the
-   plate's marks, on every product. */
+/* Account: the site's own control. Its main button keeps the Regents plate on every
+   product. */
 .rg-bar__account {
   --color-button: var(--rg-plate);
   --color-fg-on-button: var(--rg-fg-on-plate);
-  --color-button-mark: var(--palette-tangerine-tango);
-  --rg-button-border-color: var(--palette-tangerine-tango);
   grid-area: 1 / 4;
   display: flex;
   align-items: center;

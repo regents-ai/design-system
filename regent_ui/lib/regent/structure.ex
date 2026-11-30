@@ -2,7 +2,7 @@ defmodule Regent.Structure do
   @moduledoc """
   Ruled-sheet presentation. Import the canonical tokens and `primitives.css`.
   Applications supply content, navigation, heading semantics and all behavior.
-  Panels pair surface and ink; only CSS skins are clipped, never their content.
+  Panels pair surface and ink.
   """
   use Phoenix.Component
 
@@ -207,12 +207,11 @@ defmodule Regent.Structure do
 
   @doc """
   Every modal or window on a Regent site (founder, 2026-10-19): a native `<dialog>`
-  in the shared cut-corner frame, never a plain square box. Like a primary button,
-  its top-left and bottom-right corners are cut with an accent along each cut, and
-  the other two are square with a mark drawn in. The application opens and closes
-  it (`showModal()`, or `popover` for a window shown above another one) and owns
-  everything inside; its contents scroll inside the frame, so the frame's corners
-  stay put on a short screen.
+  in the shared frame, never a bare browser box: large rounded corners, the raised
+  fill, a hairline edge and a deep soft shadow. The application opens and closes it
+  (`showModal()`, or `popover` for a window shown above another one) and owns
+  everything inside; its contents scroll inside the frame, so the frame stays put on
+  a short screen.
   """
   def dialog(assigns) do
     ~H"""

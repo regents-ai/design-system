@@ -46,9 +46,10 @@ files() {
   rg_or_none --files "${exclude[@]}" "$@" "$dir"
 }
 
-# Layers stay flat. An approved exception carries its marker on its own line.
+# Shadows come from the shadow scale or a layer's token. An approved exception carries
+# its marker on its own line.
 search assets -g '*.css' 'box-shadow:' |
-  rg_or_none -v 'box-shadow:\s*(none|var\(--rg-layer)' |
+  rg_or_none -v 'box-shadow:\s*(none|var\(--(shadow-|rg-layer))' |
   rg_or_none -v 'style-check: allow shadow — \w' | emit flat
 
 # No glass. An approved exception carries its marker on its own line.
@@ -58,10 +59,12 @@ search assets -g '*.css' 'backdrop-filter|filter:\s*blur' |
 # No weight above 400.
 search assets -g '*.css' 'font-weight:\s*(bold|[5-9]00)' | emit weight
 
-# Square or cut; pills take their radius from their height.
+# Corners come from the radius scale: a --radius-* token, a calc that starts from one,
+# 50% or inherit. No written radius and no polygon clip.
 search assets -g '*.css' -e '9999px' -e 'border-[a-z-]*radius:' |
-  rg_or_none -v 'border-[a-z-]*radius:\s*(0|0px|50%|var\(--radius\)|calc\(var\(--pill-h\) / 2\))\s*(;|\}|$)' |
+  rg_or_none -v 'border-[a-z-]*radius:\s*(50%|inherit|var\(--radius-(xs|sm|md|lg|xl|full)\)|calc\(\s*var\(--radius-(xs|sm|md|lg|xl|full)\)[^;}]*\))\s*(;|\}|$)' |
   emit shape
+search assets -g '*.{css,js,mjs,ts,tsx}' 'clip-path:\s*polygon\(|clipPath\s*=\s*["'\''`]polygon\(' | emit shape
 
 # No stacking numbers of our own, except inside a rule (or a rule nested in one) that
 # sets isolation: isolate on its artwork root.

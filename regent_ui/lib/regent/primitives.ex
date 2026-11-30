@@ -275,8 +275,8 @@ defmodule Regent.Primitives do
   attr :rest, :global
 
   @doc """
-  Two to five views of the same thing, such as 1D / 1W / 1M or Mine / All: one cut
-  frame of equal cells and one filled indicator on the chosen cell. They are radio
+  Two to five views of the same thing, such as 1D / 1W / 1M or Mine / All: one sunken
+  rounded track of equal cells and one raised indicator on the chosen cell. They are radio
   buttons, so arrow keys move and choose, and Home and End jump with `segmented.mjs`.
   A press slides the indicator to its cell; a key press puts it there at once. A
   choice never changes the control's height or moves anything below it.
@@ -368,7 +368,7 @@ defmodule Regent.Primitives do
   attr :rest, :global
 
   @doc """
-  Where a deep page sits, and the way back up: joined chips cut at two corners, the
+  Where a deep page sits, and the way back up: quiet crumbs split by chevrons, the
   page showing last. A long path keeps the top level, the parent and the page showing,
   with the levels between in a "…" menu; a narrow row shows each level above as its
   icon and first two letters, and the narrowest only the parent and the page showing.

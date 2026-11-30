@@ -1524,3 +1524,68 @@ design system. using vgpu.sh".
   islands so every canvas on a page shares one `GPUDevice`.
 - `scripts/style-check.sh`: added automated checks for `hover`, `transition`, `easing`,
   `viewport` (`100vh`), and `vgpu` (duplicate `canvas_island` or raw `init()`).
+
+## 2026-11-30 — Rounded look replaces cut corners
+
+- The owner's instruction of 30 November 2026 retires the cut-corner, square look for a
+  Stripe and Coinbase one: rounded corners, filled main actions in the product colour,
+  soft layered shadows, quiet hairline edges, tinted status and chosen states and
+  comfortable padding. It overrides the old "never a soft shadow" rule and LAYERS-DEPTH a.
+  The eight palettes, the `--color-*` names, the product looks and home colours, the 8px
+  spacing, reduced motion and forced colors stay.
+- `design_system_tokens.css`:
+  - Added the radius scale `--radius-xs` 4px, `--radius-sm` 6px, `--radius-md` 10px,
+    `--radius-lg` 16px, `--radius-xl` 24px, `--radius-full` 999px.
+  - Rewrote `--shadow-sm`, `--shadow-md` and `--shadow-lg` as two black layers each,
+    stronger in dark; `--rg-layer-panel-shadow` is now `--shadow-lg` and
+    `--rg-layer-tip-shadow` `--shadow-md` (both were `none`).
+  - Added the colour roles every theme mixes in oklab: `--color-accent-tint` (button 9%
+    into surface), `--color-success-tint`, `--color-warning-tint`, `--color-error-tint`,
+    `--color-info-tint` (tone 14% into surface), `--color-surface-hover` (words 6% into
+    surface), `--color-surface-sunken` (words 4% into the page in light, 25% black in
+    dark) and `--color-border-strong` (words 52% into surface, at least 3:1).
+  - Removed `--radius`, `--rg-cut-panel`, `--rg-cut-control`, `--rg-cut-nest`,
+    `--rg-cut-nested-8`, `--rg-cut-nested-16`, `--rg-cut-chip`, `--color-button-mark`,
+    `--rg-button-border-color`, `--rg-button-mark-color` and `--rg-shimmer-color`, and
+    Patchbay's fixed `--color-accent-tint`.
+  - Patchbay's `--color-border` is a hairline: `#DCE1EB` in light, `#2C3852` in dark.
+  - Patchbay's light `--color-surface-elevated` is `#FFFFFF` (was `#EAEDF4`), so its menus,
+    tips and windows are white and lifted by their shadow.
+  - Autolaunch: button `#FF5B19` with words `#161616` in both themes; links
+    `#A33208` / `#FF8A4D`; focus `#A33208` / `#FFB188`; surfaces `#FBFAF4` and raised
+    `#FFFFFF` in light, `#171717` and raised `#202020` in dark.
+  - Techtree raised surface: `#FFFFFF` in light, `#1B2A21` in dark.
+- `primitives.css`, `structure.css`, `site.css`, `account.css`, `agents.css`, `blog.css`,
+  `discussion.css`, `holographic_card.css`, `points.css`, `ratio.css`, `theme_toggle.css`,
+  `utility.css`:
+  - Every cut, bracket and corner mark is gone, with the button, dialog and holo card's
+    private cut properties.
+  - Main button: `--radius-md`, about 40px tall, 16px inline padding, `--shadow-sm`; hover
+    moves the fill 10% toward its words; disabled is gray with no shadow. Secondary: the
+    surface with a `--hairline-strong` edge and `--shadow-sm`. Quiet: `--color-surface-hover`
+    on hover.
+  - Fields: `--radius-md`, 10px 12px padding, `--color-border-strong` edge; focus colours
+    the edge and adds a 3px ring; an error takes the error colour and its tint.
+  - Status is a tinted pill (`--rg-p-tint` replaces `--rg-p-tone`); notices sit on their
+    tint with words at 4.5:1 or more.
+  - Segmented choices: a sunken track and a raised indicator. Breadcrumbs: quiet crumbs
+    joined by chevrons. Menus and tips: `--radius-lg` and `--shadow-md`.
+  - Panels: `--radius-lg` and `--shadow-sm`; an accent panel is a solid card. Panels with
+    their own fill hand a local tint (`--rg-local-tint`) to the pills and errors inside.
+  - Windows: `--radius-xl`, a hairline edge and `--shadow-lg`. Their opening and closing
+    motion stays in the template's motion script, as before.
+  - A section bar marked `rg-support-band` is a rounded strip of `--color-accent-tint`
+    behind the body words with its diamond in `--color-chart-line`, no longer a full-width
+    support-band slab.
+  - Agent pictures take `--radius-md`; the Cells meter's cells and the activity marks stay
+    square.
+- `regent_ui/lib/regent/primitives.ex` and `structure.ex`: the segmented, breadcrumb and
+  window docs describe the new look. The corner marks were drawn in CSS, so no component
+  markup changes; the structure showcase's figure loses its drawn corner brackets.
+- `scripts/style-check.sh`: `flat` now allows `--shadow-*` steps beside `none` and the
+  layer tokens; `shape` allows only a `--radius-*` step, a `calc` from one, 50% or
+  `inherit`, and reports any `polygon` clip.
+- `STYLE.md`, `AGENTS.md`, `README.md` and `CONSUMERS.md` describe the new look;
+  `CONSUMERS.md` "Rounded look, 30 November 2026" lists every removed token with its
+  replacement.
+- No site changes until it takes this version.

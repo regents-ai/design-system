@@ -5,26 +5,24 @@
    (founder, 2026-10-19). Every application mounts the renderer itself; without
    one the static foil below is the whole picture. The card carries its own
    graphite ground in both themes, like the physical object it stands for, so
-   its ink is fixed platinum. */
+   its ink is fixed platinum, and the controls on it take their hairlines, hover
+   fill and tints from that ink and graphite. */
 .rg-holo,
 .rg-holo-foil {
   /* The frame the foil lights on; the renderer reads it from the canvas. */
   --rg-holo-frame: 12px;
 }
 .rg-holo {
-  --rg-holo-cut: var(--rg-cut-panel, 16px);
   --rg-holo-graphite: #101216;
   --rg-holo-ink: var(--palette-platinum, #e5e3d2);
   --rg-holo-edge: color-mix(in srgb, var(--rg-holo-ink) 30%, var(--rg-holo-graphite));
-  --rg-holo-clip: polygon(
-    var(--rg-holo-cut) 0, calc(100% - var(--rg-holo-cut)) 0,
-    100% var(--rg-holo-cut), 100% calc(100% - var(--rg-holo-cut)),
-    calc(100% - var(--rg-holo-cut)) 100%, var(--rg-holo-cut) 100%,
-    0 calc(100% - var(--rg-holo-cut)), 0 var(--rg-holo-cut)
-  );
   --rg-local-fill: var(--rg-holo-graphite);
   --rg-local-ink: var(--rg-holo-ink);
   --rg-local-rule: var(--rg-holo-edge);
+  --rg-local-tint: color-mix(in oklab, var(--rg-holo-ink) 10%, var(--rg-holo-graphite));
+  --hairline: color-mix(in oklch, var(--rg-holo-ink) 14%, transparent);
+  --hairline-strong: color-mix(in oklch, var(--rg-holo-ink) 26%, transparent);
+  --color-surface-hover: color-mix(in oklab, var(--rg-holo-ink) 6%, var(--rg-holo-graphite));
   position: relative;
   isolation: isolate;
   min-inline-size: 0;
@@ -33,11 +31,14 @@
      until the GPU draws. */
   & .rg-holo__stage::before, & .rg-holo__stage::after { z-index: 1; }
 }
+/* A rounded card: the stage clips the foil to its corners, and each layer inside its
+   1px edge takes the corner less that edge. */
 .rg-holo__stage {
   position: absolute;
   inset: 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
   background: var(--rg-holo-edge);
-  clip-path: var(--rg-holo-clip);
 }
 /* The still foil: a faint pearl wash on the frame round plain graphite, the
    picture until the GPU draws. */
@@ -45,8 +46,7 @@
 .rg-holo__canvas {
   position: absolute;
   inset: 1px;
-  --rg-holo-cut: max(0px, calc(var(--rg-cut-panel, 16px) - var(--rg-cut-nest) * 1px));
-  clip-path: var(--rg-holo-clip);
+  border-radius: calc(var(--radius-lg) - 1px);
 }
 .rg-holo__stage::before {
   content: "";
@@ -60,19 +60,14 @@
   height: calc(100% - 2px);
   background: var(--rg-holo-graphite);
 }
-/* The plain face inside the frame, its corners cut like the frame's outer ones. */
+/* The plain face inside the frame, its corners the frame's less its width, so the
+   frame keeps one width round each corner. */
 .rg-holo__stage::after {
-  --rg-holo-inner-cut: calc(var(--rg-holo-frame) * .414214);
   content: "";
   position: absolute;
   inset: calc(1px + var(--rg-holo-frame));
+  border-radius: calc(var(--radius-lg) - 1px - var(--rg-holo-frame));
   background: var(--rg-holo-graphite);
-  clip-path: polygon(
-    var(--rg-holo-inner-cut) 0, calc(100% - var(--rg-holo-inner-cut)) 0,
-    100% var(--rg-holo-inner-cut), 100% calc(100% - var(--rg-holo-inner-cut)),
-    calc(100% - var(--rg-holo-inner-cut)) 100%, var(--rg-holo-inner-cut) 100%,
-    0 calc(100% - var(--rg-holo-inner-cut)), 0 var(--rg-holo-inner-cut)
-  );
 }
 .rg-holo[data-holo-ready="true"] .rg-holo__stage::before,
 .rg-holo[data-holo-ready="true"] .rg-holo__stage::after { content: none; }
@@ -89,26 +84,21 @@
   --rg-panel-fill: #101216;
   --rg-panel-ink: var(--palette-platinum, #e5e3d2);
   isolation: isolate;
-  /* Inside the panel's own stacking root the foil sits over its edge and under its
-     contents; the panel's fill covers it until the GPU draws. */
+  /* Inside the panel's own stacking root the foil sits over its fill and under its
+     contents, hidden until the GPU draws. */
   & .rg-holo-foil--face { z-index: -1; }
 }
 .rg-holo-foil { position: absolute; pointer-events: none; }
 .rg-holo-foil__canvas { display: block; inline-size: 100%; block-size: 100%; }
+/* Inside the panel's 1px edge, clipped to its corner less that edge. */
 .rg-holo-foil--face {
-  --rg-holo-foil-cut: max(0px, calc(var(--rg-cut) - var(--rg-cut-nest) * var(--rg-edge)));
-  inset: var(--rg-edge);
+  inset: 0;
+  border-radius: calc(var(--radius-lg) - 1px);
+  overflow: hidden;
   visibility: hidden;
-  clip-path: polygon(
-    var(--rg-holo-foil-cut) 0, calc(100% - var(--rg-holo-foil-cut)) 0,
-    100% var(--rg-holo-foil-cut), 100% calc(100% - var(--rg-holo-foil-cut)),
-    calc(100% - var(--rg-holo-foil-cut)) 100%, var(--rg-holo-foil-cut) 100%,
-    0 calc(100% - var(--rg-holo-foil-cut)), 0 var(--rg-holo-foil-cut)
-  );
 }
+.rg-holo-foil--face .rg-holo-foil__canvas { border-radius: inherit; }
 [data-holo-ready="true"] .rg-holo-foil--face { visibility: visible; }
-[data-holo-ready="true"] .rg-holo-ground::after,
-.rg-holo-ground[data-holo-ready="true"]::after { content: none; }
 /* Foil ink: the application masks the canvas to the drawing beside it, and the
    drawing's own ink steps aside once the foil has drawn. */
 .rg-holo-foil--ink { inset: 0; visibility: hidden; }

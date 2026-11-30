@@ -6,8 +6,10 @@ explains the system so a person or agent can apply it without guessing.
 
 The product applications share primitives and interaction conventions. Each owns its layout,
 navigation, content and theme. Preserve all eight approved palettes. The structural language
-is a ruled technical sheet: actual aligned rules, square cells, flat cut-corner panels,
-generous internal spacing and static technical figures. It is not a dark-and-orange theme.
+is a calm product surface in the Stripe and Coinbase manner: rounded cards with a quiet
+hairline edge and a soft shadow, filled main actions in the product colour, tinted status
+and selected states, comfortable padding and static technical figures. It is not a
+dark-and-orange theme.
 
 ## Identity
 
@@ -50,19 +52,24 @@ Canopy palette (forest green with a lime action) he chose from the palette mocku
 October 2026. Values live in
 `design_system_tokens.css`; the older source images remain historical references. The earlier fixed-ground palettes are retired.
 Patchbay uses cool neutral surfaces and cobalt actions: light canvas `#F6F7FA`,
-surface `#FFFFFF`, raised `#EAEDF4`, text `#192239`, muted `#536078`, essential
-border `#7B869B`, accent `#294EC3`, accent text `#FFFFFF`, tint `#E5EBFF`.
-Dark uses canvas `#111726`, surface `#1B2335`, raised `#252F45`, text `#EEF2FF`,
-muted `#ABB8D1`, essential border `#6D7D99`, accent `#9BB4FF`, accent text `#142247`,
-tint `#273853`. Semantic status colors retain their own meaning. Other brands and
-canonical logo artwork remain unchanged.
-Techtree's Canopy light uses canvas `#F3F5EF`, surface `#FAFBF7`, border `#DCE3D6`,
-text `#0F1B14`, action `#C8F25C` with `#0F1B14` text (`#B4E03F` on hover), marks
-`#238450`, focus `#1E6B45`, info `#2E5E45`. Dark uses canvas `#0D1611`, surface
-`#142019`, border `#2A3B30`, text `#E4EEE6`, the same lime action with `#0D1611` text,
-marks `#238450`, focus and links `#C8F25C`, info `#CFE2D2`. Its status colors are the
-shared ones. Other sites still show Techtree's product mark in Powder Blue
-(`--product-techtree`).
+surface `#FFFFFF`, raised `#FFFFFF`, text `#192239`, muted `#536078`, hairline
+border `#DCE1EB`, accent `#294EC3`, accent text `#FFFFFF`. Dark uses canvas `#111726`,
+surface `#1B2335`, raised `#252F45`, text `#EEF2FF`, muted `#ABB8D1`, hairline border
+`#2C3852`, accent `#9BB4FF`, accent text `#142247`. Its accent tint is mixed from the
+accent like every brand's (see Colour roles). Semantic status colors retain their own
+meaning. Other brands and canonical logo artwork remain unchanged.
+Autolaunch keeps its tangerine ground: light canvas `#E5E3D2` with surface `#FBFAF4`
+and raised `#FFFFFF`; dark canvas `#0E0E0E` with surface `#171717` and raised `#202020`.
+On Autolaunch the main button is Tangerine `#FF5B19` with `#161616` words in both
+themes; links are `#A33208` in light and `#FF8A4D` in dark, and the focus ring
+`#A33208` in light and `#FFB188` in dark.
+Techtree's Canopy light uses canvas `#F3F5EF`, surface `#FAFBF7`, raised `#FFFFFF`,
+border `#DCE3D6`, text `#0F1B14`, action `#C8F25C` with `#0F1B14` text (shade
+`#B4E03F`), marks `#238450`, focus `#1E6B45`, info `#2E5E45`. Dark uses canvas `#0D1611`,
+surface `#142019`, raised `#1B2A21`, border `#2A3B30`, text `#E4EEE6`, the same lime
+action with `#0D1611` text, marks `#238450`, focus and links `#C8F25C`, info `#CFE2D2`.
+Its status colors are the shared ones. Other sites still show Techtree's product mark
+in Powder Blue (`--product-techtree`).
 
 Page background SVGs are retired; the package ships no background component and no
 background images. The eight source assets stay in `site svg backgrounds/` for potential
@@ -112,6 +119,24 @@ inside them is black or Charcoal.
 
 Separators are hairlines mixed from the foreground, not solid borders:
 `--hairline` (14% fg) for structure, `--hairline-strong` (26% fg) for interactive edges.
+
+### Colour roles
+
+Every brand mixes the same roles from its own colours, in oklab so a neutral keeps its
+hue; `design_system_tokens.css` holds the mixes.
+
+| Role | Token | Mix | Use |
+| --- | --- | --- | --- |
+| Accent tint | `--color-accent-tint` | 9% button colour into the surface | A chosen row or option |
+| Status tints | `--color-success-tint`, `--color-error-tint`, `--color-warning-tint`, `--color-info-tint` | 14% of the status colour into the surface | A status pill, a notice, a field to fix |
+| Hover | `--color-surface-hover` | 6% text into the surface | A secondary or quiet button, a menu row, pointed at |
+| Sunken | `--color-surface-sunken` | 4% text into the page in light, 25% black into it in dark | The track of a segmented control |
+| Strong border | `--color-border-strong` | 52% text into the surface | A field's edge |
+
+Words on a tint are the tint's own colour (an error on the error tint, plain words on
+the accent tint) and stand at least 4.5:1 on it. The strong border stands at least 3:1
+against the page, the surface and the raised surface. A panel or card with its own fill
+and ink mixes these roles again from that fill and ink (see Shape and spacing).
 
 ### Status stays independent of identity
 
@@ -172,8 +197,11 @@ Charcoal surfaces use Platinum ink; the other surfaces use Charcoal ink. Techtre
 compartments change with the theme (light, then dark): figure `#E6EBDF` / `#1A2820`,
 band `#1E6B45` with `#F3F5EF` ink / `#C8F25C` with `#0D1611` ink, panel `#0F1B14` /
 `#142019` with pale green ink. Opt into
-`rg-support-figure` on technical figures, `rg-support-band` on narrow section bars,
-and `rg-support-panel` on secondary panels. Keep main surfaces/actions dominant;
+`rg-support-figure` on technical figures and `rg-support-panel` on secondary panels.
+The band pair fills the Points total, a to-do's points and the top ranks. A narrow
+section bar marked `rg-support-band` is quieter than its pair: a rounded strip of the
+accent tint behind the body ink, its diamond filled in the chart colour
+(`--color-chart-line`). Keep main surfaces/actions dominant;
 do not assign arbitrary colors per card. The showcase demonstrates these as the overview
 figure compartment, Capabilities band and secondary interface panel respectively.
 
@@ -207,13 +235,13 @@ presented, styled as bordered uppercase micro-labels, never hidden for marketing
 Every CSS gradient names its colour space, and the space is oklch:
 `linear-gradient(in oklch, blue, yellow)` (Sean, 12 November 2026). That covers
 `linear-`, `radial-` and `conic-gradient` and their `repeating-` forms, hard stops
-included: the rules, cuts, dots and edges the package draws with gradients say it too.
+included: the rules, dots and edges the package draws with gradients say it too.
 A direction, shape or starting angle comes first and the space follows it:
 `linear-gradient(to right in oklch, …)`, `radial-gradient(circle at center in oklch, …)`,
 `conic-gradient(from 0deg in oklch, …)`.
 
-The rule says how a gradient blends, not where one may appear. Panels stay flat, and
-this rule allows no new gradient.
+The rule says how a gradient blends, not where one may appear. Panels carry no
+gradient, and this rule allows no new one.
 
 `transparent` is black with no hue, and Chromium blending in oklch can repaint a
 near-white colour beside it in another hue: Patchbay's dark text colour turned pink at a
@@ -296,11 +324,25 @@ Patterns that generalize:
 - Spacing stays eight-pixel: `--space-0` is 0; `--space-1` through `--space-8` are
   8–64px. `--container-padding` and `--rg-panel-padding` default to 32px. Ruled-sheet
   panel padding becomes 24px below 1200px and 16px below 384px.
-- The former universal 24px radius is replaced, not layered over. `--radius: 0px`
-  keeps frames, navigation, fields, statuses, tables, secondary controls and disclosures square.
-- Major panels use four fixed 45-degree cuts: `--rg-cut-panel` is 16px desktop,
-  12px below 768px. Primary buttons cut top-left and bottom-right, 12px desktop and
-  8px below 768px, filled with `--color-button` and lettered in `--color-fg-on-button`.
+- Corners come from one scale, each step with a role: `--radius-xs` (4px) for marks and
+  tiny tags; `--radius-sm` (6px) for small controls, code and short chips;
+  `--radius-md` (10px) for buttons, fields and pictures; `--radius-lg` (16px) for
+  cards, panels, menus and tips; `--radius-xl` (24px) for windows and sheets;
+  `--radius-full` for pills and round marks. No corner is cut and no surface is square.
+  Two things stay square because they are glyphs, not surfaces: the cells of
+  `Regent.Cells.meter` and the state marks of `Regent.Agents.activity`.
+- A surface inside another with an even gap takes the outer radius less the gap, written
+  as a `calc` so the two corners stay concentric: a menu row 8px inside a menu is
+  `calc(var(--radius-lg) - var(--space-1))`, a layer inside a card's 1px edge
+  `calc(var(--radius-lg) - 1px)`. A surface further in than its parent's radius takes
+  its own role's radius.
+- A pill (a status, a pill select, a chip) takes `--radius-full`.
+- Elevation has three steps, each two soft black layers about three times as strong
+  where dark is showing: `--shadow-sm` under a resting card, panel or button,
+  `--shadow-md` under a menu or tip, `--shadow-lg` under a window or sheet. A shadow
+  never animates and a hover never lifts; hover changes a fill or an edge.
+- Main buttons are a rounded plate (`--radius-md`) filled with `--color-button`,
+  lettered in `--color-fg-on-button`, with `--shadow-sm` under it.
   That pair is the site's accent pair, except where the accent is too close to the page
   for the main action: Regents' white in light becomes a Charcoal fill with Platinum
   words and its charcoal in dark a Platinum fill with Charcoal words, and Techtree's
@@ -308,20 +350,12 @@ Patterns that generalize:
   Autolaunch's Tangerine, its brand fill, stands at least 3:1 against the page and its
   surfaces in both themes, and every primary's words stand at least 4.5:1 on its fill
   (founder, 2026-11-12).
-  Breadcrumb chips cut the same two corners at `--rg-cut-chip` (8px) on every screen.
-  A primary rests as its plain fill. Hover and keyboard focus bring in its marks in
-  150ms, and hover never takes them away (founder, 2026-10-19): dark primaries show
-  Powder Blue marks at the square corners and Tangerine accents along the cuts; light
-  primaries show two opposite Tangerine L-edges.
-  A brand may set `--rg-button-mark-color` for both dark marks and
-  `--rg-button-border-color` for the light edges, on its buttons and windows alike;
-  Techtree sets both to `#238450`. The theme switch's beam follows
-  `--rg-theme-laser-light` and `--rg-theme-laser-dark` the same way: a brand that sets
-  its own button marks sets the beam to match, as Techtree does, and every other brand
-  keeps the shared beam, Tangerine in light and Powder Blue in dark.
-  Powder Blue does not show on Regents' dark Platinum fill, so its dark theme sets
-  `--color-button-mark` and its main buttons draw both dark marks in Tangerine. That
-  token reaches the main button alone: Regents' windows and beam keep Powder Blue.
+  On a fine pointer a main button's fill moves a tenth of the way toward its words
+  (`color-mix(in oklab, button 90%, words)`) in 150ms; keyboard focus draws the shared
+  ring round its corners; a disabled one fills inert gray with no shadow.
+  The theme switch's beam follows `--rg-theme-laser-light` and `--rg-theme-laser-dark`:
+  Techtree sets its own (`#2FA866` and `#C8F25C`), and every other brand keeps the
+  shared beam, Tangerine in light and Powder Blue in dark.
   Two buttons side by side in a header never look the same: one is primary, the other
   secondary (founder, 2026-10-19).
   An Approve button and the button it unlocks (Buy, Stake) are the same size. Once the
@@ -329,45 +363,46 @@ Patterns that generalize:
   enabled, unlike the inert gray of a disabled action (founder, 2026-10-19).
   Every button is about 40px tall, 8px by 16px inside, with its label on one line; a
   `.rg-button__label` too long for its row ends in an ellipsis rather than wrapping.
-  Secondary actions are a bordered square surface.
-  Quiet actions remain text. Copy controls and tabs do not acquire CTA chevrons, nor
+  Secondary actions are the surface with a `--hairline-strong` edge and the same
+  `--shadow-sm`; a fine pointer gives them `--color-surface-hover`.
+  Quiet actions remain text and take `--color-surface-hover` only when pointed at.
+  Copy controls and tabs do not acquire CTA chevrons, nor
   does a button that shows something rather than going on, such as the header's
-  account name (`arrow={false}`). Signed in, it wears the same cut corners and marks
-  as Sign in (founder, 2026-10-20).
+  account name (`arrow={false}`). Signed in, it is the same main button as Sign in
+  (founder, 2026-10-20).
   A button that opens another site in a new tab (`target="_blank"`) shows a
   diagonal arrow up and to the right in place of its chevron, nudged the same way on
   hover; nothing else is added to its label.
   Disabled actions use inert gray. External keyboard focus rings remain visible.
-- A cut inside a cut keeps its diagonal parallel: inner cut = outer cut − 0.59 × gap
-  (`--rg-cut-nest`, 2 − √2), floored at 0. A child 8px from a panel's cut corner takes
-  `--rg-cut-nested-8` (12px, which lines up with a primary button), 16px takes
-  `--rg-cut-nested-16` (8px); on a phone they are 8px and square. Only a child that
-  touches a cut corner is cut; one away from the corner stays square.
-- A pill takes its radius from its height: `--pill-h` on the pill and
-  `border-radius: calc(var(--pill-h) / 2)`, never `999px`.
 - Every focus ring is `--rg-ring-width` (2px) of `--color-focus`, `--rg-ring-offset`
-  (2px) outside the shape, and follows it: square for square, round for a pill, cut for
-  a cut button, its cut the button's plus 0.59 × its reach. A ring adds to the shape and
-  never cuts into it.
-- Clip visual pseudo-elements only. Panel and button hosts have no clipping or hidden
-  overflow, so menus, focus rings and expanded validation remain visible. Two inset
-  skins supply the diagonal perimeter. Never fake a diagonal stroke with a clipped CSS border.
-- Panels are flat and opaque. No default glass, gradient, shadow, glow, hover lift or tilt.
-  Pair `--rg-panel-fill` and `--rg-panel-ink`; the `accent` variant consumes the existing
-  accent/on-accent pair. Local rules and texture use local ink.
+  (2px) outside the shape, and follows its corners. A ring adds to the shape and never
+  cuts into it. A field's focus turns its edge the focus colour and lays a 3px soft ring
+  of that colour at 28% around it, drawn as an outline so forced colours still show it.
+- Panel and button hosts have no clipping or hidden overflow, so menus, focus rings and
+  expanded validation remain visible. A button's paint is its own pseudo-element, which
+  takes the button's corners.
+- Panels are rounded, opaque cards: `--radius-lg`, a hairline edge mixed from their own
+  ink and `--shadow-sm` under them. No glass, gradient, glow, hover lift or tilt.
+  Pair `--rg-panel-fill` and `--rg-panel-ink`; a panel mixes its edge and its fields'
+  edge (`--color-border-strong`) again from them. The `accent` variant is a solid card
+  in the accent pair with no edge and no shadow. The accent and support panels hand
+  their fill, ink, rule and tint to the controls inside (`--rg-local-fill`,
+  `--rg-local-ink`, `--rg-local-rule`, `--rg-local-tint`) and mix their hairlines, hover
+  fill and sunken track again from them, so an error or a status there reads in the
+  panel's ink on that tint.
   The one exception is `Regent.HolographicCard.card` (founder, 2026-09-19): a graphite foil
   card whose foil lights up under the pointer, and only then, and only on a thick frame
   round its edge; inside the frame the face stays still graphite, and the card itself never
   moves (founder, 2026-10-19). It keeps its own graphite ground and platinum ink in both themes,
-  cuts its corners like every panel, and shows its still foil under reduced motion and
-  forced colors.
+  rounds its corners like every panel (each layer inside its 1px edge takes the corner
+  less that edge), hands its ink and graphite to the controls on it the same way, and
+  shows its still foil under reduced motion and forced colors.
 - Real circles remain valid for geometric avatars, indicators and spinners.
-- Connected features have 1px seams and separate heading, near-square figure and caption
-  bands. CSS subgrid aligns bands across a row; captions grow with content. The cuts themselves
-  form the diamond-shaped gaps. Do not add decorative diamonds at panel joints.
-  Hover and focus-within add a faint edge and run a single ripple along the panel edge
-  (see Motion); the media stays still. Only an inert visual skin clips; text, media and
-  focus stay unclipped. No lift, idle animation or moving reduced-motion state.
+- Connected features are cards 16px apart (`--space-2`). Each is a face card (heading and
+  near-square figure) with its caption card 8px below it (`--space-1`). CSS subgrid aligns
+  the bands across a row; captions grow with content. Hover and focus-within firm up
+  both cards' edges; the media stays still. No lift, idle animation or moving
+  reduced-motion state.
 - Active navigation has a visible structural indicator and text emphasis, not a pill or
   color alone. A chosen cell or tab takes `--color-chosen` with `--color-fg-on-chosen`:
   the site's action pair, except Regents (ink on the page) and Techtree light (its band
@@ -376,11 +411,9 @@ Patterns that generalize:
 ### Dialogs
 
 No modal or window ships as a default square box (founder, 2026-10-19). Every one uses
-the shared cut-corner shell: like a primary button, two opposite corners are cut with
-their accents and the other two are square with decorated corner marks, at panel size.
-The shell is one shared component, `Regent.Structure.dialog`; a site never draws its
-own. Dark windows mark their square corners in Powder Blue, light ones in Tangerine; the
-cuts carry Tangerine in both.
+the shared shell: the raised surface with the largest corners (`--radius-xl`), a hairline
+edge and the deepest shadow (`--shadow-lg`); its contents scroll inside it. The shell is
+one shared component, `Regent.Structure.dialog`; a site never draws its own.
 
 The page behind an open window dims toward charcoal in both themes, never toward the
 text color, so dark mode never turns it grey. A window's opening and closing motion
@@ -396,8 +429,7 @@ the button that goes ahead (Delete, Unpair, Block). The window holds the questio
 buttons, nothing else. Cancel takes focus first; Cancel or Escape hands focus back to the
 control. Every press of the button that goes ahead does what the original press would
 have done, once, and nothing blocks or merges repeat presses. That button keeps its fill
-against the window's own surface. It rises like every other window, and opens at once
-after a key press.
+against the window's own surface. It opens like every other window.
 
 ### Addresses and transaction hashes
 
@@ -457,20 +489,20 @@ Ash Template and Keyfleet (each `platform/`).
 | `Regent.Primitives.waiting` | A dashed box at the exact size of what it waits for, which then shows it: "Still working" and the page's retry once slow, "Couldn't be read" and the retry on a failure. No grey bars, shimmer or pulse | Awaiting consumer adoption |
 | `Regent.Primitives.status_word` | A status word that changes while someone watches ("Waiting" to "Done"): only the word showing is in the page, on a line as wide as the page says its widest word needs | Awaiting consumer adoption |
 | `Regent.Primitives.tick` | A step's mark: a dashed ring while it waits, a tick that draws in once it is done | Ash Template, through `Regent.Account.pairing` |
-| `Regent.Primitives.segmented` | Two to five views of the same thing (1D / 1W / 1M, Mine / All): a cut frame of equal cells whose filled indicator slides to the chosen one; arrow keys, Home and End choose, and a choice never changes the height | Awaiting consumer adoption |
+| `Regent.Primitives.segmented` | Two to five views of the same thing (1D / 1W / 1M, Mine / All): equal cells on a sunken rounded track whose raised indicator, filled in the chosen colour, slides to the chosen one; arrow keys, Home and End choose, and a choice never changes the height | Awaiting consumer adoption |
 | `Regent.Primitives.tabs` | Links between sibling sections of one page, each its own address, at most five; the page showing has a bar on the baseline that slides to the next | Patchbay; Ash Template (showcase); both through `Regent.Discussion.replies` |
-| `Regent.Primitives.breadcrumb` | Where a deep page sits and the way back up: joined chips cut at two corners, each an icon and a name, the page showing last; a long path folds the levels between into a "…" menu, a narrow row shows each level above as its icon and first two letters, a level's chevron opens the pages beside it and the page showing opens a card of its facts | Awaiting consumer adoption |
+| `Regent.Primitives.breadcrumb` | Where a deep page sits and the way back up: quiet crumbs joined by small chevrons, each an icon and a name, the page showing last in the full ink; a long path folds the levels between into a "…" menu, a narrow row shows each level above as its icon and first two letters, a level's chevron opens the pages beside it and the page showing opens a card of its facts | Awaiting consumer adoption |
 | `Regent.Primitives.last_read` | When figures read from the chain were last read ("Updated 23 Oct, 14:05 UTC") and an icon that asks for them to be read again; the icon turns while its press is on its way | Ash Template |
 | `Regent.Primitives.address` | Every ENS name, address and short address a page shows: the words, which open the full address on a click, tap or Enter, a copy icon for the full address and a diagonal arrow that opens it on Basescan (Etherscan with `chain="ethereum"`, Blockscout with `chain="robinhood"`, none with `chain="test"`; any other value raises), each a 44 px target on a touch screen (founder, 2026-10-19). With no `label` it shows the short form `0x1234..abcd`; `variant="full"` shows every character and `variant="compact"` drops the arrow beside a small control; `kind="id"` copies a long ID, such as a pool ID, with no arrow | Ash Template |
 | `Regent.Primitives.field` | Label, optional tip, live limit and errors around an app-owned input | Regents, Autolaunch, Patchbay; Ash Template and Keyfleet (showcase) |
-| `Regent.Primitives.status` | Bordered state chip | Autolaunch, Techtree; Regents, Ash Template and Keyfleet (showcase) |
+| `Regent.Primitives.status` | State pill tinted by its tone | Autolaunch, Techtree; Regents, Ash Template and Keyfleet (showcase) |
 | `Regent.Primitives.notice` | Info, success, warning or error message | Regents, Autolaunch, Patchbay, Ash Template, Keyfleet |
 | `Regent.Primitives.empty_state` | Titled empty result with an optional action | Patchbay; Regents, Ash Template and Keyfleet (showcase) |
 | `Regent.Primitives.disclosure` | Native details/summary with an optional index | Regents, Autolaunch, Patchbay, Techtree; Ash Template and Keyfleet (showcase) |
 | `Regent.Structure.frame` | Ruled page frame | All six apps |
 | `Regent.Structure.row` | Row with the optional rail and main column | All six apps |
 | `Regent.Structure.section_bar` | Section heading bar with diamond and leader | Regents, Autolaunch, Techtree; Ash Template and Keyfleet (showcase) |
-| `Regent.Structure.panel` | Flat cut-corner panel, `surface` or `accent` | Regents, Autolaunch, Patchbay, Techtree; Ash Template and Keyfleet (showcase) |
+| `Regent.Structure.panel` | Rounded card, `surface` or a solid `accent` card | Regents, Autolaunch, Patchbay, Techtree; Ash Template and Keyfleet (showcase) |
 | `Regent.Structure.technical_figure` | Figure compartment for static art | Regents, Techtree; Ash Template and Keyfleet (showcase) |
 | `Regent.Structure.capability_card` | Feature card with heading, figure and caption bands | Regents, Autolaunch, Ash Template, Keyfleet |
 | `Regent.Structure.ratio_card` | Read-only basis-point allocation sheet | Regents |
@@ -494,7 +526,7 @@ Ash Template and Keyfleet (each `platform/`).
 | `Regent.Account.agents_brief` | The person's agents in the account menu, three at most, each with where it was last active and how long ago; Manage beside the heading may lead to where agents are managed | Ash Template |
 | `Regent.Account.pairing` | The pairing window's insides: an agent dropdown with names and pictures, the chosen agent's picture in a low band, then three numbered steps (copy the message, paste it, a tick once paired) | Ash Template |
 | `Regent.Account.agent_detail` | One agent's own view: facts, World ID backing, what it may do, activity across the sites | Ash Template |
-| `Regent.Account.agent_mark` | An agent's square picture | Ash Template |
+| `Regent.Account.agent_mark` | An agent's picture with rounded corners | Ash Template |
 | `Regent.Agents.activity` | An agent at work, from the steps the server sends: the latest six on a hairline rail with older ones folded under "Earlier", each a mark whose shape says its state (dashed square next, filled square running, half-filled square waiting for the person with the page's button, a tick done, an empty square stopped), a verb, what it touched and its time; `variant="line"` shows the latest started step on one line for menus and lists | Awaiting consumer adoption |
 | `Regent.Agents.fleet` | Many agents at once: a grid of tiles, each the agent's picture, name and latest step on one line; a tile with a page is a link named by the agent | Awaiting consumer adoption |
 | `Regent.Charts.line` | A price, stake or earnings line over time, drawn from the page's points: one series in the chart colour, or two with the second muted and dashed, on a hairline baseline and at most four hairline rules labelled on the right; the latest figure and its time above, beside the page's period choice; a table of every point for screen readers and agents; the waiting box while it loads and "No activity yet." for an empty read, at one height | Awaiting consumer adoption |
@@ -543,8 +575,7 @@ contains the description and actions. There is no implicit click handler, added 
 stop or product state. Images/SVGs use a square, full-width contained media box;
 informative images need an explicit alt, while decorative images keep the empty default.
 
-`ratio_card` is a static bracketed metric sheet: square frame, four inert corner
-L-strokes, header/footer rules, a computed percentage header badge (`No data` when
+`ratio_card` is a static metric card: a rounded frame (`--radius-lg`), header/footer rules, a computed percentage header badge (`No data` when
 unknown), uppercase labels above baseline-aligned Geist Serif 400 percentages,
 canonical Tangerine fill, vertical-striped remainder and five scale labels. The footer
 label sits above the tiles and right-aligned optional badge. Its unique `id`
@@ -619,7 +650,7 @@ includes `account.css`.
   window (`Regent.Structure.dialog`) with it inside, and a pairing link's page shows it
   in the page. It requires `id` and `harnesses` (`%{value, label}` for every agent a
   person may choose; `value` is the harness value, which picks its picture). In order:
-  the agent dropdown, a `details.rg-pill-select` with a field's square corners whose
+  the agent dropdown, a `details.rg-pill-select` with a field's corners whose
   list (each agent's picture and name, two to a row) drops over what is below and is
   open while nothing is chosen; the chosen agent's picture, centred in a band a quarter
   as tall as it is wide; then three numbered steps: the message in a short box that scrolls, with small copy and new-code icons
@@ -684,7 +715,7 @@ includes `account.css`.
   ends in an ellipsis. On a narrow leaderboard a row gives up the picture first, then
   room between its parts, so a wallet still shows its first characters ("0x12…")
   beside the "You" tag and a seven-digit total; the points and the tag never give way.
-  A rank too long for its square widens the square, so its digits never reach the
+  A rank too long for its box widens the box, so its digits never reach the
   picture or the name; in the reader's own row below the list it first takes the
   room of the picture that row lacks. A person who chose no name shows as their
   wallet through `Regent.Primitives.address` (compact, with the copy icon), labelled
@@ -721,7 +752,8 @@ value against its limit is a progress bar.
 - **Built from square cells.** The bar is rows of 3px cells with 2px between them, as
   many whole cells as fit. Each part is a run of cells as wide as its share of the
   capacity, starting and ending on a cell edge, with a 1px edge in its colour; the rest
-  of the capacity is dim cells. Corners are square; there is no shadow, blur or glow.
+  of the capacity is dim cells. Its cells stay square, like the activity marks, because
+  each is a glyph of the count, not a surface; there is no shadow, blur or glow.
   A part worth nothing draws no run.
 - **A colour per part.** Parts take the category colours by place, `--color-category-1`
   to `-8`, so a one-part meter keeps the chart colour. A ninth part starts again at the
@@ -773,36 +805,36 @@ menu); a window opens in the middle over a shade (`Regent.Structure.dialog`); a
 tip or menu is the highest and the shortest-lived. The higher a thing sits, the shorter
 it stays.
 
-Height shows three ways at once: a firmer edge, a lighter fill and how it arrives.
-Never in a soft shadow.
+Height shows four ways at once: a firmer edge, a lighter fill, a deeper shadow and how
+it arrives.
 
-| Layer | Edge | Fill | Arrives |
-| --- | --- | --- | --- |
-| Ground | None | The page | Still |
-| Sheet | Light, four cut corners | Surface | Still |
-| Card | A rule between rows | Surface | Settles in |
-| Panel | Firm, on its open side | The page | Slides from its edge |
-| Window | Firmer, two cut corners | Surface, over a shade | Rises |
-| Tip | Firm | Raised | Drops in |
+| Layer | Edge | Fill | Shadow | Arrives |
+| --- | --- | --- | --- | --- |
+| Ground | None | The page | None | Still |
+| Sheet | Hairline, `--radius-lg` corners | Surface | `--shadow-sm` | Still |
+| Card | A rule between rows | Surface | None | Settles in |
+| Panel | Firm, on its open side | The page | `--shadow-lg` | Slides from its edge |
+| Window | Hairline, `--radius-xl` corners | Raised, over a shade | `--shadow-lg` | Rises |
+| Tip | Firm, `--radius-lg` corners | Raised | `--shadow-md` | Drops in |
 
 - Each layer that floats has one stacking place, and nothing states a number of its
   own: `--rg-layer-card` 1, `--rg-layer-shade` 10, `--rg-layer-panel` 20,
   `--rg-layer-header` 30, `--rg-layer-tip` 50 and `--rg-layer-skip` 60 (the skip
   link). A window, and a tip or menu the browser lifts above the page itself (a
   modal dialog, a popover), needs none.
-- Panels and tips name their shadow, and it is none: `--rg-layer-panel-shadow` and
-  `--rg-layer-tip-shadow`. A window's cut-corner frame draws its own edge. Layers
-  stay flat (Sean, LAYERS-DEPTH a, 27 October 2026); nothing floats on a soft
-  shadow.
+- Panels and tips name their shadow: `--rg-layer-panel-shadow` is `--shadow-lg` and
+  `--rg-layer-tip-shadow` is `--shadow-md`; a window takes `--shadow-lg` itself. The
+  owner's Stripe and Coinbase look (30 November 2026) replaces the flat layers of
+  LAYERS-DEPTH a (27 October 2026).
 - Artwork that orders its own pieces (a cube, the crown, a hero) keeps its own numbers
   inside itself; they never meet the page's layers. Its root sets `isolation: isolate`
   and the numbered rules sit nested inside that root's rule, so the style check sees
-  them contained. A panel's edge and fill, a button's paint, a window's frame, a
-  figure's dots and the foil card's layers are such pieces.
+  them contained. A panel's edge and fill, a button's paint, a figure's dots and the
+  foil card's layers are such pieces.
 - A thin line inside a box (a chip's edge, a chosen tile, a check-in ring) is a real
   border or outline, never an inset shadow, so forced colours still draws it.
 - With reduced motion asked for, nothing moves: a page's headline and its cards fade
-  in, and windows, panels and menus are simply there.
+  in, and panels, menus and windows are simply there.
 - The template's `/showcase/grammar` shows the pieces by name, how they move and the
   six layers drawn.
 
@@ -922,7 +954,7 @@ its fields' words dim and its submit button shows its `phx-disable-with` words.
 Signed in, the account's button at the top right of every page opens the account menu
 (`Regent.Account.menu`), never a panel down the side (founder, 2026-10-28: "instead of
 a sidepanel, do a upper right modal"). It is a menu on the Tip layer: a firm edge, the
-raised fill, no shadow, dropping in from under the button with its right edge on the
+raised fill, rounded corners (`--radius-lg`) and the Tip shadow, dropping in from under the button with its right edge on the
 button's. The page keeps its full width under it. On a phone it spans the screen less
 8 px each side. ash-template's shell is the reference, at 1280, 2000, 390 and 320 wide.
 
@@ -954,9 +986,11 @@ a page without `data-product` renders exactly as it did before.
   Sign in and the account's button keep the Regents plate on every product: Charcoal
   with Platinum words in light, Platinum with Charcoal words in dark.
 - The menu is a tip, like the account menu: the browser's popover, hung 8px under the
-  product button with its left edge on the button's, a firm edge and the raised fill. It
+  product button with its left edge on the button's, a firm edge, the raised fill,
+  rounded corners (`--radius-lg`) and the Tip shadow; each row's corners are the menu's
+  less the 8px around it. It
   lists Regents, Techtree, Keyfleet, Autolaunch and Patchbay, a rule, then Protocol, SIWA
-  and Cloak, each row 44px with its mark; the product showing carries a small square.
+  and Cloak, each row 44px with its mark; the product showing carries a small dot.
   Down and Up move and wrap, Home and End go to the first and last, Escape or a press
   outside closes it and gives focus back to the button, and Tab closes it and carries on.
   Down or Up on the closed button opens it on the first or last product.
@@ -967,8 +1001,7 @@ a page without `data-product` renders exactly as it did before.
 the product's look over them: links, the focus ring, main buttons, what is chosen in a
 segmented control or tabs, and the bar's line (`--color-link`, `--color-focus`,
 `--color-button` with `--color-fg-on-button`, `--color-chosen` with
-`--color-fg-on-chosen`, and `--rg-product-line`). In dark a main button's hover marks
-take its words' colour. Status colours, the ground and Account never change with the
+`--color-fg-on-chosen`, and `--rg-product-line`). Status colours, the ground and Account never change with the
 product. `design_system_tokens.css` holds the values; this table is a copy for reading
 (light / dark).
 
@@ -977,18 +1010,20 @@ product. `design_system_tokens.css` holds the values; this table is a copy for r
 | Regents | `/` | `platform` | The home colour (below) | The home colour | The home colour |
 | Techtree | `/techtree` | `techtree` | `#1E6B45` / `#2FA866` | `#238450` / `#2FA866` | `#2FA866`, `#0F1B14` |
 | Keyfleet | `/keyfleet` | `platform` | `#B33902` / `#FF5B19` | `#E24900` / `#FF5B19` | `#FF5B19`, `#161616` |
-| Autolaunch | `/autolaunch` | `autolaunch` | `#965129` / `#FFB188` | `#B56D46` / `#FFB188` | `#FFB188`, `#161616` |
+| Autolaunch | `/autolaunch` | `autolaunch` | Links `#A33208` / `#FF8A4D`, ring `#A33208` / `#FFB188`, buttons `#FF5B19` | `#B56D46` / `#FFB188` | `#FFB188`, `#161616` |
 | Patchbay | `/patchbay` | `patchbay` | `#294EC3` / `#9BB4FF` | `#294EC3` / `#9BB4FF` | `#9BB4FF`, `#142247` |
 | Protocol | `/stake` | `platform` | `#161616` / `#E5E3D2` | `#161616` / `#E5E3D2` | `#E5E3D2`, `#161616` |
 | SIWA | `/siwa` | `platform` | `#4F686B` / `#AECACD` | `#698386` / `#AECACD` | `#AECACD`, `#161616` |
 | Cloak | `/cloak` | `platform` | `#794ABA` / `#A97BF0` | `#9466D9` / `#A97BF0` | `#A97BF0`, `#161616` |
 
 A main button's words are white in light, and in dark Charcoal, Techtree's `#0F1B14` or
-Patchbay's `#142247`; Protocol's are Platinum in light. A light Protocol tile and Ink's
+Patchbay's `#142247`; Protocol's are Platinum in light, and Autolaunch's `#161616` on its
+Tangerine in both. A light Protocol tile and Ink's
 dark Regents tile keep a hairline so they do not sink into the ground.
 
 These looks belong to regents.sh; the products' own sites keep their tokens. On
-regents.sh Techtree is green (lime on its own site), Autolaunch peach (Tangerine),
+regents.sh Techtree is green (lime on its own site), Autolaunch Tangerine with rust
+links and a peach line (Tangerine),
 Keyfleet Tangerine (the plate on keyfleet.ai) and Regents the home colour (the plate).
 Protocol wears today's Regents plate, and Techtree's tile is green where
 `--product-techtree` is Powder Blue. Patchbay is the same on both.
@@ -1017,8 +1052,9 @@ on it 5.46:1). The values stay as the prototype has them until the founder picks
 
 General tokens: `--duration-fast|base|slow`, `--duration-popover-in` (`160ms`), `--duration-popover-out` (`100ms`), `--ease-out`, `--ease-in-out`, `--active-scale`. Both entering and leaving UI elements use `--ease-out` (never `ease-in`).
 
-- CTA motion is pure compositor-only CSS in `primitives.css` (no JS per-frame custom-property loop). A fine-pointer hover nudges a primary or secondary CTA's chevron (`@media (hover: hover) and (pointer: fine)`). `:active` scales the paint and label to `--active-scale` (`0.97`) over `120ms var(--ease-out)`; the clickable box never moves, so a press held at its edge still lands on the button. Disabled controls and reduced-motion contexts stay still. Button fills do not shimmer.
-- Feature-card edge ripples remain independent of CTA motion and stay gated to keyboard `:focus-within` or fine-pointer hover. Their existing interaction-only treatment must not be applied to button backgrounds.
+- CTA motion is pure compositor-only CSS in `primitives.css` (no JS per-frame custom-property loop). A fine-pointer hover nudges a primary or secondary CTA's chevron (`@media (hover: hover) and (pointer: fine)`). `:active` scales the paint and label to `--active-scale` (`0.97`) over `120ms var(--ease-out)`; the clickable box never moves, so a press held at its edge still lands on the button. A fine-pointer hover moves a main button's fill a tenth of the way toward its words and gives a secondary or quiet one the hover fill, over 150ms; nothing lifts and no shadow moves. Disabled controls and reduced-motion contexts stay still. Button fills do not shimmer.
+- A feature card's edge firms up on keyboard `:focus-within` or fine-pointer hover over
+  `--duration-fast`; nothing on it runs or loops.
 - Something waiting is a dashed box at its final size (`Regent.Primitives.waiting`),
   never a shimmer skeleton; what lands fades in over 200ms in its place. A status word
   that changes leaves rising 4px and fading in 140ms on `--ease-out` and the new one rises
@@ -1065,20 +1101,19 @@ General tokens: `--duration-fast|base|slow`, `--duration-popover-in` (`160ms`), 
   so a page without JS is fully readable.
 - OS `prefers-reduced-motion` wins: remove movement, swap layout immediately, and allow only a
   brief color/opacity dissolve. A later Account opt-in cannot override the OS preference.
-- Keyboard-triggered buttons never animate. Reduced
-  motion and forced colors disable shimmer entirely (no static area gradient); reduced
-  motion keeps only the static faint card edge, and forced colors keep system-color borders.
+- Keyboard-triggered buttons never animate. Nothing shimmers or loops on a card or a
+  button; forced colors keep system-color borders.
 
 ## Glass
 
 There is no glass layer. Shared structure uses opaque semantic surfaces, no blur, and no
-animation dependency. The interaction-only shimmer is the restrained exception to
-undecorated panel skins.
+animation dependency.
 Two exceptions are approved, each by Sean's letter: the regents.sh home's glass panel
 (Sean, 12 November 2026) and the template's world cube lab page, whose glass panes keep
 their shadow (Sean, 12 November 2026). Each of their lines carries a marker the style
 check accepts, with who approved it and when after the dash: a blur line
-`/* style-check: allow glass — Sean 12 Nov 2026 */`, a `box-shadow:` line
+`/* style-check: allow glass — Sean 12 Nov 2026 */`, and a `box-shadow:` line that is
+not `none`, a `--shadow-*` step or a layer's shadow token
 `/* style-check: allow shadow — Sean 12 Nov 2026 */`. A glass marker never excuses a
 shadow, nor a shadow marker glass. A marker is only for an exception Sean has approved
 by name; no other line may carry one.
