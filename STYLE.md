@@ -517,7 +517,7 @@ Ash Template and Keyfleet (each `platform/`).
 | `Regent.Discussion.replies` | Replies heading, filters (as `Regent.Primitives.tabs`), list and empty line | Ash Template (showcase) |
 | `Regent.Discussion.like` | Heart with its count and the first few who liked the post | Ash Template (showcase) |
 | `Regent.Discussion.posts` | Posts listed outside a thread, such as one person's replies | Patchbay (tool history) |
-| `Regent.Discussion.label` | Label after a name, such as Solution or Official | Ash Template (showcase) |
+| `Regent.Discussion.label` | Tinted pill after a name, such as Solution or Official; the good one is green on its tint | Ash Template (showcase) |
 | `Regent.Account.signed_out` | The account page before sign-in, or after a session ends | Awaiting consumer adoption |
 | `Regent.Account.identity` | The card at the top of the Account page: the person's picture, the name the site calls them and their wallet, each said once; an ENS name or short address in it opens and copies the full address | Ash Template |
 | `Regent.Account.agents` | Paired agents with World ID backing, last contact and product-owned actions | Awaiting consumer adoption |

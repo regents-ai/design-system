@@ -45,8 +45,8 @@
 .rg-discussion__body > :last-child { margin-block-end: 0; }
 .rg-discussion__body blockquote { margin: .75rem 0; padding: .5rem .875rem; border-inline-start: 3px solid var(--rg-discussion-rule); background: var(--rg-discussion-sunk); }
 .rg-discussion__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .5rem; margin: .5rem 0 0; }
-.rg-discussion__label { display: inline-flex; align-items: center; gap: .3rem; padding: .15rem .5rem; border: 1px solid var(--rg-page-ink); border-radius: var(--radius-full); font: .6875rem/1.4 var(--font-family-ui); }
-.rg-discussion__label--good { background: var(--rg-page-ink); color: var(--color-bg); }
+.rg-discussion__label { display: inline-flex; align-items: center; gap: .3rem; padding: .15rem .5rem; border: 1px solid transparent; border-radius: var(--radius-full); background: var(--color-surface-hover); font: .6875rem/1.4 var(--font-family-ui); }
+.rg-discussion__label--good { background: var(--color-success-tint); color: var(--color-success); }
 
 /* The marked answer has a green rule down its left; the site's own replies sit on
    darker paper; both keep room inside the colour. */

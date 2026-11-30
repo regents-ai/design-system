@@ -1599,3 +1599,10 @@ design system. using vgpu.sh".
   used it.
 - `STYLE.md`, `README.md`, `CONSUMERS.md` and `structure.ex` no longer call the frame
   ruled. A site taking this version deletes any override that hid the rules.
+
+## 2026-11-30 — Discussion labels are tinted pills
+
+- `discussion.css`: a label after a name sits on `--color-surface-hover` with no drawn
+  edge; the good one (Solution, Selected by asker) is `--color-success` on
+  `--color-success-tint`, the same pair the success status pill uses. It was an outlined
+  chip, and the good one a solid block in the text colour.
