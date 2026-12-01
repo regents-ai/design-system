@@ -1640,3 +1640,10 @@ design system. using vgpu.sh".
   400 comes only from the two tokens.
 - `STYLE.md`, `README.md`, `AGENTS.md`, `CONSUMERS.md`, `BLOG.md` and `MOBILE.md` describe
   the new contract; `CONSUMERS.md` lists what a site does when it takes this version.
+
+## 2026-12-01 — A disclosure's title is interface text
+
+- `.rg-disclosure-title` takes the interface face at weight 500 in place of the title
+  face. The summary of `Regent.Primitives.disclosure` is a row a person presses
+  ("Table", "Details", "History"), not a heading, so it reads with the buttons and
+  labels around it. A site that had set the interface face on it can drop that rule.
