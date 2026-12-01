@@ -18,7 +18,7 @@
 }
 :where(.rg-sheet, .rg-sheet *, .rg-sheet *::before, .rg-sheet *::after) { box-sizing: border-box; }
 .rg-sheet :where(a) { color: inherit; text-underline-offset: .2em; }
-.rg-sheet :where(a, button, summary, input, select, textarea):focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.rg-sheet :where(a, button, summary):focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .rg-frame {
   inline-size: min(calc(100% - 2 * var(--rg-page-gutter)), var(--rg-frame-max));
   margin-inline: auto;
@@ -164,5 +164,5 @@
   .rg-technical-figure__art::before, .rg-section-bar__leader { display: none; }
   .rg-dialog { background: Canvas; color: CanvasText; border: 1px solid CanvasText; }
   .rg-panel { --rg-local-ink: CanvasText; --rg-local-fill: Canvas; color: CanvasText; background: Canvas; border: 1px solid CanvasText; }
-  .rg-sheet :where(a, button, summary, input, select, textarea):focus-visible { outline-color: Highlight; }
+  .rg-sheet :where(a, button, summary):focus-visible { outline-color: Highlight; }
 }

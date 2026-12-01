@@ -1606,3 +1606,9 @@ design system. using vgpu.sh".
   edge; the good one (Solution, Selected by asker) is `--color-success` on
   `--color-success-tint`, the same pair the success status pill uses. It was an outlined
   chip, and the good one a solid block in the text colour.
+
+## 2026-11-30 — A field in a sheet keeps one focus ring
+
+- `structure.css`: the sheet's own focus outline covers links, buttons and summaries
+  only. A field inside a sheet drew that outline around its own focus ring, two rings
+  for one focus; it now shows the field's ring alone.
