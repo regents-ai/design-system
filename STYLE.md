@@ -19,7 +19,7 @@ Regent is systematic restraint with a printed-machine character:
   one action color per surface; semantic color reserved for status; consistent spacing,
   radius, and type scales; nothing decorated that could be plain.
 - **Printed-machine character** (the Regent layer): hairline separators, uppercase
-  micro-labels, mono readouts, halftone/print artwork, a flat saturated ground. The result
+  micro-labels, tabular readouts, halftone/print artwork, a flat saturated ground. The result
   should read like precision print on stock, not like a generic SaaS theme.
 
 ### Product names
@@ -267,54 +267,74 @@ The style check's `gradient` rule reports a gradient whose first argument does n
 
 ## Typography
 
-One face, Vercel's Geist Serif, sets every title, heading, body line, label, control,
-address and figure. Geist Mono stays only for code: `code`, `kbd`, `pre` and `samp`,
-including the pairing message. Both are packaged with the shared UI library, served from
-the consuming application's own origin, and licensed under the SIL Open Font License 1.1;
-the license ships beside the files.
+Vercel's Geist Sans sets the interface: body lines, controls, labels, forms, tables,
+addresses and figures. Geist Serif sets headings: the title of a page, section, card,
+dialog or sheet, and display lines. Geist Mono stays only for code: `code`, `kbd`, `pre`
+and `samp`, including the pairing message. All three are packaged with the shared UI
+library, served from the consuming application's own origin, and licensed under the SIL
+Open Font License 1.1; the license ships beside the files.
 
 | Face | Canonical `font-family` name | Token | Use |
 | --- | --- | --- | --- |
-| Geist Serif | `"Geist Serif"` | `--font-family-serif`, through `--font-family-title`, `--font-family-ui` and `--font-family-paragraph` | Everything that is not code |
+| Geist Sans | `"Geist Sans"` | `--font-family-sans`, through `--font-family-ui` and `--font-family-paragraph` | Interface text, forms, tables, addresses and figures, large figures included |
+| Geist Serif | `"Geist Serif"` | `--font-family-serif`, through `--font-family-title` | Headings and display lines |
 | Geist Mono | `"Geist Mono"` | `--font-family-mono` | Code blocks, code spans and command lines only |
 
-The three role tokens stay separate so a role can be retuned in one place; today each
-resolves to `--font-family-serif`. Addresses and hashes use `--font-family-ui` with
+The role tokens stay separate so a role can be retuned in one place. A heading set as an
+uppercase micro-label, such as a total's "Total" above its figure, takes the ui role like
+the labels beside it. Addresses and hashes use `--font-family-ui` with
 `font-variant-numeric: tabular-nums`.
 
 Every figure that can change while someone watches (a balance, a count, a price, a
 timer, a percentage) and every column of numbers carries `rg-figure`, the one place
 its digits are made equal width; no rule sets `tabular-nums` on an element of its own.
-Geist Serif carries the `tnum` feature this uses. A column of figures in a table lines up on
+Geist Sans carries the `tnum` feature this uses. A column of figures in a table lines up on
 the right, with the same number of decimals down the column. A live figure is
 `Regent.Primitives.figure`: it keeps `width` characters, the widest value it can take
 (5 for `10.00`), so the words beside it and the line below never move when it changes,
 and it carries `data-count`, so the motion kit's `MotionCount` rolls the digits that
 changed and reduced motion leaves it still.
 
-Vercel ships Geist Serif in **regular upright 400 only**. The root sets
-`font-synthesis-weight: none`, so `strong`, `b` and headings render at 400 rather than as a
-browser-thickened face. No rule sets a weight above 400: hierarchy comes from size, colour
-and space, and a name or amount beside quieter words takes `--color-fg` against their
-`--color-fg-muted`.
+Geist Sans is one variable file per style, upright and italic, holding every weight from
+100 to 900. Three weights are used, each through its token; a written `500`, `600` or
+`bold` is never used:
+
+| Token | Weight | Use |
+| --- | --- | --- |
+| `--font-weight-regular` | 400 | Everything not listed below, headings included |
+| `--font-weight-medium` | 500 | Buttons, field labels, table header cells, tab and segmented-control items, pills and badges |
+| `--font-weight-semibold` | 600 | `strong` and `b`, and a single key figure that leads its block; use it sparingly |
+
+The base rules set `strong`, `b` and `th` at zero specificity, so a table's header cells
+and emphasised words need no rule of their own.
+
+A weight never changes with state: a chosen tab, a pressed button and a disabled one keep
+their neighbours' weight, so nothing shifts. Vercel ships Geist Serif in **regular upright
+400 only**, so headings stay at 400. The root sets `font-synthesis-weight: none`, so the
+browser never thickens a face that lacks a weight. Hierarchy still comes mostly from size,
+colour and space, and a name or amount beside quieter words takes `--color-fg` against
+their `--color-fg-muted`.
 Italic is allowed to slant. Headings keep `font-synthesis: none`.
 
 Font URL contract: the canonical CSS declares each face as
-`url("/fonts/regent-ui/<file>")`, where the files are `GeistSerif-Regular.woff2` and
-`GeistMono-Regular.woff2` plus `OFL.txt`. They live in `regent_ui/priv/static/fonts/`,
+`url("/fonts/regent-ui/<file>")`, where the files are `Geist-Variable.woff2`,
+`Geist-Italic-Variable.woff2`, `GeistSerif-Regular.woff2` and `GeistMono-Regular.woff2`
+plus `OFL.txt`. They live in `regent_ui/priv/static/fonts/`,
 generated from `geist-font/` by `scripts/generate-tokens-json.mjs`, and
 `mix regent_ui.assets` copies them into the application's `priv/static/fonts/regent-ui/`.
 The application serves `fonts` as a static path; no cross-origin font host is involved.
-Text in a script Geist Serif does not cover (it is Latin only) falls to the device's serif.
+Text in a script a Geist face does not cover falls to the device's own interface face, or
+to its serif in a heading.
 
 Math rendered by KaTeX keeps its own scoped KaTeX fonts, and Markdown output keeps its
 structure: prose paragraphs take the paragraph role, and code spans and blocks take mono.
 
 Patterns that generalize:
 
-- Uppercase micro-labels at 0.6–0.7rem with 0.14–0.22em tracking (`--tracking-microlabel`)
+- Uppercase micro-labels at 0.6–0.7rem with 0.06em tracking (`--tracking-microlabel`)
   for kickers, figure labels ("FIG.1 — Identity"), column headings, and chips.
-- Mono for anything an operator might copy: commands, slugs, versions, addresses.
+- Mono for code an operator might copy: commands, slugs, versions. Addresses take the ui
+  role with tabular figures.
 - `rg-figure` on counters, money figures and columns of numbers.
 - Type scale tokens (`--type-*`) govern app surfaces; marketing heroes may clamp beyond the
   scale but stay on the assigned title/body/technical roles.
@@ -561,7 +581,7 @@ disappears on mobile before labels become too small. Bars wrap and grow.
 `rg-hero-title` is the display title: Geist Serif 400, 40–72px, line-height 1.03 and
 tracking -0.045em. It is an opt-in display role, not an override for dense application typography.
 
-Disclosures remain native `details`/`summary`. Optional `index` uses a mono column;
+Disclosures remain native `details`/`summary`. Optional `index` takes a narrow column of its own;
 summary rows are at least 64px, and expanded content aligns with the title and pads
 24px below. Essential errors and outcomes stay outside collapsed details.
 
@@ -576,7 +596,7 @@ stop or product state. Images/SVGs use a square, full-width contained media box;
 informative images need an explicit alt, while decorative images keep the empty default.
 
 `ratio_card` is a static metric card: a rounded frame (`--radius-lg`), header/footer rules, a computed percentage header badge (`No data` when
-unknown), uppercase labels above baseline-aligned Geist Serif 400 percentages,
+unknown), uppercase labels above baseline-aligned Geist Sans 400 percentages,
 canonical Tangerine fill, vertical-striped remainder and five scale labels. The footer
 label sits above the tiles and right-aligned optional badge. Its unique `id`
 and `title` are required strings. Integer `value_bps` is `0..10000` or `nil` (default):
@@ -1185,7 +1205,7 @@ look; the switch in the bar flips the theme.
 
 ## Utility screens
 
-Account, settings, connection and recovery screens use Geist Serif, including headings.
+Account, settings, connection and recovery screens use Geist Sans, with Geist Serif headings.
 Use `Regent.Utility.page` for standalone messages and `rg-utility` for account content.
 The shared utility palette has neutral light and dark surfaces, readable secondary text,
 and a restrained rule color. Product accents still belong to actions. Use open sections

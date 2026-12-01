@@ -12,8 +12,26 @@
  */
 
 /* Packaged font assets. Consumers serve regent_ui/priv/static/fonts at /fonts/regent-ui/
- * (mix regent_ui.assets copies them). Geist Serif is every role's face; Vercel ships it
- * in regular upright 400 only, so weight is never synthesized. Geist Mono 400 sets code. */
+ * (mix regent_ui.assets copies them). Geist Sans sets interface text, forms, tables and
+ * figures from one variable file per style, 100 to 900. Geist Serif sets headings; Vercel
+ * ships it in regular upright 400 only, so weight is never synthesized. Geist Mono 400
+ * sets code. */
+@font-face {
+  font-family: "Geist Sans";
+  src: url("/fonts/regent-ui/Geist-Variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Sans";
+  src: url("/fonts/regent-ui/Geist-Italic-Variable.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 @font-face {
   font-family: "Geist Serif";
   src: url("/fonts/regent-ui/GeistSerif-Regular.woff2") format("woff2");
@@ -142,9 +160,10 @@
   --active-scale: 0.97;
 
   --font-family-serif: "Geist Serif", serif;
+  --font-family-sans: "Geist Sans", system-ui, sans-serif;
   --font-family-title: var(--font-family-serif);
-  --font-family-ui: var(--font-family-serif);
-  --font-family-paragraph: var(--font-family-serif);
+  --font-family-ui: var(--font-family-sans);
+  --font-family-paragraph: var(--font-family-sans);
   --font-family-mono: "Geist Mono", monospace;
 
   --type-display-size: 2.5rem;
@@ -163,8 +182,10 @@
   --type-code-line: 1.25rem;
 
   --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
 
-  --tracking-microlabel: 0.14em;
+  --tracking-microlabel: 0.06em;
 }
 
 /* Supporting compartments are identity constants, paired in both light and dark.
@@ -445,6 +466,17 @@ h6 {
   font-weight: var(--font-weight-regular);
   font-synthesis: none;
   text-wrap: balance;
+}
+
+/* Emphasis in sans text takes 600 and a table's header cells 500, rather than the
+ * browser's 700. Zero specificity keeps KaTeX's own math weights and any explicit
+ * product rule in charge. */
+:where(strong, b) {
+  font-weight: var(--font-weight-semibold);
+}
+
+:where(th) {
+  font-weight: var(--font-weight-medium);
 }
 
 button,

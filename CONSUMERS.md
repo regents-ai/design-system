@@ -3,8 +3,10 @@
 ## Current contract
 
 The standalone local Touch ID shell is `standalone/agent-key.html`. SIWA's
-`scripts/build_agent_page.py` embeds this shell, the canonical tokens, the two regular
-Geist fonts (Serif and Mono) and the crown marks into its Python/Node clients and the Regents CLI.
+`scripts/build_agent_page.py` embeds this shell, the canonical tokens, the upright Geist
+Sans file (`Geist-Variable.woff2`), Geist Serif and Geist Mono, and the crown marks into
+its Python/Node clients and the Regents CLI. The page sets nothing in italic, so it needs
+no `Geist-Italic-Variable.woff2`.
 The shell owns presentation only; SIWA owns passkey behavior and state messages in
 `assets/agent/passkey.js`. No remote assets are loaded on the local credential page. Whatever serves the page
 replaces `__NONCE__` in its `<style>` and `<script>` with a new random value per page
@@ -296,12 +298,28 @@ ink lights in the two palette colours that stand out from it. The renderer's fou
 with no frame. Every
 surface on a page shares one GPU device.
 
-Preserve the eight base palette values. Use Geist Serif 400 for everything but code, and
-Geist Mono 400 for code only. Never synthesize bold. The generator packages
+Preserve the eight base palette values. Use Geist Sans for interface text, forms, tables
+and figures, Geist Serif 400 for headings, and Geist Mono 400 for code only. Never
+synthesize bold. The generator packages `Geist-Variable.woff2` and
+`Geist-Italic-Variable.woff2` from `geist-font/Geist/webfonts/` and
 `GeistSerif-Regular.woff2` from `geist-font/GeistSerif/webfonts/`; rerun `mix regent_ui.assets` and serve
-`/fonts/regent-ui/` from the consumer origin. Supporting figure/band/panel surface and ink
-roles expose the other three palette constants per brand; use their paired utility
-classes coherently, not random per-card accents.
+`/fonts/regent-ui/` from the consumer origin.
+
+A site moving to the Geist Sans version (1 December 2026) does this:
+
+- Headings need nothing: `--font-family-title` is still Geist Serif at 400.
+- `--font-family-ui` and `--font-family-paragraph` are now Geist Sans, so the site's own
+  text in those roles changes face with no edit.
+- Weights 500 and 600 now render in sans text, and `strong` and `b` render at 600. A
+  `font-weight` above 400 left in the site's own CSS used to render at 400 and now shows;
+  remove it or take it from `--font-weight-medium` or `--font-weight-semibold`, following
+  `STYLE.md`.
+- A table's header cells take 500 from the base rules, in place of the browser's bold. A
+  site rule that set `th` to 400 or to bold is removed.
+
+Supporting figure/band/panel surface and ink roles expose the other three palette
+constants per brand; use their paired utility classes coherently, not random per-card
+accents.
 Shared selects reserve a 24px right chevron inset and 48px text padding, with native
 forced-colors appearance. Primary CTAs are rounded plates (`--radius-md`, about 40px
 tall, 16px inline padding, `--shadow-sm`) filled with `--color-button`
@@ -460,7 +478,8 @@ skipping `assets/vendor/`, `node_modules` and anything the site's git ignores, a
 `file:line: rule: text` for each break of a `STYLE.md` rule: a shadow other than `none`,
 a `--shadow-*` step or a layer token (`flat`),
 stacking numbers outside an isolated artwork root (`stacking`), glass and blur (`glass`),
-weights above 400 (`weight`), a radius that is not a `--radius-*` step, a `calc` starting
+a weight above 400 written as a number or `bold` rather than taken from
+`--font-weight-medium` or `--font-weight-semibold` (`weight`), a radius that is not a `--radius-*` step, a `calc` starting
 from one, 50% or `inherit`, and any `polygon` clip (`shape`),
 layout properties animated from scripts (`motion`), an `<svg>` that is neither hidden
 artwork nor a named logo (`icon`), "KeyFleet" (`name`), page words that say how a
@@ -559,7 +578,7 @@ The consumers are `repos/regents/platform`, `repos/autolaunch/platform`,
 
 Use `Regent.Utility.page` for standalone errors and recovery messages. Use `rg-utility`
 on account/settings content; `Regent.Account` sections and dialogs share the same
-Geist Serif typography and neutral palette.
+typography (Geist Sans, with Geist Serif headings) and neutral palette.
 Shared OAuth consent markup must adopt the utility classes alongside this package;
 release the shared CSS first. No consent policy, status or callback behavior changes.
 Render `mix run ../scripts/render-utility-showcase.exs` from regent_ui for local

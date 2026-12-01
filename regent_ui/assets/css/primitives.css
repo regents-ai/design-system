@@ -37,7 +37,7 @@
   position: relative; isolation: isolate; flex-shrink: 0;
   display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1);
   min-height: 2.5rem; padding: var(--space-1) var(--space-2); border: 1px solid transparent;
-  max-inline-size: 100%; white-space: nowrap; text-align: center;
+  max-inline-size: 100%; white-space: nowrap; text-align: center; font-weight: var(--font-weight-medium);
   border-radius: var(--radius-md); cursor: pointer; overflow: visible;
   background: transparent; color: var(--rg-p-on-accent);
   text-decoration: none;
@@ -174,7 +174,7 @@
 }
 .rg-copy-fallback__close {
   padding: 2px var(--space-1); border: 1px solid var(--hairline-strong); border-radius: var(--radius-sm);
-  background: transparent; color: inherit; font: inherit; cursor: pointer;
+  background: transparent; color: inherit; font: inherit; font-weight: var(--font-weight-medium); cursor: pointer;
 }
 .rg-copy-fallback__field {
   width: 100%; min-width: 0; padding: var(--space-1) 10px;
@@ -260,7 +260,7 @@
 }
 .rg-button:focus-visible, .rg-disclosure > summary:focus-visible { outline: var(--rg-ring-width) solid var(--color-focus); outline-offset: var(--rg-ring-offset); }
 .rg-field { display: grid; gap: var(--space-1); }
-.rg-field__label { display: flex; align-items: center; gap: .375rem; }
+.rg-field__label { display: flex; align-items: center; gap: .375rem; font-weight: var(--font-weight-medium); }
 /* A field is a rounded box on the surface with a firm edge, which darkens under a fine
    pointer. Focus turns the edge the focus colour and lays a soft ring around it, drawn
    as an outline so forced colours still show it. */
@@ -311,7 +311,7 @@
 :where(.rg-notice) { --rg-p-tint: var(--rg-p-surface); }
 .rg-status {
   display: inline-flex; align-items: center; width: fit-content; padding: 2px 10px;
-  border-radius: var(--radius-full); background-color: var(--rg-p-tint); font-size: .8125rem;
+  border-radius: var(--radius-full); background-color: var(--rg-p-tint); font-size: .8125rem; font-weight: var(--font-weight-medium);
 }
 .rg-tone--error { --rg-p-tint: var(--rg-local-tint, var(--color-error-tint)); color: var(--rg-local-ink, var(--rg-p-error)); }
 .rg-tone--success { --rg-p-tint: var(--rg-local-tint, var(--color-success-tint)); color: var(--rg-local-ink, var(--rg-p-success)); }
@@ -609,6 +609,7 @@
   inline-size: max-content; min-inline-size: min(100%, calc(var(--rg-segments) * 4rem)); max-inline-size: 100%;
   block-size: var(--rg-segment-h); margin: 0; padding: 3px; border: 0; border-radius: var(--radius-md); box-sizing: border-box;
   color: var(--color-fg); font-family: var(--font-family-ui); font-size: var(--type-label-size); line-height: var(--type-label-line);
+  font-weight: var(--font-weight-medium);
 }
 /* The indicator measures from the control's edge, so the track's hairline sits inside it. */
 .rg-segmented__track {
@@ -654,7 +655,7 @@
 .rg-tabs::-webkit-scrollbar { display: none; }
 .rg-tabs .rg-tabs__tab {
   position: relative; display: inline-flex; flex: none; align-items: center;
-  min-block-size: 2.25rem; border-radius: var(--radius-xs); color: var(--color-fg-muted); text-decoration: none; white-space: nowrap;
+  min-block-size: 2.25rem; border-radius: var(--radius-xs); color: var(--color-fg-muted); font-weight: var(--font-weight-medium); text-decoration: none; white-space: nowrap;
   user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
   transition: color var(--duration-fast) var(--ease-out);
 }

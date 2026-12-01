@@ -1612,3 +1612,31 @@ design system. using vgpu.sh".
 - `structure.css`: the sheet's own focus outline covers links, buttons and summaries
   only. A field inside a sheet drew that outline around its own focus ring, two rings
   for one focus; it now shows the field's ring alone.
+
+## 2026-12-01 — Geist Sans for the interface
+
+- Sean, 1 Dec, chose Geist Sans for interface text, forms, tables and figures, with Geist
+  Serif kept for headings. This reverses the 30 October "Geist Serif everywhere" for everything
+  that is not a heading. Geist Mono stays for code only.
+- `design_system_tokens.css` and its mirrors: a "Geist Sans" face from
+  `Geist-Variable.woff2` and `Geist-Italic-Variable.woff2` (weights 100 to 900), restored to
+  `geist-font/Geist/webfonts/` from history and packaged by the generator.
+  `--font-family-sans` is back; `--font-family-ui` and `--font-family-paragraph` resolve to
+  it, and `--font-family-title` stays Geist Serif. `--font-weight-medium` (500) and
+  `--font-weight-semibold` (600) join `--font-weight-regular`. `--tracking-microlabel` is
+  0.06em, down from the serif's 0.14em. `strong` and `b` take 600 and `th` takes 500, not
+  the browser's 700.
+- Package CSS: buttons, field labels, status pills, segmented controls, tabs, the product
+  switcher, the account menu's Manage, discussion labels, ratio-card badges, and the
+  Points pills take 500. Account, account-window, utility and Points
+  section headings, the confirm window's question and `rg-hero-title` take the title role.
+  The ratio card's percentages, the Points "Total" and group labels, and the pairing
+  steps' numbers take the ui role. The agent window's small labels take the micro-label
+  tracking token.
+- `standalone/agent-key.html`: the button takes 500 and the share label the ui role.
+  SIWA's `scripts/build_agent_page.py` has not been changed: when SIWA takes this version
+  it embeds `Geist-Variable.woff2` beside the serif and mono files.
+- `scripts/style-check.sh`: the `weight` rule is unchanged; its note says a weight above
+  400 comes only from the two tokens.
+- `STYLE.md`, `README.md`, `AGENTS.md`, `CONSUMERS.md`, `BLOG.md` and `MOBILE.md` describe
+  the new contract; `CONSUMERS.md` lists what a site does when it takes this version.

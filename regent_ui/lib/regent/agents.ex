@@ -36,7 +36,7 @@ defmodule Regent.Agents do
     failed: "Stopped"
   }
   @shown 6
-  # The ch "Waiting for you", the widest verb, needs in Geist Serif.
+  # The ch "Waiting for you", the widest verb, needs in Geist Sans (about 10.4), with room.
   @verb_width 12
 
   attr :id, :string, required: true

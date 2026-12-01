@@ -61,7 +61,7 @@ node scripts/generate-tokens-json.mjs
 | `design_system_tokens.json` | Generated mirror of the token CSS, for tools that cannot parse CSS. |
 | `regent_ui/` | The Phoenix component library: primitives, page structure, blog, profile, theme toggle, holographic card and agent metadata, with their CSS, fonts and small browser modules. `STYLE.md` lists every component and which apps use it. |
 | `logos/` | Vector marks for Regents Labs (crown), Autolaunch (chart), and Techtree (tree), in voxel and flat styles, dark and light. |
-| `geist-font/` | Canonical Geist Serif and Geist Mono fonts. |
+| `geist-font/` | Canonical Geist Sans, Geist Serif and Geist Mono fonts. |
 | `images/` | Artwork, blueprints, and per-product design studies. |
 | `scripts/` | The token generator. |
 
@@ -86,10 +86,13 @@ apply them; the CSS file is what to read for exact values.
 
 | Face | Packaged files | Used for |
 | --- | --- | --- |
-| Geist Serif | `regent_ui/priv/static/fonts/GeistSerif-Regular.woff2` | Every title, heading, body line, control, label, address and figure |
+| Geist Sans | `regent_ui/priv/static/fonts/Geist-{Variable,Italic-Variable}.woff2` | Interface text: body lines, controls, labels, forms, tables, addresses and figures |
+| Geist Serif | `regent_ui/priv/static/fonts/GeistSerif-Regular.woff2` | Headings and display lines |
 | Geist Mono | `regent_ui/priv/static/fonts/GeistMono-Regular.woff2` | Code blocks, code spans and command lines only |
 
-Both are regular upright 400; weight is never synthesized.
+Geist Sans is variable, upright and italic, and the interface uses 400, 500 and 600 from
+the weight tokens. Geist Serif and Geist Mono are regular upright 400. Weight is never
+synthesized.
 The packaged files are generated from
 `geist-font/` and served by consuming applications at `/fonts/regent-ui/`; `STYLE.md` records
 the full URL contract.
@@ -102,7 +105,7 @@ The current shared language is the Stripe and Coinbase look: rounded cards with 
 hairline and a soft shadow, filled main actions in the product colour, tinted status and
 selected states, and ruled native disclosures. Eight base palettes are unchanged; supporting
 surface/ink roles expose the other three identity colors in coherent compartments.
-Typography is Geist Serif for everything but code, and Geist Mono for code.
+Typography is Geist Sans for the interface, Geist Serif for headings, and Geist Mono for code.
 Page-background SVGs are retired; the source artwork remains available for smaller sections.
 
 ```bash
@@ -222,7 +225,7 @@ The caller defines the change's units/period; it is display text only. Optional
 `:footer` and `:footer_badge` slots provide content; `rg-ratio-card__tile` styles
 static footer tiles without inventing buttons. `class` and global attributes reach
 the article. The rounded card (`--radius-lg`) stacks paired metrics in containers at or
-below 30rem, uses Geist Serif 400 display numbers, and keeps content/focus unclipped.
+below 30rem, uses Geist Sans 400 display numbers, and keeps content/focus unclipped.
 Canonical orange fills the meter; its computed percentage also appears in a read-only
 header badge (`No data` when unknown). Uppercase labels sit above the metrics;
 the footer label sits above the tiles and right badge. Orange-tinted notes use locally contrasting ink

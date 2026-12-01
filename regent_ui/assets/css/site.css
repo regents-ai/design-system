@@ -73,6 +73,7 @@ html:has(.rg-bar) { scroll-padding-block-start: calc(var(--rg-bar-height) + var(
   color: var(--color-fg);
   font: inherit;
   font-size: 0.9375rem;
+  font-weight: var(--font-weight-medium);
   text-align: start;
   cursor: pointer;
   user-select: none;

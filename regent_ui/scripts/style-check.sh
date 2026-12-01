@@ -56,7 +56,7 @@ search assets -g '*.css' 'box-shadow:' |
 search assets -g '*.css' 'backdrop-filter|filter:\s*blur' |
   rg_or_none -v 'style-check: allow glass — \w' | emit glass
 
-# No weight above 400.
+# A weight above 400 comes only from --font-weight-medium or --font-weight-semibold.
 search assets -g '*.css' 'font-weight:\s*(bold|[5-9]00)' | emit weight
 
 # Corners come from the radius scale: a --radius-* token, a calc that starts from one,

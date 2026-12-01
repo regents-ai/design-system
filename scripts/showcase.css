@@ -26,7 +26,7 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
 .showcase-figure-list dt { color: var(--color-fg-muted); }
 .showcase-figure-list dd { margin: 0; font-size: 1.5rem; }
 .showcase-table { border-collapse: collapse; inline-size: 100%; }
-.showcase-table :is(th, td) { padding: var(--space-1) 0; border-block-end: 1px solid var(--hairline); font-weight: 400; }
+.showcase-table :is(th, td) { padding: var(--space-1) 0; border-block-end: 1px solid var(--hairline); }
 .showcase-table th:not(.rg-figure) { text-align: start; }
 .showcase-nest--8 { padding: var(--space-1); border-radius: calc(var(--radius-lg) + var(--space-1)); }
 .showcase-nest--16 { padding: var(--space-2); border-radius: calc(var(--radius-lg) + var(--space-2)); }

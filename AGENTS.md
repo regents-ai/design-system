@@ -36,8 +36,11 @@ Ash Template and Keyfleet platforms and the `elixir-utils/erc8004` components.
 
 - Shared components render; products decide. No routes, authentication, persistence, wallet
   admission, money movement or product workflow state lives in this package.
-- Typography: Geist Serif 400 for every heading, body line, control, label and address;
-  Geist Mono 400 for code only. Never synthesize bold. Fonts are served same-origin from `/fonts/regent-ui/`.
+- Typography: Geist Sans for interface text, forms, tables, addresses and figures; Geist
+  Serif 400 for headings; Geist Mono 400 for code only. Weights come from
+  `--font-weight-regular` (400), `--font-weight-medium` (500: buttons, field labels, table
+  header cells, tabs, pills) and `--font-weight-semibold` (600, sparingly); a weight never
+  changes with state. Never synthesize bold. Fonts are served same-origin from `/fonts/regent-ui/`.
 - Shape: the Stripe and Coinbase look. Every corner comes from the `--radius-*` scale (xs 4,
   sm 6, md 10, lg 16, xl 24, full); a surface nested with an even gap takes the outer radius
   less the gap, written as a `calc`; pills take `--radius-full`. Nothing is cut or bracketed,

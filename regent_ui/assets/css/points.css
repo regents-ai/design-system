@@ -39,7 +39,7 @@
 
 .rg-points :where(h2, h3, p, dl, dd, ol, ul) { margin: 0; padding: 0; }
 .rg-points :where(ol, ul) { list-style: none; }
-.rg-points :where(h2, h3) { font-family: var(--font-family-ui); font-synthesis: none; font-weight: inherit; }
+.rg-points :where(h2, h3) { font-family: var(--font-family-title); font-synthesis: none; font-weight: inherit; }
 .rg-points :where(small) { font-size: var(--type-label-size); line-height: var(--type-label-line); }
 
 .rg-points__unseen {
@@ -75,6 +75,7 @@
 .rg-points h3,
 .rg-points-total h2,
 .rg-points-total dt {
+  font-family: var(--font-family-ui);
   font-size: var(--type-label-size);
   line-height: var(--type-label-line);
   letter-spacing: var(--tracking-microlabel);
@@ -134,7 +135,7 @@
 
 /* One line always, sized from the panel's own width so seven digits fit. A longer
    total steps down until it fits too: the page gives the figure's count of digits and
-   of separators, which in Geist Serif at this tracking are .57em and .19em wide. The
+   of separators, which in Geist Sans at this tracking are .57em and under .19em wide. The
    line keeps the full size's height, so a total that grows a digit never moves what
    sits below it, and it is never cut. */
 .rg-points-total__figure {
@@ -238,6 +239,7 @@
   background: var(--support-figure-surface);
   color: var(--support-figure-ink);
   font-size: var(--type-label-size);
+  font-weight: var(--font-weight-medium);
   line-height: var(--type-label-line);
 }
 .rg-points-todo__left[data-none="true"] {
@@ -285,6 +287,7 @@
   border-radius: var(--radius-full);
   background: var(--support-band-surface);
   color: var(--support-band-ink);
+  font-weight: var(--font-weight-medium);
   white-space: nowrap;
 }
 
@@ -358,6 +361,7 @@
   padding: 0 6px;
   border-radius: var(--radius-full);
   font-size: var(--type-caption-size);
+  font-weight: var(--font-weight-medium);
   line-height: var(--type-caption-line);
   outline: 1px solid currentColor;
   outline-offset: -1px;
@@ -462,6 +466,7 @@
   border-radius: var(--radius-full);
   color: var(--color-fg-muted);
   font-size: var(--type-caption-size);
+  font-weight: var(--font-weight-medium);
   line-height: var(--type-label-line);
   outline: 1px solid var(--hairline-strong);
   outline-offset: -1px;
