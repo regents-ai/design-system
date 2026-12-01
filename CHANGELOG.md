@@ -1647,3 +1647,9 @@ design system. using vgpu.sh".
   face. The summary of `Regent.Primitives.disclosure` is a row a person presses
   ("Table", "Details", "History"), not a heading, so it reads with the buttons and
   labels around it. A site that had set the interface face on it can drop that rule.
+
+## 2026-12-01 — An empty state's line is interface text
+
+- `.rg-empty-title` takes the interface face at weight 500 in place of the title face.
+  The line `Regent.Primitives.empty_state` shows ("No proposals yet.", "Nothing here.")
+  is a sentence beside buttons and body copy, not a heading.

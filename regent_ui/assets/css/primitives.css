@@ -324,7 +324,7 @@
   background-color: var(--rg-p-tint); overflow-wrap: anywhere;
 }
 .rg-empty { display: grid; gap: var(--space-2); padding: var(--container-padding); border: 1px solid var(--hairline); border-radius: var(--radius-lg); text-align: start; }
-.rg-empty-title { margin: 0; font-family: var(--font-family-title); font-weight: 400; font-synthesis: none; }
+.rg-empty-title { margin: 0; font-family: var(--font-family-ui); font-weight: var(--font-weight-medium); }
 .rg-disclosure { padding: 0; border-block-end: 1px solid var(--rg-p-border); }
 .rg-disclosure > summary {
   display: flex; align-items: center; gap: var(--space-2); min-height: 4rem; padding-block: var(--space-2);
