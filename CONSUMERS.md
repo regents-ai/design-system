@@ -323,7 +323,12 @@ A site taking the field text floor and the wrapping button (3 December 2026) doe
   `font-size: max(1em, var(--field-text-floor))`: 16px or more on a touch screen, the
   inherited size with a mouse. A site's own `font: inherit` on those three, written after
   the base rules, wipes that out: take them out of the site's reset (the base rules
-  already reset them) and delete any copy of the floor or of the token.
+  already reset them) and delete any copy of the floor or of the token. The same holds
+  for a reset inside `@scope` (it outranks the base rules whatever its order) and for a
+  stylesheet a page loads beside the main one, such as a showcase's own.
+- A class rule that sets `font: inherit` on a field follows it with
+  `font-size: max(1em, var(--field-text-floor))`, or drops the `font: inherit` when the
+  base rules already give the same font.
 - A site rule that gives a field a size of its own under 16px wraps it:
   `font-size: max(0.875rem, var(--field-text-floor))`. This covers a rule that shrinks
   the text of `rg-field`, `rg-select` or `rg-pill-select`.
