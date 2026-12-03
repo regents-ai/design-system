@@ -342,6 +342,15 @@ A site taking the field text floor and the wrapping button (3 December 2026) doe
   `white-space: nowrap` only where a button must stay on one line and has the room.
   A grid that holds a button takes `minmax(0, 1fr)` columns, so its track can be
   narrower than the label.
+- A label that only fit by running into its button's padding now wraps as well, and so
+  does a button that only fit by pushing its grid column wider than the column's own
+  room. Compare every page at ordinary text size before and after, at each phone width
+  the site supports; a button that grows by a line is one of these. Where it looked
+  right on one line, the site keeps `white-space: nowrap` on that button for as long as
+  the label stays inside the button's edge, inside a container query measured in `em`
+  (`@container (inline-size >= 15.375em) { .row > .rg-button { white-space: nowrap; } }`),
+  so enlarged text still wraps it. The row that becomes the container holds buttons
+  only, and takes `justify-self: stretch` where its grid would size it to its contents.
 
 Supporting figure/band/panel surface and ink roles expose the other three palette
 constants per brand; use their paired utility classes coherently, not random per-card
