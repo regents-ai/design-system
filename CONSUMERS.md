@@ -332,6 +332,9 @@ A site taking the field text floor and the wrapping button (3 December 2026) doe
 - A site rule that gives a field a size of its own under 16px wraps it:
   `font-size: max(0.875rem, var(--field-text-floor))`. This covers a rule that shrinks
   the text of `rg-field`, `rg-select` or `rg-pill-select`.
+- A page script that pins the `:root` tokens inline on an element, as a showcase does to
+  show the design system's own look, leaves `--field-text-floor` out. The token follows
+  the device; pinned at its 0px default it switches the floor off inside that element.
 - `html` carries `text-size-adjust: 100%`, and `button` and `[role="button"]` carry
   `user-select: none` and `-webkit-touch-callout: none`. Delete the site's own copies.
 - `.rg-button` wraps its label between words when it is wider than what holds it.
