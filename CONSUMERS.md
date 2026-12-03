@@ -317,6 +317,24 @@ A site moving to the Geist Sans version (1 December 2026) does this:
 - A table's header cells take 500 from the base rules, in place of the browser's bold. A
   site rule that set `th` to 400 or to bold is removed.
 
+A site taking the field text floor and the wrapping button (3 December 2026) does this:
+
+- The base rules now give every `input`, `select` and `textarea`
+  `font-size: max(1em, var(--field-text-floor))`: 16px or more on a touch screen, the
+  inherited size with a mouse. A site's own `font: inherit` on those three, written after
+  the base rules, wipes that out: take them out of the site's reset (the base rules
+  already reset them) and delete any copy of the floor or of the token.
+- A site rule that gives a field a size of its own under 16px wraps it:
+  `font-size: max(0.875rem, var(--field-text-floor))`. This covers a rule that shrinks
+  the text of `rg-field`, `rg-select` or `rg-pill-select`.
+- `html` carries `text-size-adjust: 100%`, and `button` and `[role="button"]` carry
+  `user-select: none` and `-webkit-touch-callout: none`. Delete the site's own copies.
+- `.rg-button` wraps its label between words when it is wider than what holds it.
+  Delete every `white-space: normal` the site set on a shared button. Keep
+  `white-space: nowrap` only where a button must stay on one line and has the room.
+  A grid that holds a button takes `minmax(0, 1fr)` columns, so its track can be
+  narrower than the label.
+
 Supporting figure/band/panel surface and ink roles expose the other three palette
 constants per brand; use their paired utility classes coherently, not random per-card
 accents.

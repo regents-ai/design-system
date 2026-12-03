@@ -1653,3 +1653,23 @@ design system. using vgpu.sh".
 - `.rg-empty-title` takes the interface face at weight 500 in place of the title face.
   The line `Regent.Primitives.empty_state` shows ("No proposals yet.", "Nothing here.")
   is a sentence beside buttons and body copy, not a heading.
+
+## 2026-12-03 — Fields keep 16px on touch screens; a button wraps its label
+
+- New token `--field-text-floor`: 0px, and 16px under `(hover: none), (pointer: coarse)`.
+  The base rules give every `input`, `select` and `textarea`
+  `font-size: max(1em, var(--field-text-floor))`, so iPhone Safari no longer zooms the
+  page into a field, and sizes with a mouse are unchanged. The controls of `rg-field`,
+  `rg-select` and `rg-pill-select` and the copy fallback box carry the same floor;
+  `rg-field`'s own `max(1em, 16px)` is replaced by it.
+- The base rules set `text-size-adjust: 100%` on `html`, and `user-select: none` and
+  `-webkit-touch-callout: none` on `button` and `[role="button"]`.
+- `.rg-button` takes `white-space: normal` with `overflow-wrap: normal` and
+  `word-break: normal` in place of `white-space: nowrap`: a label wider than what holds
+  the button wraps between words and the button grows taller, where it used to push the
+  page sideways or lose its end. A button that fits is unchanged, and a label never
+  breaks inside a word, whatever the text around the button does.
+- regents.sh's 3 December polish pass found both and could only fix them page by page;
+  the rules live here so every site has them. `STYLE.md`, `MOBILE.md` and `CONSUMERS.md`
+  describe the contract, and `CONSUMERS.md` lists what a site deletes when it takes this
+  version.

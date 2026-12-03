@@ -381,8 +381,11 @@ Patterns that generalize:
   An Approve button and the button it unlocks (Buy, Stake) are the same size. Once the
   approval's transaction succeeds, Approve turns grey with a green border; it stays
   enabled, unlike the inert gray of a disabled action (founder, 2026-10-19).
-  Every button is about 40px tall, 8px by 16px inside, with its label on one line; a
-  `.rg-button__label` too long for its row ends in an ellipsis rather than wrapping.
+  Every button is about 40px tall, 8px by 16px inside, with its label on one line. A
+  label wider than what holds the button wraps between words and the button grows
+  taller; it never breaks inside a word, so a single word too long for its row ends in
+  an ellipsis in `.rg-button__label`. A button that must stay on one line where it has
+  the room says so itself with `white-space: nowrap`.
   Secondary actions are the surface with a `--hairline-strong` edge and the same
   `--shadow-sm`; a fine pointer gives them `--color-surface-hover`.
   Quiet actions remain text and take `--color-surface-hover` only when pointed at.
@@ -803,11 +806,13 @@ value against its limit is a progress bar.
 Read [MOBILE.md](MOBILE.md) for phone hierarchy, touch targets, input/keyboard and
 safe-area guidance, GPU fallbacks and the WebKit-versus-physical-iPhone evidence boundary.
 On coarse-pointer or no-hover devices, shared buttons preserve a 44 CSS px minimum
-hit box in both dimensions. Text-like inputs, selects and textareas inside `rg-field`
-use `max(1em, 16px)` and a 44px height floor;
-larger inherited text remains larger. Never disable page zoom to compensate for a
-small input. Product-owned native controls and stronger legacy overrides still
-need deliberate adoption; this is not a universal form reset.
+hit box in both dimensions, and `--field-text-floor` is 16px (0px with a mouse). Every
+input, select and textarea takes `font-size: max(1em, var(--field-text-floor))` from the
+base rules, and so do the controls of `rg-field` (with a 44px height floor), `rg-select`
+and `rg-pill-select`; larger inherited text remains larger. A rule that gives a field
+its own size wraps it the same way, `max(0.875rem, var(--field-text-floor))`; one that
+sets a bare size, or repeats `font: inherit` on fields after the base rules, removes
+the floor. Never disable page zoom to compensate for a small input.
 
 Filter and toolbar dropdowns use `rg-pill-select`: a label (or a `details` whose summary
 opens a menu) wrapping the control. It is fully rounded with a 1px border, its text inset

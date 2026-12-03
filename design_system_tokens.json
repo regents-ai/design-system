@@ -97,6 +97,7 @@
       "--font-weight-medium": "500",
       "--font-weight-semibold": "600",
       "--tracking-microlabel": "0.06em",
+      "--field-text-floor": "0px",
       "--rg-tile-techtree": "#2FA866",
       "--rg-tile-mark-techtree": "#0F1B14",
       "--rg-tile-keyfleet": "#FF5B19",

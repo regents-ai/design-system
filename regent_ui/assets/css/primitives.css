@@ -32,12 +32,15 @@
    (`:active`); the button's own box never moves, so a press held at its edge still
    ends on the button. Keyboard focus draws the shared ring around its corners. */
 /* About 40px tall with its label on one line. A row never squeezes a button below
-   its label; a `.rg-button__label` wider than the whole row ends in an ellipsis. */
+   its label. A label wider than what holds the button wraps between words and the
+   button grows taller; it never breaks inside a word, whatever the text around it
+   does, so one word wider than the row ends in an ellipsis in `.rg-button__label`. */
 .rg-button {
   position: relative; isolation: isolate; flex-shrink: 0;
   display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1);
   min-height: 2.5rem; padding: var(--space-1) var(--space-2); border: 1px solid transparent;
-  max-inline-size: 100%; white-space: nowrap; text-align: center; font-weight: var(--font-weight-medium);
+  max-inline-size: 100%; white-space: normal; overflow-wrap: normal; word-break: normal;
+  text-align: center; font-weight: var(--font-weight-medium);
   border-radius: var(--radius-md); cursor: pointer; overflow: visible;
   background: transparent; color: var(--rg-p-on-accent);
   text-decoration: none;
@@ -180,7 +183,7 @@
   width: 100%; min-width: 0; padding: var(--space-1) 10px;
   border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm);
   background: var(--color-bg, transparent); color: var(--color-fg, currentColor);
-  font-family: var(--font-family-mono); font-size: var(--type-caption-size); line-height: 1.45; resize: vertical;
+  font-family: var(--font-family-mono); font-size: max(var(--type-caption-size), var(--field-text-floor)); line-height: 1.45; resize: vertical;
 }
 /* An address, ENS name, short address or transaction hash, then its copy icon and
    its arrow to Basescan, the three tight together. */
@@ -267,7 +270,8 @@
 .rg-field :where(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]), select, textarea) {
   min-width: 0; width: 100%; min-height: 2.75rem; box-sizing: border-box; padding: 10px 12px;
   border: 1px solid var(--color-border-strong); border-radius: var(--radius-md);
-  color: var(--rg-p-text); background-color: var(--rg-p-surface); font: inherit;
+  color: var(--rg-p-text); background-color: var(--rg-p-surface);
+  font: inherit; font-size: max(1em, var(--field-text-floor));
   transition: border-color 150ms var(--ease-out), outline-color 150ms var(--ease-out);
 }
 @media (hover: hover) and (pointer: fine) {
@@ -428,7 +432,8 @@
   inline-size: 100%; block-size: 100%; min-inline-size: 0; min-height: 2.75rem;
   padding: 0.45rem 2.5rem 0.45rem 0.75rem;
   border: 1px solid var(--color-border-strong); border-radius: var(--radius-md);
-  background: var(--rg-p-surface, var(--color-surface, transparent)); color: inherit; font: inherit; cursor: pointer;
+  background: var(--rg-p-surface, var(--color-surface, transparent)); color: inherit;
+  font: inherit; font-size: max(1em, var(--field-text-floor)); cursor: pointer;
   appearance: none; -webkit-appearance: none;
 }
 .rg-select > select:focus-visible { outline: var(--rg-ring-width) solid var(--color-focus); outline-offset: var(--rg-ring-offset); }
@@ -447,7 +452,8 @@
 .rg-pill-select > :is(select, summary) {
   display: inline-flex; align-items: center; box-sizing: border-box; min-height: 2.75rem;
   padding: 8px 40px 8px 18px; border: 1px solid var(--hairline-strong); border-radius: var(--radius-full);
-  background: var(--rg-p-surface); color: var(--rg-p-text); font: inherit; cursor: pointer;
+  background: var(--rg-p-surface); color: var(--rg-p-text);
+  font: inherit; font-size: max(1em, var(--field-text-floor)); cursor: pointer;
   appearance: none; -webkit-appearance: none; list-style: none;
   user-select: none; -webkit-user-select: none;
   transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
@@ -481,13 +487,12 @@
 }
 
 /* Touch defaults are independent of viewport width (including tablets): every
-   button is at least 44px each way. Keep larger inherited text; never disable
-   Safari page zoom. */
+   button is at least 44px each way, and `--field-text-floor` keeps every field's
+   text at 16px or more. Keep larger inherited text; never disable Safari page zoom. */
 @media (hover: none), (pointer: coarse) {
   .rg-button { min-height: 44px; min-inline-size: 44px; }
   .rg-field :where(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]), select, textarea) {
     min-height: max(2.75rem, 44px);
-    font-size: max(1em, 16px);
   }
 }
 @media (forced-colors: active) {

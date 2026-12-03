@@ -28,18 +28,24 @@ On `(hover: none)` or `(pointer: coarse)`:
 
 - `.rg-button` has a minimum 44 CSS px hit box in both dimensions (about 40px
   elsewhere). Do not clip the hit/focus host.
-- Text-like inputs, selects and textareas within `.rg-field` use
-  `font-size: max(1em, 16px)` and a 44px height floor. Larger inherited type stays
-  larger. Checkbox/radio/file/hidden inputs are deliberately excluded.
+- `--field-text-floor` is 16px (0px elsewhere). Every input, select and textarea, and
+  the controls of `.rg-field`, `.rg-select` and `.rg-pill-select`, use
+  `font-size: max(1em, var(--field-text-floor))`. Larger inherited type stays larger.
+- Text-like inputs, selects and textareas within `.rg-field` keep a 44px height floor.
+  Checkbox/radio/file/hidden inputs are deliberately excluded from it.
 - Primary/button and capability-card sweep animation does not run for sticky,
   pointer-only `:hover` after a tap. Keyboard `:focus-visible` still enables the
   approved sweep; within a card, a genuinely focus-visible descendant is required.
 - Fine-pointer hover, 150ms outline transitions, primary 1.15s sweep and 2.3s card edge-ripple timing,
   transparent labels, reduced motion and forced-colors behavior remain intact.
 
-These defaults are not blanket overrides for native product controls. A product's
-more-specific legacy input rule can still defeat the font floor. Remove conflicting
-mobile overrides or adopt the primitive deliberately; do not add `!important`
+On every device, `html` sets `text-size-adjust: 100%`, so a phone turned on its side
+keeps its text sizes, and a press on a `button` or `[role="button"]` never selects its
+words or opens the iPhone callout.
+
+A product rule that gives a field its own size wraps that size in the floor,
+`font-size: max(0.875rem, var(--field-text-floor))`; a bare size, or a second
+`font: inherit` on fields after the base rules, defeats it. Do not add `!important`
 across all inputs/links or rewrite events. Inline prose links are not buttons.
 
 The 44px target is this design system's touch preference, not a claim that every
@@ -54,14 +60,16 @@ Give icon-only home links and search buttons an explicit name; `display: none` o
 their only label also removes that label from the accessibility tree. Verify names
 at the phone breakpoint, not only in the desktop layout.
 
-- Keep text-entry controls at least 16 CSS px on iOS; do not disable zoom or use
+- Keep text-entry controls at least 16 CSS px on iOS (`--field-text-floor` does this
+  for every field that does not override it); do not disable zoom or use
   `maximum-scale=1` to work around focus zoom. Choose `inputmode`, `autocomplete`,
   `enterkeyhint` and native input types for the real task, without preventing paste.
 - Keep primary navigation and named account controls reachable and at the preferred
   touch size. Reflow tabs or provide a visibly scrollable labeled strip. Do not make
   business actions hover-only, or add positive tabindex values.
-- Let long names, addresses, errors and translated text wrap. A button keeps its
-  label on one line, so keep button labels short. Keep only genuinely
+- Let long names, addresses, errors and translated text wrap. A button's label wraps
+  between words only when it is wider than what holds it, so keep button labels
+  short. Keep only genuinely
   two-dimensional data in a bounded local scroller with a label and keyboard access.
   Do not hide document overflow to conceal content loss.
 - Evaluate drawers, menus and forms with the keyboard open and text enlarged.
