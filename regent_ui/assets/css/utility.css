@@ -40,6 +40,10 @@ body:has(> .rg-utility) { margin: 0; min-block-size: 100svh; background: var(--u
 .rg-utility a:not(.rg-button) { color: inherit; text-underline-offset: .2em; }
 .rg-utility a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .rg-utility__links { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; padding: 0; margin: 0; list-style: none; }
+/* On a touch screen its wrapped lines sit a press apart (the links' press is in primitives.css). */
+@media (hover: none), (pointer: coarse) {
+  .rg-utility__links { row-gap: max(.75rem, calc(44px - 1.125rem)); }
+}
 @media (forced-colors: active) {
   :where(.rg-utility, .rg-account, .rg-account__dialog) { --color-fg: CanvasText; --color-fg-muted: CanvasText; --color-bg: Canvas; --color-surface: Canvas; --color-border: CanvasText; }
 }

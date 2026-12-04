@@ -64,7 +64,7 @@ defmodule Regent.Discussion do
             <Icons.icon name="check" class="rg-discussion__icon" /><span class="rg-discussion__hidden">Solved: </span>
           </span>{@title}
         </h1>
-        <p :if={@context != []} class="rg-discussion__context">{render_slot(@context)}</p>
+        <p :if={@context != []} class="rg-discussion__context rg-link-row">{render_slot(@context)}</p>
       </header>
 
       <div class="rg-discussion__bar">

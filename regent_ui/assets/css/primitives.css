@@ -192,7 +192,13 @@
    tip. It always reads left to right, so on a right-to-left page a long name is still
    cut at its end. */
 /* On the text line beside it: `middle` dropped a name or address below the words it sits among. */
-.rg-address { display: inline-flex; align-items: center; gap: .125rem; max-inline-size: 100%; vertical-align: baseline; }
+/* Where the words and the icons do not fit side by side, the icons drop under the
+   words; a row never makes what holds it wider than the words alone. */
+.rg-address { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .125rem; max-inline-size: 100%; vertical-align: baseline; }
+/* A table squeezes a column down to the least its cells can take, which would drop
+   the icons in a table that is only a little short of room. In a cell the row keeps
+   one line and the table sizes the column from it. */
+:is(td, th) .rg-address { flex-wrap: nowrap; }
 .rg-address, .rg-address .rg-address__label, .rg-address__full { text-transform: none; letter-spacing: normal; font-variant-caps: normal; }
 .rg-address .rg-address__label, .rg-address__words, .rg-address__full { direction: ltr; unicode-bidi: isolate; }
 .rg-address .rg-address__label { margin-inline-end: .125rem; }
@@ -219,7 +225,7 @@
 /* The compact form holds a fixed width beside a small control in a narrow row: the
    short form's twelve characters, whole. A longer name ends in an ellipsis there;
    the full address is one press away. */
-.rg-address--compact { flex: none; }
+.rg-address--compact { flex: none; flex-wrap: nowrap; }
 .rg-address--compact .rg-address__label { flex: none; max-inline-size: 12ch; }
 /* The copy icon is two classes deep too, so it stays a bare icon beside the words. */
 .rg-address .rg-copy--icon {
@@ -250,8 +256,9 @@
 }
 .rg-address__explorer:active svg { transform: scale(.88); transition-duration: 100ms; }
 /* A finger's 44 px around the words and the icon, apart from each other, without
-   making the line taller. */
+   making the line taller. Icons that dropped under the words sit a press below them. */
 @media (hover: none), (pointer: coarse) {
+  .rg-address { row-gap: 1rem; }
   .rg-address .rg-address__label { min-block-size: max(2.75rem, 44px); margin-block: -0.5rem; }
   .rg-address :is(.rg-copy--icon, .rg-address__explorer) {
     inline-size: max(2.75rem, 44px); block-size: max(2.75rem, 44px); min-block-size: max(2.75rem, 44px); margin-block: -0.5rem;
@@ -487,10 +494,21 @@
 }
 
 /* Touch defaults are independent of viewport width (including tablets): every
-   button is at least 44px each way, and `--field-text-floor` keeps every field's
-   text at 16px or more. Keep larger inherited text; never disable Safari page zoom. */
+   button is at least 44px each way, every link in a row of links takes a 44px press,
+   and `--field-text-floor` keeps every field's text at 16px or more. Keep larger
+   inherited text; never disable Safari page zoom. */
 @media (hover: none), (pointer: coarse) {
   .rg-button { min-height: 44px; min-inline-size: 44px; }
+  /* A row of small links (`rg-link-row`: a product's links, a trail, a set of linked
+     chips): each link takes a finger's 44px up and down around its words. The link,
+     its line and its row keep their size and the press reaches past them, so a chip
+     stays a chip and the words beside a link stay level with it. */
+  :is(.rg-link-row, .rg-utility__links) a { position: relative; }
+  :is(.rg-link-row, .rg-utility__links) a::after { content: ""; position: absolute; inset-inline: 0; inset-block: min(0px, calc((100% - 44px) / 2)); }
+  /* A wrapped row's lines sit a press apart, so one link's press never covers the
+     link under it: 44px less the shortest line a link is drawn on. The class is
+     written twice so the rule holds against the row's own `gap`. */
+  .rg-link-row.rg-link-row { row-gap: max(.5rem, calc(44px - 1.125rem)); }
   .rg-field :where(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]), select, textarea) {
     min-height: max(2.75rem, 44px);
   }

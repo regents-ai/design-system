@@ -516,7 +516,7 @@ Ash Template and Keyfleet (each `platform/`).
 | `Regent.Primitives.tabs` | Links between sibling sections of one page, each its own address, at most five; the page showing has a bar on the baseline that slides to the next | Patchbay; Ash Template (showcase); both through `Regent.Discussion.replies` |
 | `Regent.Primitives.breadcrumb` | Where a deep page sits and the way back up: quiet crumbs joined by small chevrons, each an icon and a name, the page showing last in the full ink; a long path folds the levels between into a "…" menu, a narrow row shows each level above as its icon and first two letters, a level's chevron opens the pages beside it and the page showing opens a card of its facts | Awaiting consumer adoption |
 | `Regent.Primitives.last_read` | When figures read from the chain were last read ("Updated 23 Oct, 14:05 UTC") and an icon that asks for them to be read again; the icon turns while its press is on its way | Ash Template |
-| `Regent.Primitives.address` | Every ENS name, address and short address a page shows: the words, which open the full address on a click, tap or Enter, a copy icon for the full address and a diagonal arrow that opens it on Basescan (Etherscan with `chain="ethereum"`, Blockscout with `chain="robinhood"`, none with `chain="test"`; any other value raises), each a 44 px target on a touch screen (founder, 2026-10-19). With no `label` it shows the short form `0x1234..abcd`; `variant="full"` shows every character and `variant="compact"` drops the arrow beside a small control; `kind="id"` copies a long ID, such as a pool ID, with no arrow | Ash Template |
+| `Regent.Primitives.address` | Every ENS name, address and short address a page shows: the words, which open the full address on a click, tap or Enter, a copy icon for the full address and a diagonal arrow that opens it on Basescan (Etherscan with `chain="ethereum"`, Blockscout with `chain="robinhood"`, none with `chain="test"`; any other value raises), each a 44 px target on a touch screen (founder, 2026-10-19). Where the words and the icons do not fit side by side, the icons drop under the words; in a table cell the row keeps one line. With no `label` it shows the short form `0x1234..abcd`; `variant="full"` shows every character and `variant="compact"` drops the arrow beside a small control; `kind="id"` copies a long ID, such as a pool ID, with no arrow | Ash Template |
 | `Regent.Primitives.field` | Label, optional tip, live limit and errors around an app-owned input | Regents, Autolaunch, Patchbay; Ash Template and Keyfleet (showcase) |
 | `Regent.Primitives.status` | State pill tinted by its tone | Autolaunch, Techtree; Regents, Ash Template and Keyfleet (showcase) |
 | `Regent.Primitives.notice` | Info, success, warning or error message | Regents, Autolaunch, Patchbay, Ash Template, Keyfleet |
@@ -813,6 +813,11 @@ and `rg-pill-select`; larger inherited text remains larger. A rule that gives a 
 its own size wraps it the same way, `max(0.875rem, var(--field-text-floor))`; one that
 sets a bare size, or repeats `font: inherit` on fields after the base rules, removes
 the floor. Never disable page zoom to compensate for a small input.
+
+A row of small links (a product's links, a trail, a set of linked chips) carries
+`rg-link-row`: on those devices each link in it takes a press 44px tall around its
+words, the link and its line keep their size, and a wrapped row's lines sit a press
+apart. A link inside a sentence does not take it.
 
 Filter and toolbar dropdowns use `rg-pill-select`: a label (or a `details` whose summary
 opens a menu) wrapping the control. It is fully rounded with a 1px border, its text inset

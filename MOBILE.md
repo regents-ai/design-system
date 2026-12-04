@@ -33,6 +33,15 @@ On `(hover: none)` or `(pointer: coarse)`:
   `font-size: max(1em, var(--field-text-floor))`. Larger inherited type stays larger.
 - Text-like inputs, selects and textareas within `.rg-field` keep a 44px height floor.
   Checkbox/radio/file/hidden inputs are deliberately excluded from it.
+- Every link inside a row of links marked `rg-link-row` (a product's links, a trail, a
+  set of linked chips), and inside `.rg-utility__links`, takes a press 44px tall
+  around its words. The link, its line and its row keep their size; the press reaches
+  past them. A wrapped row's lines sit a press apart, so two presses never overlap.
+- In `Regent.Discussion` the links above a thread's title are such a row. A post's
+  time takes a 44px press without making its line taller, and a time that wrapped
+  under the author sits a press below.
+- The icons of `Regent.Primitives.address` that dropped under its words sit a press
+  below them.
 - Primary/button and capability-card sweep animation does not run for sticky,
   pointer-only `:hover` after a tap. Keyboard `:focus-visible` still enables the
   approved sweep; within a card, a genuinely focus-visible descendant is required.
@@ -42,6 +51,12 @@ On `(hover: none)` or `(pointer: coarse)`:
 On every device, `html` sets `text-size-adjust: 100%`, so a phone turned on its side
 keeps its text sizes, and a press on a `button` or `[role="button"]` never selects its
 words or opens the iPhone callout.
+
+On every device, `Regent.Primitives.address` lets its icons drop under its words where
+the two do not fit side by side. An address row is never wider than its words alone, so
+it never pushes a page sideways, on a phone or with text enlarged; a row that fits is
+unchanged. The compact form, a points board row and a row inside a table cell stay on
+one line.
 
 A product rule that gives a field its own size wraps that size in the floor,
 `font-size: max(0.875rem, var(--field-text-floor))`; a bare size, or a second

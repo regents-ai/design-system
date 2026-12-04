@@ -352,6 +352,37 @@ A site taking the field text floor and the wrapping button (3 December 2026) doe
   so enlarged text still wraps it. The row that becomes the container holds buttons
   only, and takes `justify-self: stretch` where its grid would size it to its contents.
 
+A site taking the wrapping address row and the link row (4 December 2026) does this:
+
+- `Regent.Primitives.address` wraps: where its words and its icons do not fit side by
+  side, the icons drop under the words. The row's smallest width is now its words
+  alone, where it used to be the words and both icons, so it no longer pushes a
+  heading, a list or a page wider than the screen. Delete any site rule written only to
+  stop that. A layout chosen for its own sake stays.
+- A row that ended in an ellipsis in a narrow place now shows its words in full, with
+  the icons on a second line, and is taller there. Compare every page that shows an
+  address before and after, at ordinary text size, at every width the site supports; a
+  row that grows by a line is one of these. Where a row must stay on one line and has
+  the room, the site sets `flex-wrap: nowrap` on it. The compact form, the points
+  board row and a row inside a table cell already do.
+- Put `rg-link-row` on every row of small links: a product's links, a trail, a set of
+  linked chips. On a touch screen each link in it takes a press 44px tall around its
+  words; with a mouse nothing changes. The link, its line and the row keep their size
+  on one line, and a wrapped row's lines sit a press apart, so the row grows only
+  where it wraps. The class sets nothing else, so the row keeps its own flex or list
+  rules and its column gap. Delete any site rule that gave those links a touch size.
+  A link inside a sentence is not a row and does not take it.
+- The press is the link's `::after`. A link that draws its own `::after` (an arrow,
+  say) loses it inside a link row: draw the arrow another way, in the link's words or
+  as an icon inside it.
+- In a list where only some items link (a legend), marking the list would set every
+  line a press apart. Mark each linked item instead and give it the height on touch
+  (`min-block-size: 44px`), so two linked items that wrapped one under the other keep
+  their presses apart. regents.sh does this for Keyfleet's worldline legend.
+- `Regent.Discussion` sizes its own links for touch: the links above the title, which
+  are a link row, and a post's time. A post's line keeps its height. Delete any site
+  rule that did either.
+
 Supporting figure/band/panel surface and ink roles expose the other three palette
 constants per brand; use their paired utility classes coherently, not random per-card
 accents.

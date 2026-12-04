@@ -40,6 +40,14 @@
   a.rg-discussion__author:hover { text-decoration: underline; }
   .rg-discussion__when:hover { color: var(--rg-page-ink); text-decoration: underline; }
 }
+/* A finger's 44 px on a touch screen. The links above the title are a link row
+   (`rg-link-row`, in primitives.css). A post's time shares its line with the author,
+   so its press reaches past the line, over the edge of the words below, and the line
+   stays 1.5rem tall. A time that wrapped under the author sits a press below. */
+@media (hover: none), (pointer: coarse) {
+  .rg-discussion__post-head { row-gap: 1.125rem; }
+  .rg-discussion__when { position: relative; display: inline-flex; align-items: center; min-block-size: max(2.75rem, 44px); margin-block: -0.625rem; }
+}
 .rg-discussion__body { margin: .5rem 0 0; }
 .rg-discussion__body > :first-child { margin-block-start: 0; }
 .rg-discussion__body > :last-child { margin-block-end: 0; }

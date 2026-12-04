@@ -1673,3 +1673,31 @@ design system. using vgpu.sh".
   the rules live here so every site has them. `STYLE.md`, `MOBILE.md` and `CONSUMERS.md`
   describe the contract, and `CONSUMERS.md` lists what a site deletes when it takes this
   version.
+
+## 2026-12-04 — An address row wraps; rows of small links take a touch size
+
+- `.rg-address` takes `flex-wrap: wrap`: where the words and the icons do not fit side
+  by side, the icons drop under the words. The row's smallest width is its words alone,
+  so an address in a heading or a narrow list no longer pushes a page wider than the
+  screen with text enlarged. A row that fits is unchanged. `.rg-address--compact`, the
+  points board row and a row inside a table cell (`td`, `th`) keep `flex-wrap: nowrap`:
+  a table squeezes a column down to the least its cells can take, so a wrapping row
+  dropped its icons in any table a pixel short of room, on a desktop too. On a touch
+  screen the dropped icons sit `1rem` below the words, so the two presses stay apart.
+- New class `rg-link-row`, for a row of small links: under
+  `(hover: none), (pointer: coarse)` every link in it, and in `.rg-utility__links`,
+  takes a press 44px tall around its words. The link, its line and its row keep their
+  size: the press is an `::after` box that reaches past them, so a linked chip stays a
+  chip and the words beside a link stay level with it. A wrapped row's lines sit a
+  press apart (`row-gap: max(.5rem, calc(44px - 1.125rem))`), so one link's press
+  never covers the link under it. Nothing changes with a mouse.
+- `Regent.Discussion` on a touch screen: the row of links above a thread's title
+  carries `rg-link-row`. `.rg-discussion__when` takes a 44px press inside `-0.625rem`
+  block margins, so a post's line stays `1.5rem` tall; it is `position: relative`, so
+  the press reaches over the edge of the words below. `.rg-discussion__post-head`
+  takes `row-gap: 1.125rem`, so a time that wrapped under the author's address clears
+  it.
+- regents.sh's 3 December polish pass measured both: six Patchbay agent profiles ran
+  116 to 132px wider than a 390px screen at double text size from the address in their
+  heading, and eight kinds of small link were 18 to 24px tall on a touch screen.
+  `STYLE.md`, `MOBILE.md` and `CONSUMERS.md` describe the contract.

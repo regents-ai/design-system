@@ -353,7 +353,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.rg-points-board__name .rg-address { flex: 0 1 auto; min-inline-size: 0; }
+.rg-points-board__name .rg-address { flex: 0 1 auto; flex-wrap: nowrap; min-inline-size: 0; }
 .rg-points-board__name .rg-address .rg-address__label { flex: 0 1 auto; }
 
 .rg-points-board__tag {
