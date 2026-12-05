@@ -1,5 +1,5 @@
 defmodule Regent.Utility do
-  @moduledoc "Quiet, readable pages for account tasks and recovery messages."
+  @moduledoc "Quiet, readable pages for account tasks and recovery messages. Put `class=\"rg-utility-page\"` on `<body>` when rendering `page/1` as a standalone page."
   use Phoenix.Component
 
   attr(:title, :string, required: true)

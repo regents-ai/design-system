@@ -28,7 +28,7 @@
   margin-inline: auto;
   padding: clamp(3rem, 10vh, 7rem) 1.5rem;
 }
-body:has(> .rg-utility) { margin: 0; min-block-size: 100svh; background: var(--utility-bg); }
+body.rg-utility-page { margin: 0; min-block-size: 100svh; background: var(--utility-bg); }
 .rg-utility h1 { margin: 0 0 1rem; font-family: var(--font-family-title); font-size: clamp(1.5rem, 4vw, 1.75rem); letter-spacing: -.025em; line-height: 1.25; }
 .rg-utility h2, .rg-utility h3 { font-family: var(--font-family-title); line-height: 1.35; }
 .rg-utility__body > :first-child { margin-top: 0; }

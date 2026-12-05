@@ -71,7 +71,7 @@ for theme <- ["light", "dark"], screen <- [:connection, :account, :error] do
   <title>#{screen} · #{theme} · Local preview</title>
   <link rel="stylesheet" href="/css/design_system_tokens.css"><link rel="stylesheet" href="/css/primitives.css">
   <style>body{margin:0;background:var(--utility-bg)}.preview-account{max-width:42rem;margin:auto;padding:3rem 1.5rem;box-sizing:border-box}.preview-description{color:var(--color-fg-muted);margin:0 0 2rem}.rg-field{margin:1.25rem 0 .5rem}.preview-note{font-size:.875rem;color:var(--color-fg-muted)}</style>
-  </head><body>#{body}</body></html>
+  </head><body class="rg-utility-page">#{body}</body></html>
   """
 
   File.write!(Path.join(out, "#{screen}-#{theme}.html"), html)

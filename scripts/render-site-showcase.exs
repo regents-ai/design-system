@@ -98,7 +98,7 @@ for {file, product, home, links} <- pages do
 
   html = """
   <!doctype html>
-  <html lang="en" data-brand="#{product.brand}" data-product="#{product.id}" data-home="#{home}">
+  <html lang="en" class="rg-bar-page" data-brand="#{product.brand}" data-product="#{product.id}" data-home="#{home}">
   <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>#{product.name} · Regents</title>
   <link rel="stylesheet" href="/css/design_system_tokens.css">

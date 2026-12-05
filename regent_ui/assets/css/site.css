@@ -5,7 +5,7 @@
    see-through fill or gradient. 4rem tall, 3.5rem at 48rem and below, its border and
    the product's 2px line inside that height. */
 :root { --rg-bar-height: 4rem; }
-html:has(.rg-bar) { scroll-padding-block-start: calc(var(--rg-bar-height) + var(--space-2)); }
+html.rg-bar-page { scroll-padding-block-start: calc(var(--rg-bar-height) + var(--space-2)); }
 
 .rg-bar {
   position: sticky;

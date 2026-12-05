@@ -1701,3 +1701,15 @@ design system. using vgpu.sh".
   116 to 132px wider than a 390px screen at double text size from the address in their
   heading, and eight kinds of small link were 18 to 24px tall on a touch screen.
   `STYLE.md`, `MOBILE.md` and `CONSUMERS.md` describe the contract.
+
+## 2026-12-05 — Replace root and body `:has()` rules with page classes
+
+- `regent_ui/assets/css/utility.css` replaces `body:has(> .rg-utility)` with
+  `body.rg-utility-page` (same specificity). Standalone pages rendering
+  `Regent.Utility.page` put `class="rg-utility-page"` on `<body>`.
+- `regent_ui/assets/css/site.css` replaces `html:has(.rg-bar)` with `html.rg-bar-page`
+  (same specificity). Pages rendering `Regent.Site.bar` put `class="rg-bar-page"` on
+  `<html>`.
+- Removes the last root/body `:has()` selectors shipped in `primitives.css` so animated
+  inline-style writes on consumer pages do not trigger whole-page style recalculation.
+  `CONSUMERS.md`, `Regent.Utility` and both preview scripts reflect the classes.

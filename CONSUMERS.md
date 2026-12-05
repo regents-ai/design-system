@@ -481,7 +481,8 @@ branch:
 1. Move the pin to the design-system commit that carries it.
 2. Write three attributes on `<html>` in the root layout, all from the page's product id,
    one of the ids in `Regent.Site.products/0`: `data-product={product}`,
-   `data-brand={Regent.Site.brand(product)}` and `data-home`. `data-home` is the home
+   `data-brand={Regent.Site.brand(product)}` and `data-home`, plus `class="rg-bar-page"`
+   so anchor scrolling clears the sticky bar without a root `:has()` selector. `data-home` is the home
    colour, `ink`, `tangerine` or `blue`, and the layout always writes it: there is no
    default set, and without it Regents has no colours. Which set visitors get is Sean's
    later pick; until then the one-site branch may carry a preview control that flips
@@ -642,7 +643,8 @@ The consumers are `repos/regents/platform`, `repos/autolaunch/platform`,
 
 ### Utility pages
 
-Use `Regent.Utility.page` for standalone errors and recovery messages. Use `rg-utility`
+Use `Regent.Utility.page` for standalone errors and recovery messages, with `class="rg-utility-page"`
+on `<body>` so the page fills the screen on the utility ground without a `body:has()` rule. Use `rg-utility`
 on account/settings content; `Regent.Account` sections and dialogs share the same
 typography (Geist Sans, with Geist Serif headings) and neutral palette.
 Shared OAuth consent markup must adopt the utility classes alongside this package;
