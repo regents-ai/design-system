@@ -46,6 +46,24 @@ files() {
   rg_or_none --files "${exclude[@]}" "$@" "$dir"
 }
 
+# Every colour outside design_system_tokens.css comes from a canonical CSS token
+# (zero hardcoded hex literals in component or product stylesheets).
+files assets -g '*.css' -g '!*design_system_tokens.css' | while IFS= read -r file; do
+  perl -0777 -ne '
+    my @lines = split /\n/, $_, -1;
+    s{/\*.*?\*/}{ (my $c = $&) =~ s/[^\n]/ /g; $c }gse;
+    my %seen;
+    while (/#[0-9a-fA-F]{3,8}\b/g) {
+      my $line = 1 + (substr($_, 0, $-[0]) =~ tr/\n//);
+      next if $seen{$line}++;
+      my $orig = $lines[$line - 1] // "";
+      next if $orig =~ /style-check:\s*allow color\s+—\s+\w/;
+      (my $shown = $orig) =~ s/^\s+//;
+      print "$ARGV:$line:$shown\n";
+    }
+  ' "$file"
+done | emit color
+
 # Shadows come from the shadow scale or a layer's token. An approved exception carries
 # its marker on its own line.
 search assets -g '*.css' 'box-shadow:' |

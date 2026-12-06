@@ -22,8 +22,8 @@
   --rg-cells-line: var(--type-label-line);
   --rg-cells-dim: var(--hairline);
   /* Columns and rows of cells; a cell is kept where both meet. */
-  --rg-cells-across: repeating-linear-gradient(to right in oklch, #000 0 var(--rg-cells-cell), transparent var(--rg-cells-cell) var(--rg-cells-pitch));
-  --rg-cells-down: repeating-linear-gradient(to bottom in oklch, #000 0 var(--rg-cells-cell), transparent var(--rg-cells-cell) var(--rg-cells-pitch));
+  --rg-cells-across: repeating-linear-gradient(to right in oklch, var(--rg-mask-opaque) 0 var(--rg-cells-cell), transparent var(--rg-cells-cell) var(--rg-cells-pitch));
+  --rg-cells-down: repeating-linear-gradient(to bottom in oklch, var(--rg-mask-opaque) 0 var(--rg-cells-cell), transparent var(--rg-cells-cell) var(--rg-cells-pitch));
   display: grid;
   gap: var(--space-2);
   min-inline-size: 0;
@@ -109,10 +109,10 @@
 .rg-cells__mark--cell {
   background: var(--rg-cells-color);
   mask:
-    linear-gradient(in oklch, #000 0 0) top / 100% 1px no-repeat,
-    linear-gradient(in oklch, #000 0 0) bottom / 100% 1px no-repeat,
-    linear-gradient(in oklch, #000 0 0) left / 1px 100% no-repeat,
-    linear-gradient(in oklch, #000 0 0) right / 1px 100% no-repeat,
+    linear-gradient(in oklch, var(--rg-mask-opaque) 0 0) top / 100% 1px no-repeat,
+    linear-gradient(in oklch, var(--rg-mask-opaque) 0 0) bottom / 100% 1px no-repeat,
+    linear-gradient(in oklch, var(--rg-mask-opaque) 0 0) left / 1px 100% no-repeat,
+    linear-gradient(in oklch, var(--rg-mask-opaque) 0 0) right / 1px 100% no-repeat,
     var(--rg-cells-across),
     var(--rg-cells-down);
   mask-composite: add, add, add, add, intersect;

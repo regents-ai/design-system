@@ -48,7 +48,7 @@
   touch-action: manipulation;
   /* Its own stacking root: the paint stays behind the label. */
   &::before {
-    content: ""; position: absolute; inset: -1px; z-index: -1; pointer-events: none;
+    content: ""; position: absolute; inset: -1px; z-index: var(--rg-layer-under); pointer-events: none;
     border-radius: inherit;
     transform: scale(var(--rg-press-scale, 1));
     transition: background-color 150ms var(--ease-out), transform 120ms var(--ease-out);
@@ -694,10 +694,10 @@
 @property --rg-tabs-fade-end { syntax: "<length>"; inherits: false; initial-value: 0px; }
 @supports (animation-timeline: scroll()) {
   .rg-tabs {
-    mask-image: linear-gradient(to right in oklch, transparent, #000 var(--rg-tabs-fade-start), #000 calc(100% - var(--rg-tabs-fade-end)), transparent);
+    mask-image: linear-gradient(to right in oklch, transparent, var(--rg-mask-opaque) var(--rg-tabs-fade-start), var(--rg-mask-opaque) calc(100% - var(--rg-tabs-fade-end)), transparent);
     animation: rg-tabs-fade linear both; animation-timeline: scroll(self inline);
   }
-  .rg-tabs:dir(rtl) { mask-image: linear-gradient(to left in oklch, transparent, #000 var(--rg-tabs-fade-start), #000 calc(100% - var(--rg-tabs-fade-end)), transparent); }
+  .rg-tabs:dir(rtl) { mask-image: linear-gradient(to left in oklch, transparent, var(--rg-mask-opaque) var(--rg-tabs-fade-start), var(--rg-mask-opaque) calc(100% - var(--rg-tabs-fade-end)), transparent); }
 }
 @keyframes rg-tabs-fade {
   from { --rg-tabs-fade-start: 0px; --rg-tabs-fade-end: 16px; }

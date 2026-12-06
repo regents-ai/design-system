@@ -39,7 +39,7 @@
   .rg-blog__timeline::before {
     content: ""; position: absolute; inset-block: 0 -96px; inset-inline-start: calc(-1 * var(--rg-blog-rail) - 2px); inline-size: 4px; pointer-events: none;
     background: linear-gradient(to bottom in oklch, transparent 1px, var(--rg-page-rule) 1px 2px, transparent 2px) 0 0 / 4px 4px repeat-y;
-    mask-image: linear-gradient(to bottom in oklch, #000 calc(100% - 160px), transparent);
+    mask-image: linear-gradient(to bottom in oklch, var(--rg-mask-opaque) calc(100% - 160px), transparent);
   }
   .rg-blog__entry { position: relative; }
   .rg-blog__entry::before { content: ""; position: absolute; inset-block-start: 13px; inset-inline-start: calc(-1 * var(--rg-blog-rail) - 2px); inline-size: 4px; block-size: 1px; background: var(--color-chart-line); }

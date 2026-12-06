@@ -54,6 +54,11 @@
    * utility, not a fifth color. */
   --palette-tangerine-tango: #FF5B19;
   --palette-charcoal: #161616;
+  --palette-black: #000000;
+  --palette-white: #FFFFFF;
+  --rg-mask-opaque: #000000;
+  --rg-mask-clear: transparent;
+  --rg-holo-graphite: #101216;
   --utility-bg: #141516;
   --utility-surface: #1C1D1F;
   --utility-ink: #F2F2F0;
@@ -124,9 +129,16 @@
   --shadow-md: 0 6px 16px -4px light-dark(oklch(0% 0 0 / .12), oklch(0% 0 0 / .34)), 0 2px 4px light-dark(oklch(0% 0 0 / .06), oklch(0% 0 0 / .18));
   --shadow-lg: 0 24px 48px -12px light-dark(oklch(0% 0 0 / .22), oklch(0% 0 0 / .6)), 0 8px 16px -4px light-dark(oklch(0% 0 0 / .08), oklch(0% 0 0 / .24));
 
+  --rg-layer-under: -1;
+  --rg-layer-base: 0;
   --rg-layer-card: 1;
+  --rg-layer-lift: 2;
+  --rg-layer-front: 3;
+  --rg-layer-top: 4;
+  --rg-layer-overlay: 5;
   --rg-layer-shade: 10;
   --rg-layer-panel: 20;
+  --rg-layer-below-header: calc(var(--rg-layer-header) - 1);
   --rg-layer-header: 30;
   --rg-layer-tip: 50;
   --rg-layer-skip: 60;
@@ -904,4 +916,274 @@ samp {
   --color-focus: light-dark(#794ABA, #A97BF0);
   --color-button: light-dark(#794ABA, #A97BF0);
   --color-fg-on-button: light-dark(#FFFFFF, #161616);
+}
+
+/* Registered custom color properties for the Lab Blocks WebGPU/SVG tunnel hero,
+ * keeping initial-values inside the canonical token stylesheet. */
+@property --lab-blocks-near { syntax: "<color>"; inherits: true; initial-value: #0b0b0b; }
+@property --lab-blocks-far { syntax: "<color>"; inherits: true; initial-value: #0b0b0b; }
+@property --lab-blocks-seam { syntax: "<color>"; inherits: true; initial-value: #0b0b0b; }
+@property --lab-blocks-crown-top { syntax: "<color>"; inherits: true; initial-value: #3966ff; }
+@property --lab-blocks-crown-foot { syntax: "<color>"; inherits: true; initial-value: #1e42dc; }
+@property --lab-blocks-beam-tone { syntax: "<color>"; inherits: true; initial-value: #0b0b0b; }
+@property --lab-blocks-lit-tone { syntax: "<color>"; inherits: true; initial-value: #ffffff; }
+
+/* Canonical extended palette primitives and named product-surface token scales.
+ * Every consumer stylesheet composes exclusively from tokens declared in this file
+ * so zero raw hex colors live outside design_system_tokens.css. */
+:root {
+  /* Platform neutral & paper primitives */
+  --palette-obsidian: #0B0B0B;
+  --palette-obsidian-deep: #08080A;
+  --palette-obsidian-card: #0B0B0C;
+  --palette-obsidian-surface: #141414;
+  --palette-obsidian-elevated: #0E0E0E;
+  --palette-obsidian-border: #2A2A2A;
+  --palette-obsidian-rule: #34342F;
+  --palette-obsidian-stage: #020307;
+  --palette-paper: #F6F4EA;
+  --palette-paper-border: #DAD8C7;
+  --palette-paper-ink-bright: #F4F2EA;
+  --palette-paper-warm: #F5F4EF;
+  --palette-ash-muted-dark: #C4C4CC;
+  --palette-porcelain: #F6F7FA;
+  --palette-stock-logo-ink: #111111;
+
+  /* Product & brand swatches */
+  --palette-signal-blue: #3361FF;
+  --palette-signal-blue-light: #3966FF;
+  --palette-signal-blue-deep: #1E42DC;
+  --palette-cobalt: #294EC3;
+  --palette-cobalt-dark: #9BB4FF;
+  --palette-cobalt-ink: #142247;
+  --palette-tangerine-ink: #A33208;
+  --palette-tangerine-ink-warm: #A8380A;
+  --palette-tangerine-deep: #B33902;
+  --palette-tangerine-warm: #E24900;
+  --palette-tangerine-peach: #FFB188;
+  --palette-tangerine-peach-ink: #965129;
+  --palette-cloak-violet: #A97BF0;
+  --palette-cloak-violet-ink: #794ABA;
+  --palette-docs-regents-dark: #4C74FF;
+  --palette-docs-regents-light: #2850D8;
+
+  /* Techtree Canopy primitives */
+  --palette-canopy-bg: #0D1611;
+  --palette-canopy-surface: #142019;
+  --palette-canopy-surface-alt: #0F1A14;
+  --palette-canopy-surface-deep: #10201A;
+  --palette-canopy-border: #2A3B30;
+  --palette-canopy-fg: #E4EEE6;
+  --palette-canopy-muted: #9DB0A2;
+  --palette-canopy-ink: #0F1B14;
+  --palette-canopy-lime: #C8F25C;
+  --palette-canopy-emerald: #2FA866;
+  --palette-canopy-forest: #1E6B45;
+  --palette-canopy-paper: #F4F5F2;
+  --palette-canopy-light-bg: #F3F5EF;
+  --palette-canopy-success: #7ED8A9;
+  --palette-canopy-error: #FF9B8F;
+  --palette-canopy-warning: #F5C16C;
+
+  /* Launch chain, asset coin, ticker, and card accent primitives */
+  --palette-chain-base: #0052FF;
+  --palette-chain-base-bright: #2970FF;
+  --palette-chain-robinhood: #00C805;
+  --palette-chain-robinhood-bright: #00E606;
+  --palette-coin-default: #4D5275;
+  --palette-coin-usdc: #245DAC;
+  --palette-coin-usdg: #14664C;
+  --palette-coin-cbbtc: #924900;
+  --palette-ticker-buy: #FF8A00;
+  --palette-ticker-buy-ink: #1A1208;
+  --palette-ticker-sell: #1F5BFF;
+  --palette-stake-light: #2FD67B;
+  --palette-stake-core: #EFFFF5;
+  --palette-code-card-bg: #0A0C11;
+  --palette-code-card-accent: #2FF07A;
+  --palette-share-dialog-bg: #111110;
+  --palette-cell-seam: #4FD3EC;
+  --palette-cell-rise: #60A5FA;
+  --palette-agent-done-light: #1E9E56;
+  --palette-agent-done-dark: #4ADE80;
+  --palette-patchbay-code-bg: #0C0C0C;
+  --palette-patchbay-code-fg: #E4E3D1;
+
+  /* Post-Math (Lattice Teal) surface tokens */
+  --rg-post-math-light: #0B6B73;
+  --rg-post-math-dark: #52E5D8;
+  --rg-post-math-surface-light: #E3F4F3;
+  --rg-post-math-surface-dark: #0F2729;
+  --rg-post-math-border-light: #8BC7C3;
+  --rg-post-math-border-dark: #2A706C;
+  --rg-post-math-muted-light: #3E6E72;
+  --rg-post-math-muted-dark: #87CBC5;
+  --rg-post-math-dark-surface: #0C1E20;
+  --rg-post-math-dark-border: #256864;
+  --rg-post-math-frame-bright: #E6F8F6;
+  --rg-post-math-quiet-ink: #9DDCD6;
+
+  /* Lab Blocks 3D tunnel palette */
+  --rg-lab-far-light: #D3D8E9;
+  --rg-lab-far-dark: #182654;
+  --rg-lab-seam-light: #CBD0E1;
+  --rg-lab-seam-dark: #34488A;
+  --rg-lab-crown-top-light: #7F98FF;
+  --rg-lab-crown-foot-light: #3A5EF0;
+  --rg-lab-beam-light: #A19F94;
+  --rg-lab-beam-dark: #5A6D9C;
+
+  /* Patchbay Terminal surface palette */
+  --rg-pbt-bg-dark: #070709;
+  --rg-pbt-panel-dark: #0C0C0F;
+  --rg-pbt-panel-alt-dark: #121216;
+  --rg-pbt-panel-hover-dark: #17171D;
+  --rg-pbt-border-dark: #1E1E25;
+  --rg-pbt-border-strong-dark: #32323D;
+  --rg-pbt-fg-dark: #F4F4F6;
+  --rg-pbt-muted-dark: #8B8B98;
+  --rg-pbt-subtle-dark: #5C5C68;
+  --rg-pbt-amber: #F59E0B;
+  --rg-pbt-slate-bar-dark: #64748B;
+  --rg-pbt-mpp: #38BDF8;
+  --rg-pbt-critical: #EF4444;
+  --rg-pbt-good: #22C55E;
+  --rg-pbt-good-ink: #07130B;
+  --rg-pbt-bg-light: #F8F9FB;
+  --rg-pbt-panel-light: #FFFFFF;
+  --rg-pbt-panel-alt-light: #F3F4F6;
+  --rg-pbt-panel-hover-light: #EBEDF0;
+  --rg-pbt-border-light: #E2E4E9;
+  --rg-pbt-border-strong-light: #C8CDD6;
+  --rg-pbt-fg-light: #111318;
+  --rg-pbt-muted-light: #5A6170;
+  --rg-pbt-subtle-light: #7C8494;
+  --rg-pbt-slate-bar-light: #94A3B8;
+
+  /* Paper Pro Daily starfield map palette */
+  --rg-map-teams: #FCA97A;
+  --rg-map-harness: #AED6FE;
+  --rg-map-learning: #BDA8FF;
+  --rg-map-science: #82EAD2;
+  --rg-map-memory: #EF9BC0;
+  --rg-map-systems: #92C1F2;
+  --rg-map-security: #F4D789;
+  --rg-map-markets: #A6DA89;
+  --rg-map-sky-mid: #17283E;
+  --rg-map-sky-deep: #080F1E;
+  --rg-map-ink: #E7F0FC;
+  --rg-map-ring: #93B1D2;
+  --rg-map-edge-fallback: #98B2D4;
+  --rg-map-related: #CBECFF;
+  --rg-map-related-glow: #76C9FFCC;
+  --rg-map-match: #E1F4FF;
+  --rg-map-help-border: #9DB9DD40;
+  --rg-map-help-bg: #0B1425DD;
+  --rg-map-controls-border: #9DB9DD70;
+  --rg-map-controls-bg: #0B1425EE;
+  --rg-map-controls-hover: #A2C9F52B;
+  --rg-map-tip-border: #9DB9DD80;
+  --rg-map-tip-bg: #0D1729;
+  --rg-map-tip-muted: #ABC1DC;
+  --rg-map-danger-fallback: #A92B24;
+  --rg-map-card-border: #222B43;
+  --rg-map-badge-bg: #F6D880;
+  --rg-map-badge-ink: #22202B;
+
+  /* Marketing hero & journey surface palettes */
+  --rg-pb-hero-ground-dark: #080C18;
+  --rg-pb-hero-depth-dark: #132140;
+  --rg-pb-hero-accent-dark: #7AA2FF;
+  --rg-pb-hero-sheen-dark: #D6EEFF;
+  --rg-pb-hero-ground-light: #F1F4FB;
+  --rg-pb-hero-depth-light: #DDE6F8;
+  --rg-pb-hero-accent-light: #2448B8;
+  --rg-pb-cover-bg: #090D12;
+  --rg-pb-cover-fg: #F7F4EA;
+  --rg-pb-cover-wordmark: #ACDAD0;
+  --rg-pb-cover-lead: #D0D3D3;
+  --rg-pb-cover-launch-bg: #F3EFDB;
+  --rg-pb-cover-launch-ink: #131713;
+  --rg-pb-cover-explore-accent: #F4C87C;
+  --rg-pb-signal-mid: #181F25;
+  --rg-pb-signal-deep: #0C1117;
+  --rg-pb-signal-dots: #8DAAB359;
+  --rg-pbj-x402-warm: #6A3F00;
+  --rg-pbj-screen-dark: #0C1222;
+  --rg-pbj-panel-light: #F3F5FA;
+  --rg-pbj-panel-dark: #161E31;
+  --rg-pbj-ink-light: #192239;
+  --rg-pbj-ink-dark: #EEF2FF;
+  --rg-pbj-muted-light: #536078;
+  --rg-pbj-muted-dark: #ABB8D1;
+  --rg-ttj-ground-light: #EEF3EC;
+  --rg-ttj-ground-dark: #0E1912;
+  --rg-ttj-panel-light: #E1E9DF;
+  --rg-ttj-panel-dark: #15241A;
+  --rg-ttj-muted-light: #4D5E53;
+  --rg-ttj-muted-dark: #8FA396;
+  --rg-ttj-accent-light: #3F7D0B;
+  --rg-ttj-good-light: #1E7A45;
+  --rg-ttj-bad-light: #B4462B;
+  --rg-ttj-bad-dark: #F08A6C;
+  --rg-ttj-warn-light: #8A5D06;
+  --rg-ttj-warn-dark: #F2C14E;
+
+  /* Regents Cloak desktop showcase palette */
+  --rg-cloak-fg-dark: #FFFFFF;
+  --rg-cloak-muted-dark: #B8B8C0;
+  --rg-cloak-fg-light: #09090B;
+  --rg-cloak-muted-light: #52525B;
+  --rg-cloak-panel-a: #1D3156;
+  --rg-cloak-panel-b: #131F38;
+  --rg-cloak-panel-muted: #B9C3D6;
+  --rg-cloak-stage-dark-a: #22385C;
+  --rg-cloak-stage-dark-b: #1E3752;
+  --rg-cloak-stage-dark-c: #152238;
+  --rg-cloak-stage-dark-d: #172A42;
+  --rg-cloak-stage-dark-e: #1A3049;
+  --rg-cloak-stage-fg-dark: #F8FAFC;
+  --rg-cloak-stage-light-a: #DCECFB;
+  --rg-cloak-stage-light-b: #E8F2FC;
+  --rg-cloak-stage-light-c: #C4DDF6;
+  --rg-cloak-stage-light-d: #D4E6F9;
+  --rg-cloak-stage-light-e: #DFECF9;
+  --rg-cloak-stage-fg-light: #0F172A;
+  --rg-cloak-popover-fg-dark: #F4F4F5;
+  --rg-cloak-popover-muted-dark: #9CA3AF;
+  --rg-cloak-popover-link-dark: #60A5FA;
+  --rg-cloak-popover-muted-light: #64748B;
+  --rg-cloak-popover-link-light: #2563EB;
+  --rg-cloak-highlight-dark: #38BDF8;
+  --rg-cloak-highlight-light: #0284C7;
+  --rg-cloak-window: #1F1F20;
+  --rg-cloak-window-text: #E6E6E3;
+  --rg-cloak-window-muted: #9B9B98;
+  --rg-cloak-window-mode: #182237;
+  --rg-cloak-window-chip: #24365C;
+  --rg-cloak-bubble: #2B2B2C;
+  --rg-cloak-bubble-mine: #2F5FD0;
+  --rg-cloak-switch: #2C2C2D;
+  --rg-cloak-switch-on: #4A4A4C;
+  --rg-cloak-live-dot: #22C55E;
+  --rg-cloak-code-bg: #111113;
+  --rg-cloak-code-fg: #E7E7E9;
+  --rg-cloak-code-muted: #D4D4D8;
+  --rg-cloak-tok-orange: #F97316;
+  --rg-cloak-tok-amber: #FBBF24;
+  --rg-cloak-pill-muted: #4A4A4B;
+  --rg-cloak-pill-text: #B9C0CC;
+  --rg-cloak-chip-bg: #1B2842;
+  --rg-cloak-chip-fg: #E6EEFC;
+  --rg-cloak-subtle: #8A8A8D;
+  --rg-cloak-sky-soft: #7DD3FC;
+  --rg-cloak-red: #F87171;
+  --rg-cloak-red-soft: #FCA5A5;
+  --rg-cloak-ink-warm: #F5F5F4;
+  --rg-cloak-btn-dark: #1B1B1C;
+  --rg-cloak-cta-a: #1B2D4D;
+  --rg-cloak-cta-b: #111D33;
+  --rg-cloak-cta-c: #0C1424;
+  --rg-cloak-card-tint: #14283E;
+  --rg-cloak-verify-bg: #0D0E11;
 }

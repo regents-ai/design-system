@@ -13,8 +13,7 @@
   --rg-holo-frame: 12px;
 }
 .rg-holo {
-  --rg-holo-graphite: #101216;
-  --rg-holo-ink: var(--palette-platinum, #e5e3d2);
+  --rg-holo-ink: var(--palette-platinum);
   --rg-holo-edge: color-mix(in srgb, var(--rg-holo-ink) 30%, var(--rg-holo-graphite));
   --rg-local-fill: var(--rg-holo-graphite);
   --rg-local-ink: var(--rg-holo-ink);
@@ -29,7 +28,7 @@
   color: var(--rg-holo-ink);
   /* Its own stacking root: the still foil, wash then plain face, covers the canvas
      until the GPU draws. */
-  & .rg-holo__stage::before, & .rg-holo__stage::after { z-index: 1; }
+  & .rg-holo__stage::before, & .rg-holo__stage::after { z-index: var(--rg-layer-card); }
 }
 /* A rounded card: the stage clips the foil to its corners, and each layer inside its
    1px edge takes the corner less that edge. */
@@ -81,12 +80,12 @@
    graphite and the fixed ink; the foil is its fill once the GPU has drawn, and
    the panel's own flat fill is the picture until then. */
 .rg-panel.rg-holo-ground {
-  --rg-panel-fill: #101216;
-  --rg-panel-ink: var(--palette-platinum, #e5e3d2);
+  --rg-panel-fill: var(--rg-holo-graphite);
+  --rg-panel-ink: var(--palette-platinum);
   isolation: isolate;
   /* Inside the panel's own stacking root the foil sits over its fill and under its
      contents, hidden until the GPU draws. */
-  & .rg-holo-foil--face { z-index: -1; }
+  & .rg-holo-foil--face { z-index: var(--rg-layer-under); }
 }
 .rg-holo-foil { position: absolute; pointer-events: none; }
 .rg-holo-foil__canvas { display: block; inline-size: 100%; block-size: 100%; }

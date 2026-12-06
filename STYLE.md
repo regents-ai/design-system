@@ -848,10 +848,19 @@ it arrives.
 | Tip | Firm, `--radius-lg` corners | Raised | `--shadow-md` | Drops in |
 
 - Each layer that floats has one stacking place, and nothing states a number of its
-  own: `--rg-layer-card` 1, `--rg-layer-shade` 10, `--rg-layer-panel` 20,
-  `--rg-layer-header` 30, `--rg-layer-tip` 50 and `--rg-layer-skip` 60 (the skip
+  own: local sub-layers `--rg-layer-under` (-1), `--rg-layer-base` (0),
+  `--rg-layer-card` (1), `--rg-layer-lift` (2), `--rg-layer-front` (3),
+  `--rg-layer-top` (4), `--rg-layer-overlay` (5); page layers `--rg-layer-shade` (10),
+  `--rg-layer-panel` (20), `--rg-layer-below-header` (`calc(var(--rg-layer-header) - 1)`),
+  `--rg-layer-header` (30), `--rg-layer-tip` (50) and `--rg-layer-skip` (60, the skip
   link). A window, and a tip or menu the browser lifts above the page itself (a
   modal dialog, a popover), needs none.
+- Every color outside `design_system_tokens.css` comes from a canonical CSS custom
+  property declared in `design_system_tokens.css` (palette utilities `--palette-*`,
+  mask stops `--rg-mask-opaque`/`--rg-mask-clear`, holographic graphite
+  `--rg-holo-graphite`, semantic roles `--color-*`, and named product-surface scales).
+  `regent_ui/scripts/style-check.sh` enforces zero raw hex literals outside
+  `design_system_tokens.css`.
 - Panels and tips name their shadow: `--rg-layer-panel-shadow` is `--shadow-lg` and
   `--rg-layer-tip-shadow` is `--shadow-md`; a window takes `--shadow-lg` itself. The
   owner's Stripe and Coinbase look (30 November 2026) replaces the flat layers of
