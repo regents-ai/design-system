@@ -1,0 +1,99 @@
+{
+  "platform": "ios",
+  "sourceOfTruth": "regents-ai/ios:RegentsMobile/Sources/DesignSystem.swift",
+  "appearance": "dark-only",
+  "chapters": {
+    "lilac": {
+      "tabs": ["chat", "requests"],
+      "key": "#968EF1",
+      "keyMuted": "rgba(150, 142, 241, 0.70)",
+      "glow": "#422E8E",
+      "glowRest": "#2E2454",
+      "ramp": ["#2B234B", "#5138C7", "#6A82DF", "#6BA584", "#568320", "#6F9B41", "#BDEFE8", "#E3C976"]
+    },
+    "lime": {
+      "tabs": ["wallet"],
+      "key": "#C9F56C",
+      "keyMuted": "rgba(201, 245, 108, 0.70)",
+      "glow": "#526527",
+      "glowRest": "#303621",
+      "ramp": ["#2C4423", "#4E792A", "#856A3D", "#C34D5F", "#A85597", "#7E69F0", "#A1BCF8", "#B5E4FB"]
+    },
+    "coral": {
+      "tabs": ["agents"],
+      "key": "#EB7D81",
+      "keyMuted": "rgba(235, 125, 129, 0.70)",
+      "glow": "#8F3842",
+      "glowRest": "#382124",
+      "ramp": ["#4F262A", "#A03936", "#B76038", "#849B3D", "#3AD457", "#2EAF9B", "#4891EE", "#A9FFFA"]
+    }
+  },
+  "colors": {
+    "regentBg": "#1C1C1C",
+    "regentSurface": "#232323",
+    "regentOnAccent": "#1C1C1C",
+    "regentProse": "rgba(255, 255, 255, 0.92)",
+    "regentTextMuted": "rgba(255, 255, 255, 0.62)",
+    "regentBorder": "rgba(255, 255, 255, 0.07)",
+    "regentChrome": "#FFFFFF",
+    "regentOnChrome": "#1C1C1C",
+    "regentChromePressed": "#BEBEBE",
+    "regentScrim": "rgba(28, 28, 28, 0.65)",
+    "regentSheetDim": "rgba(0, 0, 0, 0.45)",
+    "regentTrack": "rgba(255, 255, 255, 0.15)",
+    "regentPillDone": "rgba(255, 255, 255, 0.27)",
+    "regentSuccess": "#ABFAF2",
+    "regentWarning": "#E9C572",
+    "regentError": "#E05B8E"
+  },
+  "opacity": {
+    "tintFill": 0.12,
+    "sheetDim": 0.45,
+    "balanceGlowPeak": 0.30,
+    "balanceGlowRest": 0.80,
+    "edgeFlare": 0.85
+  },
+  "typography": {
+    "archivoCapScale": 1.05,
+    "display": "Archivo-ExpandedBlack",
+    "eyebrow": "Archivo-ExpandedMedium",
+    "numeral": "Archivo-NarrowBlack",
+    "body": "Geist-Regular",
+    "medium": "Geist-Medium",
+    "semiBold": "Geist-SemiBold",
+    "mono": "GeistMono-Regular"
+  },
+  "radius": {
+    "outer": 12,
+    "card": 12,
+    "chip": 12
+  },
+  "spacing": {
+    "hairline": 1,
+    "xxxs": 2,
+    "pillInset": 3,
+    "xxs": 4,
+    "tight": 5,
+    "xs": 6,
+    "compact": 8,
+    "sm": 10,
+    "cardInset": 12,
+    "content": 14,
+    "md": 16,
+    "section": 18,
+    "stack": 20,
+    "lg": 24,
+    "bottomClearance": 28
+  },
+  "motion": {
+    "standard": { "type": "spring", "duration": 0.22, "bounce": 0.0 },
+    "momentum": { "type": "spring", "duration": 0.28, "bounce": 0.08 },
+    "snappy": { "type": "spring", "duration": 0.16, "bounce": 0.0 },
+    "enter": { "type": "spring", "duration": 0.22, "bounce": 0.0 },
+    "fade": { "type": "easeOut", "duration": 0.18 },
+    "count": { "type": "easeOut", "duration": 0.35 },
+    "reduceMotionCrossfade": { "type": "easeOut", "duration": 0.12 },
+    "staggerSeconds": 0.02,
+    "bodyDelaySeconds": 0.03
+  }
+}

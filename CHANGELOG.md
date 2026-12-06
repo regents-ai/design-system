@@ -1713,3 +1713,12 @@ design system. using vgpu.sh".
 - Removes the last root/body `:has()` selectors shipped in `primitives.css` so animated
   inline-style writes on consumer pages do not trigger whole-page style recalculation.
   `CONSUMERS.md`, `Regent.Utility` and both preview scripts reflect the classes.
+
+## 2026-12-05 — Add native iOS chapter-look design tokens (`IOS.md`, `ios_design_tokens.json`)
+
+- Added `IOS.md` and `ios_design_tokens.json` mirroring the canonical dark-only
+  chapter-look tokens in `regents-ai/ios` (`DesignSystem.swift`): ground `#1C1C1C`,
+  elevated surface `#232323`, neutral near-white prose `rgba(255, 255, 255, 0.92)`,
+  per-tab chapters (`lilac` `#968EF1`, `lime` `#C9F56C`, `coral` `#EB7D81`),
+  Archivo + Geist typography, and `RegentSpacing`, `RegentRadius`, `RegentOpacity`,
+  and `RegentMotion` scales. Web tokens in `design_system_tokens.css` remain untouched.

@@ -57,7 +57,9 @@ node scripts/generate-tokens-json.mjs
 | --- | --- |
 | `STYLE.md` | The canonical style guide: color, typography, shape, motion, artwork, logos. Read this first. |
 | `CHANGELOG.md` | What changed and when, newest at the end. Every change adds its entry. |
-| `design_system_tokens.css` | Source of truth for every design token. |
+| `design_system_tokens.css` | Source of truth for every web design token. |
+| `IOS.md` | Native iOS chapter-look design contract (`RegentsMobile`). |
+| `ios_design_tokens.json` | Machine-readable mirror of `RegentsMobile/Sources/DesignSystem.swift` tokens. |
 | `design_system_tokens.json` | Generated mirror of the token CSS, for tools that cannot parse CSS. |
 | `regent_ui/` | The Phoenix component library: primitives, page structure, blog, profile, theme toggle, holographic card and agent metadata, with their CSS, fonts and small browser modules. `STYLE.md` lists every component and which apps use it. |
 | `logos/` | Vector marks for Regents Labs (crown), Autolaunch (chart), and Techtree (tree), in voxel and flat styles, dark and light. |
