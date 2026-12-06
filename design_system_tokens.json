@@ -360,7 +360,17 @@
       "--rg-cloak-cta-b": "#111D33",
       "--rg-cloak-cta-c": "#0C1424",
       "--rg-cloak-card-tint": "#14283E",
-      "--rg-cloak-verify-bg": "#0D0E11"
+      "--rg-cloak-verify-bg": "#0D0E11",
+      "--rg-cloak-popover-scrim": "#0F1116",
+      "--rg-cloak-stage-slate": "#E2E8F0",
+      "--rg-cloak-glass-panel": "#1C212B",
+      "--rg-cloak-focus-blue": "#388BFD",
+      "--rg-cloak-sky-glow": "#7DB4FF",
+      "--rg-cloak-shadow-deep": "#080C14",
+      "--rg-overlay-midnight": "#07080C",
+      "--rg-overlay-abyss": "#040508",
+      "--rg-keycard-surface-top": "#23252A",
+      "--rg-keycard-surface-bottom": "#1B1C21"
     },
     ":root[data-brand=\"platform\"]": {
       "--color-chosen": "var(--color-fg)",
