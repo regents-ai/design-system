@@ -1722,3 +1722,10 @@ design system. using vgpu.sh".
   per-tab chapters (`lilac` `#968EF1`, `lime` `#C9F56C`, `coral` `#EB7D81`),
   Archivo + Geist typography, and `RegentSpacing`, `RegentRadius`, `RegentOpacity`,
   and `RegentMotion` scales. Web tokens in `design_system_tokens.css` remain untouched.
+
+## 2026-12-06 — Add Antigravity agent mark (`antigravity.png`)
+
+- `Regent.Account.agent_mark` knows the `antigravity` harness, drawing the official
+  full-color Antigravity gradient mark (`regent_ui/priv/static/images/agents/antigravity.png`,
+  128×128 RGBA PNG matching `claude-code.png`, `codex.png`, and `gemini-cli.png`) on the
+  shared white `.rg-account__mark` tile in both light and dark themes.

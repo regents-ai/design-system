@@ -918,7 +918,12 @@ defmodule Regent.StructureShowcase do
   end
 
   defp sample_harnesses do
-    for {value, label} <- [{"muse", "Muse"}, {"codex", "Codex"}, {"other", "Something else"}],
+    for {value, label} <- [
+          {"antigravity", "Antigravity"},
+          {"muse", "Muse"},
+          {"codex", "Codex"},
+          {"other", "Something else"}
+        ],
         do: %{value: value, label: label}
   end
 

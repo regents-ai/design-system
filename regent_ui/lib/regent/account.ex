@@ -34,6 +34,7 @@ defmodule Regent.Account do
     "chatgpt" => "chatgpt.svg",
     "cursor" => "cursor.png",
     "gemini_cli" => "gemini-cli.png",
+    "antigravity" => "antigravity.png",
     "dots" => "dots.png",
     "other" => "other.svg"
   }
