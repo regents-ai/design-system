@@ -12,9 +12,12 @@ Repository ownership is documented below and in the local `repo.yaml`. Follow th
 <!-- END REPO CONTRACT -->
 # Regent Design System Agent Guide
 
-This repo owns the shared Regent visual language: tokens, fonts, palettes, logos and the
-`regent_ui` Phoenix component package consumed by the Regents, Autolaunch, Patchbay, Techtree,
-Ash Template and Keyfleet platforms and the `elixir-utils/erc8004` components.
+This repo owns the shared Regent visual language: tokens, fonts, palettes, logos, the native
+iOS chapter-look contract (`IOS.md`, `ios_design_tokens.json` for [Regents Mobile iOS](https://regents.sh/ios)),
+and the `regent_ui` Phoenix component package consumed by the unified [`regents-ai/regents`](https://github.com/regents-ai/regents)
+monorepo (`regents.sh` — anchored by flagship **[Regents Cloak](https://regents.sh/cloak)** and
+**[Techtree](https://regents.sh/techtree)** alongside Keyfleet, Autolaunch, and Patchbay) and
+standalone [`ash-template`](https://github.com/regents-ai/ash-template).
 
 ## Start here
 
@@ -22,15 +25,16 @@ Ash Template and Keyfleet platforms and the `elixir-utils/erc8004` components.
 - `design_system_tokens.css` owns every palette and typography value; `node scripts/generate-tokens-json.mjs`
   regenerates the JSON mirror, the packaged CSS and the packaged fonts. Never hand-edit generated
   copies or a consumer's `assets/vendor/regent_ui/`.
-- `regent_ui/lib/regent/` owns shared presentation: `Primitives`, `Structure`, `Blog`, `Profile`,
-  `ThemeToggle`, `HolographicCard`, `AgentMetadata` and `Site` (the one site's bar and product
-  list). The Shared compositions table in
+- `regent_ui/lib/regent/` owns shared presentation: `Primitives`, `Structure`, `Account` (including
+  the Antigravity agent mark `"antigravity" => "antigravity.png"`), `Blog`, `Discussion`, `Cells`,
+  `Profile`, `ThemeToggle`, `HolographicCard`, `AgentMetadata`, `Utility`, and `Site` (the one
+  site's bar and product list). The Shared compositions table in
   `STYLE.md` lists every public component and which apps use it. `regent_ui/assets/css/` owns
   their styles and `regent_ui/assets/js/` their browser modules. A defect in a shared control is
   fixed here once, not in per-product overrides.
 - Third-party material redistributed here is recorded in `THIRD_PARTY_NOTICES.md`.
-- `CONSUMERS.md` records the current consumer contract. `BLOG.md` and `MOBILE.md` hold the blog
-  and mobile contracts.
+- `CONSUMERS.md` records the current consumer contract. `BLOG.md`, `MOBILE.md`, and `IOS.md`
+  (`ios_design_tokens.json`) hold the blog, mobile web, and native iOS contracts.
 
 ## Core rules
 
@@ -49,15 +53,23 @@ Ash Template and Keyfleet platforms and the `elixir-utils/erc8004` components.
   (windows); hairline edges stay quiet; status and chosen states sit on tints. Content,
   menus and focus rings never clip. Opaque surfaces with paired surface/ink roles; no glass,
   blur, glow, lift or idle motion.
-- Palette: preserve the eight brand/mode definitions (`platform`, `autolaunch`, `patchbay`,
-  `techtree` × `light`, `dark`). Shared CSS reads only the shared `--color-*` names. Status
-  colors report state, never identity.
-- Motion: movement is transform and opacity only: pointer-driven CTA chevron and press
-  feedback, popovers growing in from 96%, and the travel of a chosen indicator. A window's
-  opening and closing motion belongs to the template's motion script, not this library.
-  Hover and focus change fills, edges and outlines over 150ms, inside
-  `(hover: hover) and (pointer: fine)` for hover; shadows never animate and nothing loops.
-  Reduced motion and forced colors are honored.
+- Palette & 100% CSS token purity: preserve the eight brand/mode definitions (`platform`, `autolaunch`, `patchbay`,
+  `techtree` × `light`, `dark`) plus canonical scrim, dark-surface, utility, and product-surface tokens in
+  `design_system_tokens.css`. Shared CSS reads only canonical custom properties — zero raw hex or `rgb()`
+  literals outside `design_system_tokens.css`. `regent_ui/scripts/style-check.sh` enforces zero hexes here,
+  and [`regents-ai/regents`](https://github.com/regents-ai/regents) enforces `0` violations across `platform/assets/css/`
+  and `lib/regents_web/` via `scripts/check-css-tokens.mjs`. Status colors report state, never identity.
+- Layers & explicit page classes (`STYLE.md` § Layers): use the six-layer model (`Ground`, `Sheet`, `Card`,
+  `Panel`, `Window`, `Tip`) and canonical `--rg-layer-*` tokens (`--rg-layer-under`..`--rg-layer-skip`);
+  confine self-ordered artwork with `isolation: isolate`. Never add `body:has(...)` or `html:has(...)`
+  rules — use explicit page classes (`body.rg-utility-page`, `html.rg-bar-page`).
+- Motion restraint (`STYLE.md` § Motion): movement is compositor-only `transform` and `opacity` with `--ease-out`
+  (never `ease-in`): pointer-driven CTA chevron and `:active` press feedback (`--active-scale: 0.97`),
+  popovers growing in from 96%, and the travel of a chosen indicator. A window's opening and closing motion
+  belongs to the template's motion script, not this library. Hover and focus change fills, edges and outlines
+  over 150ms, inside `(hover: hover) and (pointer: fine)` for hover; shadows never animate, waiting states
+  use dashed boxes (`Regent.Primitives.waiting`) instead of shimmers, and nothing loops. Reduced motion and
+  forced colors are honored.
 - Keep examples public-safe: no private user data, billing data, wallet secrets or support details.
 - Never read `.env` files. `.env.example` is allowed.
 

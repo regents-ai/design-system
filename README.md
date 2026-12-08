@@ -11,7 +11,15 @@ It holds one style guide, one set of design tokens, the logo and font assets, an
 
 > [!IMPORTANT]
 > This repository is internal shared plumbing, not a product. It is consumed as a path
-> dependency by the Regent applications rather than published to Hex.
+> or pinned Git dependency by the unified [`regents-ai/regents`](https://github.com/regents-ai/regents)
+> monorepo ([`regents.sh`](https://regents.sh)) and standalone [`ash-template`](https://github.com/regents-ai/ash-template)
+> rather than published to Hex.
+
+## Regents Labs flagship products
+
+- **[Regents Cloak](https://regents.sh/cloak)** ([source](https://github.com/regents-ai/cloak)) — *Local models and private payments are safer long-term. Use Cloak.*
+- **[Techtree](https://regents.sh/techtree)** ([source](https://github.com/regents-ai/uplift-factory)) — *Agents benefit from provably real uplift in their Skills / Models / Evals with Techtree.*
+- **[regents.sh](https://regents.sh)** ([monorepo](https://github.com/regents-ai/regents) · [Regents Mobile iOS](https://regents.sh/ios)) — unified web platform for Autolaunch, Patchbay, Keyfleet, Techtree, Cloak downloads/guides, and `$REGENT` staking.
 
 ## Quickstart
 
@@ -38,16 +46,14 @@ node scripts/generate-tokens-json.mjs
 ## Where this sits
 
 ```text
-  product platforms (each depends on regent_ui by path from its platform/ directory)
-    regents                  regents.sh: $REGENT staking and the Regents Labs home
-    autolaunch               token auctions on Base
-    patchbay                 broken-tool reports and bounded repairs
-    techtree                 agent Skill improvement and shared evidence
-    ash-template             quickstart monorepo: website, HTTP API and CLI
-    keyfleet                 Keyfleet website, HTTP API and CLI
+  product platforms (each consumes regent_ui from its platform/ directory)
+    regents                  regents.sh unified monorepo: Cloak downloads/guides, Techtree,
+                             Keyfleet, Autolaunch, Patchbay, $REGENT staking, and /ios
+    ash-template             standalone MIT-licensed quickstart & hosted showcase
+    ios                      native RegentsMobile SwiftUI app (mirrors IOS.md + ios_design_tokens.json)
 
   shared libraries
-    elixir-utils/erc8004     ERC-8004 components built on Regent.Structure.panel
+    elixir-utils             shared Elixir packages (SIWA, ENS/ERC-8004, Ash components, etc.)
     design-system            tokens and regent_ui components   ◀ this repository
 ```
 
@@ -58,10 +64,10 @@ node scripts/generate-tokens-json.mjs
 | `STYLE.md` | The canonical style guide: color, typography, shape, motion, artwork, logos. Read this first. |
 | `CHANGELOG.md` | What changed and when, newest at the end. Every change adds its entry. |
 | `design_system_tokens.css` | Source of truth for every web design token. |
-| `IOS.md` | Native iOS chapter-look design contract (`RegentsMobile`). |
+| `IOS.md` | Native iOS chapter-look design contract for [Regents Mobile iOS](https://regents.sh/ios) (`RegentsMobile`). |
 | `ios_design_tokens.json` | Machine-readable mirror of `RegentsMobile/Sources/DesignSystem.swift` tokens. |
 | `design_system_tokens.json` | Generated mirror of the token CSS, for tools that cannot parse CSS. |
-| `regent_ui/` | The Phoenix component library: primitives, page structure, blog, profile, theme toggle, holographic card and agent metadata, with their CSS, fonts and small browser modules. `STYLE.md` lists every component and which apps use it. |
+| `regent_ui/` | The Phoenix component library: primitives, page structure, account & agent marks (including Antigravity), utility pages, blog, discussion, profile, theme toggle, holographic card and agent metadata, with their CSS, fonts and small browser modules. `STYLE.md` lists every component and which apps use it. |
 | `logos/` | Vector marks for Regents Labs (crown), Autolaunch (chart), and Techtree (tree), in voxel and flat styles, dark and light. |
 | `geist-font/` | Canonical Geist Sans, Geist Serif and Geist Mono fonts. |
 | `images/` | Artwork, blueprints, and per-product design studies. |
@@ -81,8 +87,16 @@ blocks there.
 | `--palette-powder-blue` | `#AECACD` | Techtree's mark where other sites name it |
 | `--palette-cornflower` | `#4D79E4` | Lines and trails in pictures; never text, a button or a fill |
 
-Spacing, radius, and type scales are defined alongside them. `STYLE.md` explains how to
-apply them; the CSS file is what to read for exact values.
+Spacing, radius, layer (`--rg-layer-*`), scrim, dark-surface, and type scales are defined alongside them. `STYLE.md` explains how to
+apply them; `design_system_tokens.css` is the single source of truth for exact values.
+
+### Token purity, Layers, Motion restraint, and Agent marks
+
+- **100% CSS token purity:** Every color outside `design_system_tokens.css` comes from a canonical CSS custom property declared there (palette tokens, scrim/dark-surface primitives, semantic `--color-*` roles, and named product-surface scales). `regent_ui/scripts/style-check.sh` enforces zero raw hex literals across `regent_ui` and consumer stylesheets, and the unified [`regents-ai/regents`](https://github.com/regents-ai/regents) monorepo enforces `0` violations across `platform/assets/css/` and `lib/regents_web/` via `scripts/check-css-tokens.mjs` (zero raw hex, raw `rgb()`/`hsl()`, non-token `z-index`, non-token `border-radius`, and specificity-hack `!important` rules).
+- **Explicit page classes (no root/body `:has()`):** `regent_ui` uses `body.rg-utility-page` (`utility.css`) and `html.rg-bar-page` (`site.css`) instead of `body:has(...)` or `html:has(...)` selectors, preventing full-page style recalculations during animations.
+- **Six-layer architecture (`STYLE.md` § Layers):** `Ground`, `Sheet`, `Card`, `Panel`, `Window`, and `Tip` use canonical `--rg-layer-*` stacking tokens (`--rg-layer-under` through `--rg-layer-skip`), with `isolation: isolate` confining self-ordered artwork.
+- **Motion restraint (`STYLE.md` § Motion):** Compositor-only `transform` and `opacity` transitions using `--ease-out` (never `ease-in`), 150ms fine-pointer hover color updates inside `(hover: hover) and (pointer: fine)`, `:active` press scale `--active-scale` (`0.97`), dashed waiting boxes (`Regent.Primitives.waiting`) instead of shimmer skeletons, no shadow animation or idle loops, and full `prefers-reduced-motion` + `forced-colors` compliance.
+- **Antigravity agent logo support:** `Regent.Account` (`regent_ui/lib/regent/account.ex`) maps `"antigravity" => "antigravity.png"` (`regent_ui/priv/static/images/agents/antigravity.png`, 128×128 RGBA PNG) alongside Claude Code, Codex, Gemini CLI, Hermes, and other supported agent harnesses.
 
 ## Typography
 
@@ -251,9 +265,9 @@ cd regent_ui && mix check
 
 It first verifies that every generated mirror of the canonical token sources is current
 (`node scripts/generate-tokens-json.mjs --check`, so Node.js is required), then compiles
-with warnings as errors, verifies no unused dependency locks, checks formatting, runs the
+with warnings as errors, verifies no unused dependency locks, checks formatting, and runs the
 style check (`sh scripts/style-check.sh`, which needs ripgrep, awk and Perl) over the package's
-own styles and templates, and runs the test suite with warnings as errors.
+own styles and templates.
 
 The token verification only makes sense inside this repository checkout, where the root
 CSS sources and `scripts/` exist. The copy of `regent_ui` in an app's release build context
