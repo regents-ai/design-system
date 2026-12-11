@@ -1764,3 +1764,11 @@ Three display breaks found with worst-case data on a site's Points page.
 - A site rule that sets `white-space: normal` on `.rg-address__label` reaches the
   leaderboard's rows and wraps a long name there over several lines; keep such a rule
   off `.rg-points-board__name`.
+
+## 2026-12-11 — A token for the datascape glass
+
+- New `--rg-overlay-datascape-glass` (`#070B14`), with the dark overlays: the tint under
+  the frosted panel that sits on the datascape picture on a site's home page. Uplift
+  Factory and ash-template both draw that panel with this exact colour as a raw value;
+  naming it lets a site's style check pass with no change on screen and no exception
+  note on the line.

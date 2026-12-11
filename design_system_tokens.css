@@ -1196,6 +1196,7 @@ samp {
   /* Additional dark overlay & metallic card surface primitives */
   --rg-overlay-midnight: #07080C;
   --rg-overlay-abyss: #040508;
+  --rg-overlay-datascape-glass: #070B14;
   --rg-keycard-surface-top: #23252A;
   --rg-keycard-surface-bottom: #1B1C21;
 
