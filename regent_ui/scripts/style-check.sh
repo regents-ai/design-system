@@ -47,13 +47,14 @@ files() {
 }
 
 # Every colour outside design_system_tokens.css comes from a canonical CSS token
-# (zero hardcoded hex literals in component or product stylesheets).
+# (zero hardcoded hex literals in component or product stylesheets). A colour never
+# runs on into a letter, digit, - or _, so an id such as #feed-order is not one.
 files assets -g '*.css' -g '!*design_system_tokens.css' | while IFS= read -r file; do
   perl -0777 -ne '
     my @lines = split /\n/, $_, -1;
     s{/\*.*?\*/}{ (my $c = $&) =~ s/[^\n]/ /g; $c }gse;
     my %seen;
-    while (/#[0-9a-fA-F]{3,8}\b/g) {
+    while (/#[0-9a-fA-F]{3,8}(?![\w-])/g) {
       my $line = 1 + (substr($_, 0, $-[0]) =~ tr/\n//);
       next if $seen{$line}++;
       my $orig = $lines[$line - 1] // "";

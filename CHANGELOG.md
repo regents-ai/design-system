@@ -1729,3 +1729,17 @@ design system. using vgpu.sh".
   full-color Antigravity gradient mark (`regent_ui/priv/static/images/agents/antigravity.png`,
   128×128 RGBA PNG matching `claude-code.png`, `codex.png`, and `gemini-cli.png`) on the
   shared white `.rg-account__mark` tile in both light and dark themes.
+
+## 2026-12-11 — Chainagent palette as named tokens (`--rg-chainagent-*`)
+
+- `design_system_tokens.css` gains Chainagent's palette as a named product-surface set in
+  five groups: graphite and teal swatches, status swatches (emerald, crimson, amber), the
+  scene, lab and showcase stages, the telemetry instruments, and Chain Recon's light and
+  dark pairs. Its 150 new tokens hold exactly the colours in Chainagent's
+  `assets/css/tokens/root.css` and `tokens/scenes.css` today, so Chainagent can drop its
+  last raw hex values with no visible change. The 19 of its colours that already had a
+  canonical token reuse it (for example `--palette-white`, `--palette-obsidian`,
+  `--palette-canopy-success`). The generated JSON and `regent_ui` copies follow.
+- `regent_ui/scripts/style-check.sh` no longer reads an id such as `#feed-order` as a
+  colour: a hex colour is one that no letter, digit, `-` or `_` runs on from. `#fff`,
+  `#feed00` and `#FEED` are still caught.
