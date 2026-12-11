@@ -1743,3 +1743,24 @@ design system. using vgpu.sh".
 - `regent_ui/scripts/style-check.sh` no longer reads an id such as `#feed-order` as a
   colour: a hex colour is one that no letter, digit, `-` or `_` runs on from. `#fff`,
   `#feed00` and `#FEED` are still caught.
+
+## 2026-12-11 — Points: right-to-left names, thousands separators, a cut name's title
+
+Three display breaks found with worst-case data on a site's Points page.
+
+- `Regent.Points.activity` wraps a row's actor (`by`) in `<bdi>`. An Arabic or Hebrew
+  agent name pulled the day of the month to its other side ("10 · name Jan, 17:17 UTC");
+  the line now reads name, dot, time, as it does for a Latin name.
+- `Regent.Points` writes the whole numbers it is given as numbers with thousands
+  separators: `pending` on `total` ("1,284 actions being checked") and a leaderboard
+  `rank`, in a row and in the reader's own row below the list ("1,284"). The top ranks
+  are still marked from the number itself. `rank` on `total` stays a string the site
+  formats.
+- `Regent.Points.board` passes a row's ENS name as its address row's `title`. A long
+  ENS name there already keeps to one line and ends in an ellipsis; the whole name is
+  now a hover away, as a long display name's is. `Regent.Primitives.address` and the
+  stylesheets are unchanged: two regents.sh pages already give an address row their
+  own `title`, which a title on the words would have covered.
+- A site rule that sets `white-space: normal` on `.rg-address__label` reaches the
+  leaderboard's rows and wraps a long name there over several lines; keep such a rule
+  off `.rg-points-board__name`.

@@ -472,7 +472,8 @@ around it never reaches them, and it reads left to right on every page. Where a 
 they typed for someone else, `variant="full"` shows the whole `0x` address, wrapping,
 with both icons after it, kept together so a line never breaks between them. Beside a small control in a narrow row, such as "Change" on a
 phone, `variant="compact"` holds the short form's twelve characters and the copy icon,
-without the arrow; a longer name ends in an ellipsis there.
+without the arrow; a longer name ends in an ellipsis there. Where a name may be cut,
+the page passes it as the row's `title` too, so the whole name is a hover away.
 
 ### Icons
 
@@ -732,6 +733,11 @@ includes `account.css`.
   takes `left` and `groups`; `board` takes
   `rows`, the reader's own row below the list as `you`, and a `face` slot for the
   picture; `bonus` takes `tiers` and `periods`; `activity` takes `rows` and `more`.
+  The two whole numbers the page gives as numbers, `pending` and a leaderboard `rank`
+  (a row's and `you`'s), are written with thousands separators ("1,284"), like the
+  figures the site formats beside them; `rank` on `total` is a string, so the site
+  formats that one. An activity row's actor (`by`) is set apart from the time after
+  it, so a right-to-left name never reorders the line.
 - Colour on the Points page marks three things only: the total and each action's
   points (the band pair), the reader's own row, tier and count left (the figure
   pair), and a finished action (success). A leaderboard name keeps to one line and

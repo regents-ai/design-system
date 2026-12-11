@@ -207,7 +207,7 @@ defmodule Regent.Points do
           data-you={to_string(row.you)}
           data-top={to_string(row.rank <= 3)}
         >
-          <span class="rg-points-board__rank">{row.rank}</span>
+          <span class="rg-points-board__rank">{grouped(row.rank)}</span>
           <span :if={@face != []} class="rg-points-board__face">{render_slot(@face, row)}</span>
           <span class="rg-points-board__name">
             <bdi :if={row.name} title={row.name}>{row.name}</bdi>
@@ -216,6 +216,7 @@ defmodule Regent.Points do
               id={"#{@id}-wallet-#{line}"}
               address={row.wallet}
               label={row.ens_name}
+              title={row.ens_name}
               variant="compact"
             />
             <span :if={row.you} class="rg-points-board__tag">You</span>
@@ -224,7 +225,7 @@ defmodule Regent.Points do
         </li>
       </ol>
       <p :if={@state in [:ready, :stale] and @you} class="rg-points-board__you rg-figure">
-        <span class="rg-points-board__rank">{@you.rank}</span>
+        <span class="rg-points-board__rank">{grouped(@you.rank)}</span>
         <span class="rg-points-board__name">You</span>
         <Regent.Primitives.figure class="rg-points-board__points" value={to_string(@you.points)} />
       </p>
@@ -320,7 +321,7 @@ defmodule Regent.Points do
         <li :for={row <- @rows} id={"#{@id}-#{row.id}"}>
           <span class="rg-points-activity__label">
             <span>{row.label} {if row[:note], do: render_slot(@tip, row)}</span>
-            <small>{row.by} · {row.at}</small>
+            <small><bdi>{row.by}</bdi> · {row.at}</small>
           </span>
           <span :if={row[:status]} class="rg-points-activity__status">{row.status}</span>
           <span class="rg-points-activity__points rg-figure">{row.points}</span>
@@ -352,6 +353,11 @@ defmodule Regent.Points do
   defp note(:error, _pending), do: "Could not load. Try refreshing."
   defp note(:stale, _pending), do: "Last saved figures. Refresh failed."
   defp note(_state, 1), do: "1 action being checked"
-  defp note(_state, pending) when pending > 1, do: "#{pending} actions being checked"
+  defp note(_state, pending) when pending > 1, do: "#{grouped(pending)} actions being checked"
   defp note(_state, _pending), do: nil
+
+  # A count or a place the page gives as a whole number, written like the figures the
+  # site formats beside it: 1284 as "1,284".
+  defp grouped(number),
+    do: number |> Integer.to_string() |> String.replace(~r/\B(?=(\d{3})+$)/, ",")
 end
