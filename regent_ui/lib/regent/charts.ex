@@ -1,8 +1,8 @@
 defmodule Regent.Charts do
   @moduledoc """
   Charts drawn on the server as SVG from the points the page passes: a price, a stake,
-  earnings over a period. No chart library and no script; the motion kit may follow the
-  pointer and move the line through the marks listed in `CONSUMERS.md`.
+  earnings over a period. The optional ParticleChart hook reads the same marks and
+  table as the static drawing. See `CONSUMERS.md` for installation and examples.
 
   A point is `%{at, value, figure, time}`: `at` a `DateTime`, `NaiveDateTime` or `Date`
   that places it across the chart, `value` a number that places it up the chart,
@@ -30,6 +30,10 @@ defmodule Regent.Charts do
   attr :fill, :boolean,
     default: false,
     doc: "a flat fill under the line; only with one series"
+
+  attr :trend, :boolean,
+    default: false,
+    doc: "Colour a single line by its change from the first reading."
 
   attr :class, :any, default: nil
   attr :rest, :global
@@ -59,8 +63,36 @@ defmodule Regent.Charts do
   end
 
   def line(assigns) do
-    series = validate!(assigns)
+    draw(assigns, validate!(assigns), :line)
+  end
 
+  attr :id, :string, required: true
+  attr :label, :string, required: true
+
+  attr :points, :list,
+    required: true,
+    doc: "Ordered categories, each with label, numeric value and formatted figure."
+
+  attr :signed, :boolean, default: false, doc: "Use gain and loss colours for signed changes."
+  attr :class, :any, default: nil
+  attr :rest, :global
+  slot :period
+
+  @doc "Segmented columns on a shared zero baseline. The order comes from the caller."
+  def bars(assigns) do
+    points =
+      Enum.with_index(assigns.points, fn p, i ->
+        %{at: i, time: p.label, value: p.value, figure: p.figure}
+      end)
+
+    draw(
+      assign(assigns, fill: false, trend: assigns.signed),
+      [%{name: assigns.label, points: points}],
+      :bars
+    )
+  end
+
+  defp draw(assigns, series, kind) do
     case Enum.flat_map(series, & &1.points) do
       [] ->
         ~H"""
@@ -73,10 +105,10 @@ defmodule Regent.Charts do
         """
 
       points ->
-        assigns = assign(assigns, plot(series, points))
+        assigns = assign(assigns, plot(series, points, kind, assigns.trend))
 
         ~H"""
-        <div id={@id} class={["rg-chart", @class]} data-chart {@rest}>
+        <div id={@id} class={["rg-chart", @class]} data-chart={@kind} data-trend={@direction} {@rest}>
           <.head
             id={@id}
             label={@label}
@@ -97,6 +129,16 @@ defmodule Regent.Charts do
                   y2={tick.y}
                   vector-effect="non-scaling-stroke"
                 />
+                <.columns :if={@kind == :bars} id={@id} rows={@rows} zero={@zero} signed={@trend} />
+                <line
+                  :if={@direction}
+                  class="rg-chart__opening"
+                  x1="0"
+                  x2="100"
+                  y1={@opening}
+                  y2={@opening}
+                  vector-effect="non-scaling-stroke"
+                />
                 <path :if={@fill} class="rg-chart__fill" d={@area} />
                 <path
                   :for={{line, index} <- Enum.with_index(@lines)}
@@ -106,6 +148,13 @@ defmodule Regent.Charts do
                   vector-effect="non-scaling-stroke"
                 />
               </svg>
+              <span :if={@direction} class="rg-chart__end" style={"top: #{@last_y}%"} aria-hidden="true"></span>
+              <div :if={@kind == :bars} class="rg-chart__labels" aria-hidden="true">
+                <span :for={row <- @rows} title={row.time}>{row.time}</span>
+              </div>
+              <span :if={@direction} class="rg-chart__range" aria-hidden="true">
+                <span>{hd(@rows).time}</span><span>{List.last(@rows).time}</span>
+              </span>
               <span class="rg-chart__rule" aria-hidden="true"></span>
             </div>
             <div class="rg-chart__ticks" aria-hidden="true">
@@ -122,7 +171,7 @@ defmodule Regent.Charts do
             <caption>{@label}</caption>
             <thead>
               <tr>
-                <th scope="col">Time</th>
+                <th scope="col">{if @kind == :bars, do: "Category", else: "Time"}</th>
                 <th :for={s <- @series} scope="col">{s.name}</th>
               </tr>
             </thead>
@@ -136,6 +185,86 @@ defmodule Regent.Charts do
         </div>
         """
     end
+  end
+
+  @doc "A shared horizontal cut pattern for segmented columns in a 0..100 SVG or a custom plot."
+  attr :id, :string, required: true
+  attr :step, :float, default: 3.6
+
+  def segments(assigns) do
+    ~H"""
+    <defs>
+      <pattern id={"#{@id}-stripe"} patternUnits="userSpaceOnUse" width="1" height={@step}>
+        <rect width="1" height={@step * 0.81} />
+      </pattern>
+      <mask
+        id={@id}
+        mask-type="alpha"
+        maskUnits="userSpaceOnUse"
+        x="0"
+        y="0"
+        width="100%"
+        height="100%"
+      >
+        <rect width="100%" height="100%" fill={"url(##{@id}-stripe)"} />
+      </mask>
+    </defs>
+    """
+  end
+
+  defp columns(assigns) do
+    assigns = assign(assigns, :width, 86 / length(assigns.rows))
+
+    ~H"""
+    <.segments id={"#{@id}-bands"} />
+    <defs>
+      <linearGradient
+        :for={tone <- ~w(up down plain)}
+        id={"#{@id}-#{tone}"}
+        data-tone={tone}
+        x1="0"
+        x2="0"
+        y1={if tone == "down", do: "0%", else: "100%"}
+        y2={if tone == "down", do: "100%", else: "0%"}
+      >
+        <stop offset="0%" stop-color="currentColor" stop-opacity=".34" />
+        <stop offset="100%" stop-color="currentColor" />
+      </linearGradient>
+    </defs>
+    <line
+      class="rg-chart__zero"
+      x1="0"
+      x2="100"
+      y1={@zero}
+      y2={@zero}
+      vector-effect="non-scaling-stroke"
+    />
+    <g>
+      <rect
+        :for={row <- @rows}
+        x={row.x - @width / 2}
+        y="0"
+        width={@width}
+        height="100"
+        class="rg-chart__track"
+      />
+      <%= for row <- @rows do %>
+        <% tone = if @signed, do: if(row.y > @zero, do: "down", else: "up"), else: "plain" %>
+        <rect
+          data-chart-bar
+          mask={abs(@zero - row.y) >= 3.6 && "url(##{@id}-bands)"}
+          data-tone={tone}
+          x={row.x - @width / 2}
+          y={min(row.y, @zero)}
+          width={@width}
+          height={abs(@zero - row.y)}
+          fill={"url(##{@id}-#{tone})"}
+        >
+          <title>{row.time} · {hd(row.figures)}</title>
+        </rect>
+      <% end %>
+    </g>
+    """
   end
 
   attr :id, :string, required: true
@@ -207,22 +336,55 @@ defmodule Regent.Charts do
 
   # Everything the drawing needs, in the SVG's 0..100 box: y runs down, so the
   # highest rule sits at 0.
-  defp plot([first | _] = series, points) do
+  defp plot([first | _] = series, points, kind, trend) do
     {x_min, x_max} = points |> Enum.map(& &1.at) |> Enum.min_max()
-    ticks = ticks(points |> Enum.map(& &1.value) |> Enum.min_max())
+    values = Enum.map(points, & &1.value)
+    bars? = kind == :bars
+    ticks = if bars?, do: bar_ticks(Enum.min_max([0 | values])), else: ticks(Enum.min_max(values))
     {lo, hi} = {List.first(ticks), List.last(ticks)}
-    x = fn at -> if x_max == x_min, do: 100.0, else: (at - x_min) / (x_max - x_min) * 100 end
+
+    x = fn at ->
+      cond do
+        bars? -> (at + 0.5) / (x_max + 1) * 100
+        x_max == x_min -> 100.0
+        true -> (at - x_min) / (x_max - x_min) * 100
+      end
+    end
+
     y = fn value -> (hi - value) / (hi - lo) * 100 end
     place = fn p -> {round2(x.(p.at)), round2(y.(p.value))} end
-    lines = Enum.map(series, &path(Enum.map(&1.points, place)))
+    lines = if bars?, do: [], else: Enum.map(series, &path(Enum.map(&1.points, place)))
+
+    direction =
+      if trend and not bars? and length(series) == 1 and length(points) > 1 do
+        case List.last(values) - hd(values) do
+          change when change > 0 -> "up"
+          change when change < 0 -> "down"
+          _ -> "flat"
+        end
+      end
+
+    opening = round2(y.(hd(values)))
+
+    area =
+      cond do
+        bars? -> nil
+        direction -> hd(lines) <> "V#{opening}H0Z"
+        true -> area(Enum.map(first.points, place))
+      end
 
     %{
       series: series,
+      kind: kind,
+      direction: direction,
+      zero: round2(y.(0)),
+      opening: opening,
+      last_y: round2(y.(List.last(values))),
       lines: lines,
-      area: area(Enum.map(first.points, place)),
+      area: area,
       ticks: for(t <- ticks, do: %{y: round2(y.(t)), label: format(t, step(ticks))}),
       rows: rows(series, place),
-      latest: List.last(first.points),
+      latest: if(bars?, do: hd(first.points), else: List.last(first.points)),
       width: first.points |> Enum.map(&String.length(&1.figure)) |> Enum.max(fn -> nil end),
       legend: if(length(series) == 2, do: Enum.map(series, & &1.name), else: [])
     }
@@ -258,6 +420,14 @@ defmodule Regent.Charts do
         figures: for(index <- 0..(length(series) - 1), do: Map.get(by_series, index))
       }
     end)
+  end
+
+  # Keep zero visible even when the two sides have very different ranges.
+  defp bar_ticks({lo, hi}) when lo == hi, do: [0, 1]
+
+  defp bar_ticks({lo, hi}) do
+    step = nice((hi - lo) / 4)
+    for i <- floor(lo / step)..ceil(hi / step), do: i * step
   end
 
   # At most four evenly stepped rules that cover every value, the lowest the baseline,

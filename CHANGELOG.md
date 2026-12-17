@@ -1772,3 +1772,8 @@ Three display breaks found with worst-case data on a site's Points page.
   Factory and ash-template both draw that panel with this exact colour as a raw value;
   naming it lets a site's style check pass with no change on screen and no exception
   note on the line.
+
+## 2026-12-16 — Segmented bars and line transitions
+
+- Compare categories with `Regent.Charts.bars` and show movement from the first reading with `Regent.Charts.line` and `trend`.
+- The optional `ParticleChart` hook animates view changes and reads values by pointer, touch or keyboard. Charts retain their SVG and table without JavaScript.

@@ -553,7 +553,9 @@ Ash Template and Keyfleet (each `platform/`).
 | `Regent.Account.agent_mark` | An agent's picture with rounded corners | Ash Template |
 | `Regent.Agents.activity` | An agent at work, from the steps the server sends: the latest six on a hairline rail with older ones folded under "Earlier", each a mark whose shape says its state (dashed square next, filled square running, half-filled square waiting for the person with the page's button, a tick done, an empty square stopped), a verb, what it touched and its time; `variant="line"` shows the latest started step on one line for menus and lists | Awaiting consumer adoption |
 | `Regent.Agents.fleet` | Many agents at once: a grid of tiles, each the agent's picture, name and latest step on one line; a tile with a page is a link named by the agent | Awaiting consumer adoption |
-| `Regent.Charts.line` | A price, stake or earnings line over time, drawn from the page's points: one series in the chart colour, or two with the second muted and dashed, on a hairline baseline and at most four hairline rules labelled on the right; the latest figure and its time above, beside the page's period choice; a table of every point for screen readers and agents; the waiting box while it loads and "No activity yet." for an empty read, at one height | Awaiting consumer adoption |
+| `Regent.Charts.line` | Time series with a latest reading and an accessible table. For a change over a period, `trend` marks the last reading and shades the difference from the first when `fill` is set. | Chainagent, Regents docs |
+| `Regent.Charts.bars` | Segmented columns on a zero baseline. Use `signed` for gains and losses. Keep the sign in the formatted figure. | Chainagent, Regents docs |
+| `Regent.Charts.segments` | Horizontal cuts for custom SVG columns that already have their own axes and interaction. | Regents Status |
 | `Regent.Cells.meter` | One total split among a few named parts against a capacity: the total and the capacity above, a status line, a bar of square cells with a run per part as wide as its share and dim cells for the rest, and the parts listed with a mark, name and amount; pointing at a part lights it and puts its note in the status line | Awaiting consumer adoption |
 | `Regent.Points.layout`, `total`, `todo`, `board`, `bonus`, `activity` | The Points page: the total on the band colour with today, yesterday and rank; the actions left; the leaderboard; the NFT bonus; the activity | Ash Template |
 | `Regent.Account.history` | Read-only formatted Points activity; a row may carry one link, such as a payment's "View" | Awaiting consumer adoption |
@@ -1094,6 +1096,13 @@ pictures miss it. The nearest Tangerine that passes is `#F9550E` (3.01:1, Charco
 on it 5.46:1). The values stay as the prototype has them until the founder picks a set.
 
 ## Motion
+
+For charts, a change of view can briefly disperse the old marks into particles
+that settle on the new values. The plotted data, labels and controls remain
+available during the transition. No motion on initial load, keyboard changes or
+when reduced motion or forced colours are active. See the chart examples in
+`CONSUMERS.md`.
+
 
 General tokens: `--duration-fast|base|slow`, `--duration-popover-in` (`160ms`), `--duration-popover-out` (`100ms`), `--ease-out`, `--ease-in-out`, `--active-scale`. Both entering and leaving UI elements use `--ease-out` (never `ease-in`).
 

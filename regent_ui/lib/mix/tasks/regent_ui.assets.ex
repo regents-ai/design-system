@@ -30,6 +30,7 @@ defmodule Mix.Tasks.RegentUi.Assets do
           "profile.*",
           "blog.mjs",
           "confirm.mjs",
+          "particle_charts.*",
           "discussion.mjs",
           "holographic_card.*",
           "pill_select.mjs",

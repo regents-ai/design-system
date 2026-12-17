@@ -194,9 +194,35 @@ figure, time}`: `at` a `DateTime`, `NaiveDateTime` or `Date`, `value` a number, 
 `fill` puts a flat fill under a lone series. The `period` slot holds the page's
 `Regent.Primitives.segmented` and the `retry` slot its retry button. The rules are worked
 out from the values; their labels group thousands and show the decimals the step needs,
-so the label carries the unit. `--rg-chart-height` (12rem) sets the plot's height. The
-package draws the chart still and runs no script; the motion kit's chart hook uses these
-marks:
+so the label carries the unit. `--rg-chart-height` (12rem) sets the plot's height. Use
+`trend` for a single price series to show its direction, first reading and endpoint.
+When paired with `fill`, it shades the distance from the first reading.
+
+`Regent.Charts.bars` takes an ordered list of `%{label, value, figure}` points.
+Use short category labels. Values set the scale, and figures include units and
+signs. The first item supplies the resting readout. Use `signed` for gains and
+losses. For an empty list either chart keeps its height and shows an empty state.
+
+Run `mix regent_ui.assets`, import `{ParticleChart}` from
+`../vendor/regent_ui/particle_charts.mjs` in `assets/js/app.ts` and add it to the
+LiveSocket hooks. Keep the chart ID stable as the page updates the values or kind.
+
+```heex
+<Regent.Charts.bars id="activity" label="Daily changes (%)" points={@changes}
+  signed phx-hook="ParticleChart" />
+<Regent.Charts.line id="history" label="Price (USD)" series={@history}
+  trend fill phx-hook="ParticleChart" />
+```
+
+For a custom SVG in a positioned wrapper, mark the paths or polylines with
+`data-chart-line`, rectangles with `data-chart-bar`, and fills with
+`data-chart-area`. Use `const settle = capturePlot(svg)` immediately before
+redrawing its marks, then `settle()` once after. The SVG needs a zero-origin
+viewBox. `Regent.Charts.segments` supplies a reusable SVG mask for the bars.
+Skip motion for keyboard changes and call `stopPlot(svg)` on teardown.
+The hook handles this for shared charts. Both charts render without JavaScript.
+
+The chart cursor and motion kit share these marks.
 
 - `data-chart` marks the chart. The kit sets `data-chart-at` on it (the index of the
   point shown) and `--rg-chart-x` (that point's place across, 0 to 100), which shows the
