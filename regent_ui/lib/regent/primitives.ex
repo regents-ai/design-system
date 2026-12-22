@@ -788,11 +788,30 @@ defmodule Regent.Primitives do
   attr :summary, :string, required: true
   attr :index, :string, default: nil
   attr :open, :boolean, default: false
+
+  attr :controlled, :boolean,
+    default: false,
+    doc:
+      "Set true only when the server controls `open`; otherwise preserves client toggle across LiveView patches."
+
   attr :class, :any, default: nil
   attr :rest, :global
   slot :inner_block, required: true
 
   def disclosure(assigns) do
+    rest =
+      if assigns.controlled do
+        assigns.rest
+      else
+        Map.put_new(
+          assigns.rest,
+          :"phx-mounted",
+          Phoenix.LiveView.JS.ignore_attributes(["open"])
+        )
+      end
+
+    assigns = assign(assigns, :rest, rest)
+
     ~H"""
     <details
       id={@id}

@@ -92,7 +92,12 @@ defmodule Regent.Blog do
           <.contents entries={@post.toc} />
         </aside>
         <div class="rg-blog__reading">
-          <details :if={@post.toc != []} class="rg-blog__toc-mobile">
+          <details
+            :if={@post.toc != []}
+            id="blog-toc-mobile"
+            class="rg-blog__toc-mobile"
+            phx-mounted={Phoenix.LiveView.JS.ignore_attributes(["open"])}
+          >
             <summary>On this page</summary>
             <.contents entries={@post.toc} />
           </details>
